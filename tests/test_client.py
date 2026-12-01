@@ -711,6 +711,37 @@ class TestDodoPayments:
         assert isinstance(response, Model)
         assert response.foo == 2
 
+    @pytest.mark.respx(base_url=base_url)
+    def test_idempotency_header_options(self, respx_mock: MockRouter, client: DodoPayments) -> None:
+        respx_mock.post("/foo").mock(return_value=httpx.Response(200, json={}))
+
+        response = client.post("/foo", cast_to=httpx.Response)
+
+        header = response.request.headers.get("X-Idempotency-Key")
+        assert header is not None
+        assert header.startswith("stainless-python-retry")
+
+        # explicit header
+        response = client.post(
+            "/foo",
+            cast_to=httpx.Response,
+            options=make_request_options(extra_headers={"X-Idempotency-Key": "custom-key"}),
+        )
+        assert response.request.headers.get("X-Idempotency-Key") == "custom-key"
+
+        response = client.post(
+            "/foo",
+            cast_to=httpx.Response,
+            options=make_request_options(extra_headers={"x-idempotency-key": "custom-key"}),
+        )
+        assert response.request.headers.get("X-Idempotency-Key") == "custom-key"
+
+        # custom argument
+        response = client.post(
+            "/foo", cast_to=httpx.Response, options=make_request_options(idempotency_key="custom-key")
+        )
+        assert response.request.headers.get("X-Idempotency-Key") == "custom-key"
+
     def test_base_url_setter(self) -> None:
         client = DodoPayments(
             base_url="https://example.com/from_init", bearer_token=bearer_token, _strict_response_validation=True
@@ -1710,6 +1741,37 @@ class TestAsyncDodoPayments:
         response = await async_client.get("/foo", cast_to=Model)
         assert isinstance(response, Model)
         assert response.foo == 2
+
+    @pytest.mark.respx(base_url=base_url)
+    async def test_idempotency_header_options(self, respx_mock: MockRouter, async_client: AsyncDodoPayments) -> None:
+        respx_mock.post("/foo").mock(return_value=httpx.Response(200, json={}))
+
+        response = await async_client.post("/foo", cast_to=httpx.Response)
+
+        header = response.request.headers.get("X-Idempotency-Key")
+        assert header is not None
+        assert header.startswith("stainless-python-retry")
+
+        # explicit header
+        response = await async_client.post(
+            "/foo",
+            cast_to=httpx.Response,
+            options=make_request_options(extra_headers={"X-Idempotency-Key": "custom-key"}),
+        )
+        assert response.request.headers.get("X-Idempotency-Key") == "custom-key"
+
+        response = await async_client.post(
+            "/foo",
+            cast_to=httpx.Response,
+            options=make_request_options(extra_headers={"x-idempotency-key": "custom-key"}),
+        )
+        assert response.request.headers.get("X-Idempotency-Key") == "custom-key"
+
+        # custom argument
+        response = await async_client.post(
+            "/foo", cast_to=httpx.Response, options=make_request_options(idempotency_key="custom-key")
+        )
+        assert response.request.headers.get("X-Idempotency-Key") == "custom-key"
 
     async def test_base_url_setter(self) -> None:
         client = AsyncDodoPayments(

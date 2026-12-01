@@ -60,6 +60,7 @@ class LocalizedPricesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> LocalizedPrice:
         """Args:
           amount: Amount in the smallest currency unit (e.g., cents).
@@ -78,6 +79,8 @@ class LocalizedPricesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not product_id:
             raise ValueError(f"Expected a non-empty value for `product_id` but received {product_id!r}")
@@ -92,7 +95,11 @@ class LocalizedPricesResource(SyncAPIResource):
                 localized_price_create_params.LocalizedPriceCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=LocalizedPrice,
         )
@@ -143,6 +150,7 @@ class LocalizedPricesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> LocalizedPrice:
         """Args:
           amount: New amount in the smallest currency unit (e.g., cents).
@@ -157,6 +165,8 @@ class LocalizedPricesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not product_id:
             raise ValueError(f"Expected a non-empty value for `product_id` but received {product_id!r}")
@@ -166,7 +176,11 @@ class LocalizedPricesResource(SyncAPIResource):
             path_template("/products/{product_id}/localized-prices/{id}", product_id=product_id, id=id),
             body=maybe_transform({"amount": amount}, localized_price_update_params.LocalizedPriceUpdateParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=LocalizedPrice,
         )
@@ -213,6 +227,7 @@ class LocalizedPricesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Args:
@@ -223,6 +238,8 @@ class LocalizedPricesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not product_id:
             raise ValueError(f"Expected a non-empty value for `product_id` but received {product_id!r}")
@@ -232,7 +249,11 @@ class LocalizedPricesResource(SyncAPIResource):
         return self._delete(
             path_template("/products/{product_id}/localized-prices/{id}", product_id=product_id, id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -271,6 +292,7 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> LocalizedPrice:
         """Args:
           amount: Amount in the smallest currency unit (e.g., cents).
@@ -289,6 +311,8 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not product_id:
             raise ValueError(f"Expected a non-empty value for `product_id` but received {product_id!r}")
@@ -303,7 +327,11 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
                 localized_price_create_params.LocalizedPriceCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=LocalizedPrice,
         )
@@ -354,6 +382,7 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> LocalizedPrice:
         """Args:
           amount: New amount in the smallest currency unit (e.g., cents).
@@ -368,6 +397,8 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not product_id:
             raise ValueError(f"Expected a non-empty value for `product_id` but received {product_id!r}")
@@ -379,7 +410,11 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
                 {"amount": amount}, localized_price_update_params.LocalizedPriceUpdateParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=LocalizedPrice,
         )
@@ -426,6 +461,7 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Args:
@@ -436,6 +472,8 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not product_id:
             raise ValueError(f"Expected a non-empty value for `product_id` but received {product_id!r}")
@@ -445,7 +483,11 @@ class AsyncLocalizedPricesResource(AsyncAPIResource):
         return await self._delete(
             path_template("/products/{product_id}/localized-prices/{id}", product_id=product_id, id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )

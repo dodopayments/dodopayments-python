@@ -71,6 +71,7 @@ class DiscountsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Discount:
         """
         POST /discounts If `code` is omitted or empty, a random 16-char uppercase code
@@ -128,6 +129,8 @@ class DiscountsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/discounts",
@@ -151,7 +154,11 @@ class DiscountsResource(SyncAPIResource):
                 discount_create_params.DiscountCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Discount,
         )
@@ -213,6 +220,7 @@ class DiscountsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Discount:
         """
         PATCH /discounts/{discount_id}
@@ -259,6 +267,8 @@ class DiscountsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not discount_id:
             raise ValueError(f"Expected a non-empty value for `discount_id` but received {discount_id!r}")
@@ -284,7 +294,11 @@ class DiscountsResource(SyncAPIResource):
                 discount_update_params.DiscountUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Discount,
         )
@@ -365,6 +379,7 @@ class DiscountsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         DELETE /discounts/{discount_id}
@@ -377,6 +392,8 @@ class DiscountsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not discount_id:
             raise ValueError(f"Expected a non-empty value for `discount_id` but received {discount_id!r}")
@@ -384,7 +401,11 @@ class DiscountsResource(SyncAPIResource):
         return self._delete(
             path_template("/discounts/{discount_id}", discount_id=discount_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -469,6 +490,7 @@ class AsyncDiscountsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Discount:
         """
         POST /discounts If `code` is omitted or empty, a random 16-char uppercase code
@@ -526,6 +548,8 @@ class AsyncDiscountsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/discounts",
@@ -549,7 +573,11 @@ class AsyncDiscountsResource(AsyncAPIResource):
                 discount_create_params.DiscountCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Discount,
         )
@@ -611,6 +639,7 @@ class AsyncDiscountsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Discount:
         """
         PATCH /discounts/{discount_id}
@@ -657,6 +686,8 @@ class AsyncDiscountsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not discount_id:
             raise ValueError(f"Expected a non-empty value for `discount_id` but received {discount_id!r}")
@@ -682,7 +713,11 @@ class AsyncDiscountsResource(AsyncAPIResource):
                 discount_update_params.DiscountUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Discount,
         )
@@ -763,6 +798,7 @@ class AsyncDiscountsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         DELETE /discounts/{discount_id}
@@ -775,6 +811,8 @@ class AsyncDiscountsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not discount_id:
             raise ValueError(f"Expected a non-empty value for `discount_id` but received {discount_id!r}")
@@ -782,7 +820,11 @@ class AsyncDiscountsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/discounts/{discount_id}", discount_id=discount_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )

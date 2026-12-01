@@ -218,6 +218,8 @@ class DodoPayments(SyncWorkloadIdentityAPIClient):
             _strict_response_validation=_strict_response_validation,
         )
 
+        self._idempotency_header = "X-Idempotency-Key"
+
     @cached_property
     def checkout_sessions(self) -> CheckoutSessionsResource:
         from .resources.checkout_sessions import CheckoutSessionsResource
@@ -600,6 +602,8 @@ class AsyncDodoPayments(AsyncWorkloadIdentityAPIClient):
             custom_query=default_query,
             _strict_response_validation=_strict_response_validation,
         )
+
+        self._idempotency_header = "X-Idempotency-Key"
 
     @cached_property
     def checkout_sessions(self) -> AsyncCheckoutSessionsResource:
