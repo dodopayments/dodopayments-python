@@ -202,7 +202,7 @@ class BalancesResource(SyncAPIResource):
         amount: str,
         entry_type: LedgerEntryType,
         expires_at: Union[str, datetime, None] | Omit = omit,
-        idempotency_key: Optional[str] | Omit = omit,
+        api_idempotency_key: Optional[str] | Omit = omit,
         metadata: Optional[MetadataParam] | Omit = omit,
         reason: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -211,6 +211,7 @@ class BalancesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BalanceCreateLedgerEntryResponse:
         """For credit entries, a new grant is created.
 
@@ -252,7 +253,7 @@ class BalancesResource(SyncAPIResource):
 
           expires_at: Expiration for credited amount (only for credit type)
 
-          idempotency_key: Idempotency key to prevent duplicate entries
+          api_idempotency_key: Idempotency key to prevent duplicate entries
 
           metadata: Optional metadata (max 50 key-value pairs, key max 40 chars, value max 500
               chars).
@@ -266,6 +267,8 @@ class BalancesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not credit_entitlement_id:
             raise ValueError(
@@ -284,14 +287,18 @@ class BalancesResource(SyncAPIResource):
                     "amount": amount,
                     "entry_type": entry_type,
                     "expires_at": expires_at,
-                    "idempotency_key": idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "metadata": metadata,
                     "reason": reason,
                 },
                 balance_create_ledger_entry_params.BalanceCreateLedgerEntryParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BalanceCreateLedgerEntryResponse,
         )
@@ -641,7 +648,7 @@ class AsyncBalancesResource(AsyncAPIResource):
         amount: str,
         entry_type: LedgerEntryType,
         expires_at: Union[str, datetime, None] | Omit = omit,
-        idempotency_key: Optional[str] | Omit = omit,
+        api_idempotency_key: Optional[str] | Omit = omit,
         metadata: Optional[MetadataParam] | Omit = omit,
         reason: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -650,6 +657,7 @@ class AsyncBalancesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BalanceCreateLedgerEntryResponse:
         """For credit entries, a new grant is created.
 
@@ -691,7 +699,7 @@ class AsyncBalancesResource(AsyncAPIResource):
 
           expires_at: Expiration for credited amount (only for credit type)
 
-          idempotency_key: Idempotency key to prevent duplicate entries
+          api_idempotency_key: Idempotency key to prevent duplicate entries
 
           metadata: Optional metadata (max 50 key-value pairs, key max 40 chars, value max 500
               chars).
@@ -705,6 +713,8 @@ class AsyncBalancesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not credit_entitlement_id:
             raise ValueError(
@@ -723,14 +733,18 @@ class AsyncBalancesResource(AsyncAPIResource):
                     "amount": amount,
                     "entry_type": entry_type,
                     "expires_at": expires_at,
-                    "idempotency_key": idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "metadata": metadata,
                     "reason": reason,
                 },
                 balance_create_ledger_entry_params.BalanceCreateLedgerEntryParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BalanceCreateLedgerEntryResponse,
         )
