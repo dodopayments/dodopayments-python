@@ -138,7 +138,7 @@ class TestBalances:
             amount="amount",
             entry_type="credit",
             expires_at=parse_datetime("2019-12-27T18:11:19.117Z"),
-            idempotency_key="idempotency_key",
+            api_idempotency_key="idempotency_key",
             metadata={"foo": "string"},
             reason="reason",
         )
@@ -432,7 +432,7 @@ class TestAsyncBalances:
             amount="amount",
             entry_type="credit",
             expires_at=parse_datetime("2019-12-27T18:11:19.117Z"),
-            idempotency_key="idempotency_key",
+            api_idempotency_key="idempotency_key",
             metadata={"foo": "string"},
             reason="reason",
         )
