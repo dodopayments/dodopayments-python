@@ -84,7 +84,7 @@ class TestInvoices:
             payment_terms={"type": "due_on_receipt"},
             review_required=True,
             tax_id="tax_id",
-            idempotency_key="Idempotency-Key",
+            api_idempotency_key="Idempotency-Key",
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 
@@ -1019,7 +1019,7 @@ class TestAsyncInvoices:
             payment_terms={"type": "due_on_receipt"},
             review_required=True,
             tax_id="tax_id",
-            idempotency_key="Idempotency-Key",
+            api_idempotency_key="Idempotency-Key",
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 
