@@ -92,6 +92,7 @@ class CheckoutSessionsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CheckoutSessionResponse:
         """Args:
           product_cart: The products of the checkout.
@@ -179,6 +180,8 @@ class CheckoutSessionsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/checkouts",
@@ -212,7 +215,11 @@ class CheckoutSessionsResource(SyncAPIResource):
                 checkout_session_create_params.CheckoutSessionCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CheckoutSessionResponse,
         )
@@ -281,6 +288,7 @@ class CheckoutSessionsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CheckoutSessionPreviewResponse:
         """Args:
           product_cart: The products of the checkout.
@@ -368,6 +376,8 @@ class CheckoutSessionsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/checkouts/preview",
@@ -401,7 +411,11 @@ class CheckoutSessionsResource(SyncAPIResource):
                 checkout_session_preview_params.CheckoutSessionPreviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CheckoutSessionPreviewResponse,
         )
@@ -460,6 +474,7 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CheckoutSessionResponse:
         """Args:
           product_cart: The products of the checkout.
@@ -547,6 +562,8 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/checkouts",
@@ -580,7 +597,11 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
                 checkout_session_create_params.CheckoutSessionCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CheckoutSessionResponse,
         )
@@ -649,6 +670,7 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CheckoutSessionPreviewResponse:
         """Args:
           product_cart: The products of the checkout.
@@ -736,6 +758,8 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/checkouts/preview",
@@ -769,7 +793,11 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
                 checkout_session_preview_params.CheckoutSessionPreviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CheckoutSessionPreviewResponse,
         )
