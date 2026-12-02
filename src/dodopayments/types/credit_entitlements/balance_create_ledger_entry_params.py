@@ -30,7 +30,7 @@ class BalanceCreateLedgerEntryParams(TypedDict, total=False):
     expires_at: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
     """Expiration for credited amount (only for credit type)"""
 
-    idempotency_key: Optional[str]
+    api_idempotency_key: Annotated[Optional[str], PropertyInfo(alias="idempotency_key")]
     """Idempotency key to prevent duplicate entries"""
 
     metadata: Optional[MetadataParam]
