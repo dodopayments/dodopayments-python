@@ -71,7 +71,7 @@ class WebhooksResource(SyncAPIResource):
         disabled: Optional[bool] | Omit = omit,
         filter_types: List[WebhookEventType] | Omit = omit,
         headers: Optional[Dict[str, str]] | Omit = omit,
-        idempotency_key: Optional[str] | Omit = omit,
+        api_idempotency_key: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         rate_limit: Optional[int] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -80,6 +80,7 @@ class WebhooksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookDetails:
         """
         Create a new webhook
@@ -97,7 +98,7 @@ class WebhooksResource(SyncAPIResource):
 
           headers: Custom headers to be passed
 
-          idempotency_key: The request's idempotency key
+          api_idempotency_key: The request's idempotency key
 
           metadata: Metadata to be passed to the webhook Defaut is {}
 
@@ -108,6 +109,8 @@ class WebhooksResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/webhooks",
@@ -118,14 +121,18 @@ class WebhooksResource(SyncAPIResource):
                     "disabled": disabled,
                     "filter_types": filter_types,
                     "headers": headers,
-                    "idempotency_key": idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "metadata": metadata,
                     "rate_limit": rate_limit,
                 },
                 webhook_create_params.WebhookCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookDetails,
         )
@@ -179,6 +186,7 @@ class WebhooksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookDetails:
         """
         Patch a webhook by id
@@ -205,6 +213,8 @@ class WebhooksResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not webhook_id:
             raise ValueError(f"Expected a non-empty value for `webhook_id` but received {webhook_id!r}")
@@ -222,7 +232,11 @@ class WebhooksResource(SyncAPIResource):
                 webhook_update_params.WebhookUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookDetails,
         )
@@ -284,6 +298,7 @@ class WebhooksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Delete a webhook by id
@@ -296,6 +311,8 @@ class WebhooksResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not webhook_id:
             raise ValueError(f"Expected a non-empty value for `webhook_id` but received {webhook_id!r}")
@@ -303,7 +320,11 @@ class WebhooksResource(SyncAPIResource):
         return self._delete(
             path_template("/webhooks/{webhook_id}", webhook_id=webhook_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -409,7 +430,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         disabled: Optional[bool] | Omit = omit,
         filter_types: List[WebhookEventType] | Omit = omit,
         headers: Optional[Dict[str, str]] | Omit = omit,
-        idempotency_key: Optional[str] | Omit = omit,
+        api_idempotency_key: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         rate_limit: Optional[int] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -418,6 +439,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookDetails:
         """
         Create a new webhook
@@ -435,7 +457,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
 
           headers: Custom headers to be passed
 
-          idempotency_key: The request's idempotency key
+          api_idempotency_key: The request's idempotency key
 
           metadata: Metadata to be passed to the webhook Defaut is {}
 
@@ -446,6 +468,8 @@ class AsyncWebhooksResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/webhooks",
@@ -456,14 +480,18 @@ class AsyncWebhooksResource(AsyncAPIResource):
                     "disabled": disabled,
                     "filter_types": filter_types,
                     "headers": headers,
-                    "idempotency_key": idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "metadata": metadata,
                     "rate_limit": rate_limit,
                 },
                 webhook_create_params.WebhookCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookDetails,
         )
@@ -517,6 +545,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookDetails:
         """
         Patch a webhook by id
@@ -543,6 +572,8 @@ class AsyncWebhooksResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not webhook_id:
             raise ValueError(f"Expected a non-empty value for `webhook_id` but received {webhook_id!r}")
@@ -560,7 +591,11 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 webhook_update_params.WebhookUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookDetails,
         )
@@ -622,6 +657,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Delete a webhook by id
@@ -634,6 +670,8 @@ class AsyncWebhooksResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not webhook_id:
             raise ValueError(f"Expected a non-empty value for `webhook_id` but received {webhook_id!r}")
@@ -641,7 +679,11 @@ class AsyncWebhooksResource(AsyncAPIResource):
         return await self._delete(
             path_template("/webhooks/{webhook_id}", webhook_id=webhook_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
