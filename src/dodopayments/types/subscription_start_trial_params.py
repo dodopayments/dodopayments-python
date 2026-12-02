@@ -51,7 +51,7 @@ class SubscriptionStartTrialParams(TypedDict, total=False):
     When this is not set, the product trial applies and the trial misuse check runs.
     """
 
-    idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
+    api_idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
 
 
 class BillingAddress(TypedDict, total=False):
