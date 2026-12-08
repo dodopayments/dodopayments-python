@@ -44,6 +44,8 @@ class TestCheckoutSessions:
                         {
                             "addon_id": "addon_id",
                             "quantity": 0,
+                            "max_quantity": 1,
+                            "min_quantity": 0,
                         }
                     ],
                     "amount": 0,
@@ -79,8 +81,11 @@ class TestCheckoutSessions:
             customer={"customer_id": "customer_id"},
             customer_business_name="customer_business_name",
             customization={
+                "checkout_variant": "standard",
                 "force_language": "force_language",
                 "payment_method_layout": "accordion",
+                "show_inline_discount_input": True,
+                "show_non_express_payment_methods": True,
                 "show_on_demand_tag": True,
                 "show_order_details": True,
                 "theme": "dark",
@@ -151,6 +156,7 @@ class TestCheckoutSessions:
                 "require_cardholder_name": True,
                 "require_phone_number": True,
                 "require_tax_id": True,
+                "require_terms_acceptance": True,
                 "single_page": True,
             },
             force_3ds=True,
@@ -271,6 +277,8 @@ class TestCheckoutSessions:
                         {
                             "addon_id": "addon_id",
                             "quantity": 0,
+                            "max_quantity": 1,
+                            "min_quantity": 0,
                         }
                     ],
                     "amount": 0,
@@ -282,6 +290,7 @@ class TestCheckoutSessions:
                     ],
                 }
             ],
+            locale="locale",
             allowed_payment_method_types=["ach"],
             billing_address={
                 "country": "AF",
@@ -306,8 +315,11 @@ class TestCheckoutSessions:
             customer={"customer_id": "customer_id"},
             customer_business_name="customer_business_name",
             customization={
+                "checkout_variant": "standard",
                 "force_language": "force_language",
                 "payment_method_layout": "accordion",
+                "show_inline_discount_input": True,
+                "show_non_express_payment_methods": True,
                 "show_on_demand_tag": True,
                 "show_order_details": True,
                 "theme": "dark",
@@ -378,6 +390,7 @@ class TestCheckoutSessions:
                 "require_cardholder_name": True,
                 "require_phone_number": True,
                 "require_tax_id": True,
+                "require_terms_acceptance": True,
                 "single_page": True,
             },
             force_3ds=True,
@@ -466,6 +479,8 @@ class TestAsyncCheckoutSessions:
                         {
                             "addon_id": "addon_id",
                             "quantity": 0,
+                            "max_quantity": 1,
+                            "min_quantity": 0,
                         }
                     ],
                     "amount": 0,
@@ -501,8 +516,11 @@ class TestAsyncCheckoutSessions:
             customer={"customer_id": "customer_id"},
             customer_business_name="customer_business_name",
             customization={
+                "checkout_variant": "standard",
                 "force_language": "force_language",
                 "payment_method_layout": "accordion",
+                "show_inline_discount_input": True,
+                "show_non_express_payment_methods": True,
                 "show_on_demand_tag": True,
                 "show_order_details": True,
                 "theme": "dark",
@@ -573,6 +591,7 @@ class TestAsyncCheckoutSessions:
                 "require_cardholder_name": True,
                 "require_phone_number": True,
                 "require_tax_id": True,
+                "require_terms_acceptance": True,
                 "single_page": True,
             },
             force_3ds=True,
@@ -693,6 +712,8 @@ class TestAsyncCheckoutSessions:
                         {
                             "addon_id": "addon_id",
                             "quantity": 0,
+                            "max_quantity": 1,
+                            "min_quantity": 0,
                         }
                     ],
                     "amount": 0,
@@ -704,6 +725,7 @@ class TestAsyncCheckoutSessions:
                     ],
                 }
             ],
+            locale="locale",
             allowed_payment_method_types=["ach"],
             billing_address={
                 "country": "AF",
@@ -728,8 +750,11 @@ class TestAsyncCheckoutSessions:
             customer={"customer_id": "customer_id"},
             customer_business_name="customer_business_name",
             customization={
+                "checkout_variant": "standard",
                 "force_language": "force_language",
                 "payment_method_layout": "accordion",
+                "show_inline_discount_input": True,
+                "show_non_express_payment_methods": True,
                 "show_on_demand_tag": True,
                 "show_order_details": True,
                 "theme": "dark",
@@ -800,6 +825,7 @@ class TestAsyncCheckoutSessions:
                 "require_cardholder_name": True,
                 "require_phone_number": True,
                 "require_tax_id": True,
+                "require_terms_acceptance": True,
                 "single_page": True,
             },
             force_3ds=True,
