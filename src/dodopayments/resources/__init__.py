@@ -128,6 +128,14 @@ from .discounts import (
     DiscountsResourceWithStreamingResponse,
     AsyncDiscountsResourceWithStreamingResponse,
 )
+from .audit_logs import (
+    AuditLogsResource,
+    AsyncAuditLogsResource,
+    AuditLogsResourceWithRawResponse,
+    AsyncAuditLogsResourceWithRawResponse,
+    AuditLogsResourceWithStreamingResponse,
+    AsyncAuditLogsResourceWithStreamingResponse,
+)
 from .moderation import (
     ModerationResource,
     AsyncModerationResource,
@@ -175,6 +183,14 @@ from .app_installation import (
     AsyncAppInstallationResourceWithRawResponse,
     AppInstallationResourceWithStreamingResponse,
     AsyncAppInstallationResourceWithStreamingResponse,
+)
+from .security_history import (
+    SecurityHistoryResource,
+    AsyncSecurityHistoryResource,
+    SecurityHistoryResourceWithRawResponse,
+    AsyncSecurityHistoryResourceWithRawResponse,
+    SecurityHistoryResourceWithStreamingResponse,
+    AsyncSecurityHistoryResourceWithStreamingResponse,
 )
 from .checkout_sessions import (
     CheckoutSessionsResource,
@@ -366,4 +382,16 @@ __all__ = [
     "AsyncAppInstallationResourceWithRawResponse",
     "AppInstallationResourceWithStreamingResponse",
     "AsyncAppInstallationResourceWithStreamingResponse",
+    "AuditLogsResource",
+    "AsyncAuditLogsResource",
+    "AuditLogsResourceWithRawResponse",
+    "AsyncAuditLogsResourceWithRawResponse",
+    "AuditLogsResourceWithStreamingResponse",
+    "AsyncAuditLogsResourceWithStreamingResponse",
+    "SecurityHistoryResource",
+    "AsyncSecurityHistoryResource",
+    "SecurityHistoryResourceWithRawResponse",
+    "AsyncSecurityHistoryResourceWithRawResponse",
+    "SecurityHistoryResourceWithStreamingResponse",
+    "AsyncSecurityHistoryResourceWithStreamingResponse",
 ]

@@ -1,11 +1,13 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Optional
+from typing import List, Optional
 from datetime import datetime
 
 from .._models import BaseModel
 from .currency import Currency
 from .tax_category import TaxCategory
+from .addon_price_tier import AddonPriceTier
+from .addon_pricing_model import AddonPricingModel
 
 __all__ = ["AddonResponse"]
 
@@ -23,11 +25,23 @@ class AddonResponse(BaseModel):
     currency: Currency
     """Currency of the Addon"""
 
+    min_quantity: int
+    """The minimum quantity of the addon for each unit of the product.
+
+    A value of 1 or more makes the addon required.
+    """
+
     name: str
     """Name of the Addon"""
 
     price: int
-    """Amount of the addon"""
+    """The unit price of a flat addon.
+
+    For the volume and graduated pricing models, the first tier price.
+    """
+
+    pricing_model: AddonPricingModel
+    """The pricing model of the addon."""
 
     tax_category: TaxCategory
     """Tax category applied to this Addon"""
@@ -40,3 +54,12 @@ class AddonResponse(BaseModel):
 
     image: Optional[str] = None
     """Image of the Addon"""
+
+    max_quantity: Optional[int] = None
+    """The maximum quantity of the addon for each unit of the product.
+
+    Null means no limit.
+    """
+
+    price_tiers: Optional[List[AddonPriceTier]] = None
+    """The tiers of a volume or a graduated addon. Absent for a flat addon."""
