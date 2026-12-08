@@ -403,7 +403,7 @@ class DodoPayments(SyncWorkloadIdentityAPIClient):
     @property
     @override
     def qs(self) -> Querystring:
-        return Querystring(array_format="comma")
+        return Querystring(array_format="repeat")
 
     @property
     @override
@@ -800,7 +800,7 @@ class AsyncDodoPayments(AsyncWorkloadIdentityAPIClient):
     @property
     @override
     def qs(self) -> Querystring:
-        return Querystring(array_format="comma")
+        return Querystring(array_format="repeat")
 
     @property
     @override
