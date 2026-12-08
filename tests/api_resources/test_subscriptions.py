@@ -719,7 +719,7 @@ class TestSubscriptions:
             review_required=True,
             tax_id="tax_id",
             trial_period_days=0,
-            idempotency_key="Idempotency-Key",
+            api_idempotency_key="Idempotency-Key",
         )
         assert_matches_type(SubscriptionStartTrialResponse, subscription, path=["response"])
 
@@ -1499,7 +1499,7 @@ class TestAsyncSubscriptions:
             review_required=True,
             tax_id="tax_id",
             trial_period_days=0,
-            idempotency_key="Idempotency-Key",
+            api_idempotency_key="Idempotency-Key",
         )
         assert_matches_type(SubscriptionStartTrialResponse, subscription, path=["response"])
 
