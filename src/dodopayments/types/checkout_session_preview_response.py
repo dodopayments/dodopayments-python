@@ -7,6 +7,8 @@ from .._models import BaseModel
 from .currency import Currency
 from .country_code import CountryCode
 from .tax_category import TaxCategory
+from .price_breakdown import PriceBreakdown
+from .addon_pricing_model import AddonPricingModel
 
 __all__ = [
     "CheckoutSessionPreviewResponse",
@@ -85,6 +87,9 @@ class ProductCartAddon(BaseModel):
 
     og_price: int
 
+    pricing_model: AddonPricingModel
+    """The pricing model of the addon."""
+
     quantity: int
 
     single_quantity_price: int
@@ -111,6 +116,12 @@ class ProductCartAddon(BaseModel):
     """
     Percentage rate (basis points) of the applicable percentage code; null for flat
     codes (their deduction is `og_price - discounted_price`).
+    """
+
+    price_breakdown: Optional[PriceBreakdown] = None
+    """The tiers that set the line price, in the addon currency.
+
+    Absent for a flat addon.
     """
 
     tax: Optional[int] = None
@@ -247,9 +258,10 @@ class CheckoutSessionPreviewResponse(BaseModel):
     """
 
     payment_method_required: bool
-    """False when the customer can confirm this session with no card.
-
-    True for every other cart, including a one-time cart.
+    """
+    False when the customer can confirm this session with no card: a one-time cart
+    whose total due today is 0, or a subscription cart that passes the card-optional
+    gate. True for every other cart.
     """
 
     product_cart: List[ProductCart]

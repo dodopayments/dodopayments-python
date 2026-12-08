@@ -55,7 +55,7 @@ class LedgerEntriesResource(SyncAPIResource):
         amount: int,
         currency: Currency,
         entry_type: Literal["credit", "debit"],
-        idempotency_key: Optional[str] | Omit = omit,
+        api_idempotency_key: Optional[str] | Omit = omit,
         reason: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -63,6 +63,7 @@ class LedgerEntriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CustomerWallet:
         """
         Args:
@@ -70,7 +71,7 @@ class LedgerEntriesResource(SyncAPIResource):
 
           entry_type: Type of ledger entry - credit or debit
 
-          idempotency_key: Optional idempotency key to prevent duplicate entries
+          api_idempotency_key: Optional idempotency key to prevent duplicate entries
 
           extra_headers: Send extra headers
 
@@ -79,6 +80,8 @@ class LedgerEntriesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
@@ -89,13 +92,17 @@ class LedgerEntriesResource(SyncAPIResource):
                     "amount": amount,
                     "currency": currency,
                     "entry_type": entry_type,
-                    "idempotency_key": idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "reason": reason,
                 },
                 ledger_entry_create_params.LedgerEntryCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CustomerWallet,
         )
@@ -176,7 +183,7 @@ class AsyncLedgerEntriesResource(AsyncAPIResource):
         amount: int,
         currency: Currency,
         entry_type: Literal["credit", "debit"],
-        idempotency_key: Optional[str] | Omit = omit,
+        api_idempotency_key: Optional[str] | Omit = omit,
         reason: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -184,6 +191,7 @@ class AsyncLedgerEntriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> CustomerWallet:
         """
         Args:
@@ -191,7 +199,7 @@ class AsyncLedgerEntriesResource(AsyncAPIResource):
 
           entry_type: Type of ledger entry - credit or debit
 
-          idempotency_key: Optional idempotency key to prevent duplicate entries
+          api_idempotency_key: Optional idempotency key to prevent duplicate entries
 
           extra_headers: Send extra headers
 
@@ -200,6 +208,8 @@ class AsyncLedgerEntriesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
@@ -210,13 +220,17 @@ class AsyncLedgerEntriesResource(AsyncAPIResource):
                     "amount": amount,
                     "currency": currency,
                     "entry_type": entry_type,
-                    "idempotency_key": idempotency_key,
+                    "api_idempotency_key": api_idempotency_key,
                     "reason": reason,
                 },
                 ledger_entry_create_params.LedgerEntryCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=CustomerWallet,
         )

@@ -17,6 +17,7 @@ from .emails import (
     AsyncEmailsResourceWithStreamingResponse,
 )
 from ...types import (
+    Locale,
     Currency,
     CountryCode,
     customer_list_params,
@@ -37,6 +38,7 @@ from ..._response import (
 )
 from ...pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
 from ..._base_client import AsyncPaginator, make_request_options
+from ...types.locale import Locale
 from .customer_portal import (
     CustomerPortalResource,
     AsyncCustomerPortalResource,
@@ -104,16 +106,22 @@ class CustomersResource(SyncAPIResource):
         name: str,
         metadata: MetadataParam | Omit = omit,
         phone_number: Optional[str] | Omit = omit,
+        preferred_locale: Optional[Locale] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Customer:
         """
         Args:
           metadata: Additional metadata for the customer
+
+          preferred_locale: The language of the customer emails, a code from `GET /locales`. With no value,
+              the emails are in English until a checkout or the customer portal sets a
+              language.
 
           extra_headers: Send extra headers
 
@@ -122,6 +130,8 @@ class CustomersResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/customers",
@@ -131,11 +141,16 @@ class CustomersResource(SyncAPIResource):
                     "name": name,
                     "metadata": metadata,
                     "phone_number": phone_number,
+                    "preferred_locale": preferred_locale,
                 },
                 customer_create_params.CustomerCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Customer,
         )
@@ -179,16 +194,22 @@ class CustomersResource(SyncAPIResource):
         metadata: Optional[MetadataParam] | Omit = omit,
         name: Optional[str] | Omit = omit,
         phone_number: Optional[str] | Omit = omit,
+        preferred_locale: Optional[Locale] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Customer:
         """
         Args:
           metadata: Additional metadata for the customer
+
+          preferred_locale: The language of the customer emails, a code from `GET /locales`. A value
+              replaces the current language, and `null` removes it. Send this field only to
+              change the language on purpose. With no language, the emails are in English.
 
           extra_headers: Send extra headers
 
@@ -197,6 +218,8 @@ class CustomersResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
@@ -208,11 +231,16 @@ class CustomersResource(SyncAPIResource):
                     "metadata": metadata,
                     "name": name,
                     "phone_number": phone_number,
+                    "preferred_locale": preferred_locale,
                 },
                 customer_update_params.CustomerUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Customer,
         )
@@ -289,6 +317,7 @@ class CustomersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Args:
@@ -299,6 +328,8 @@ class CustomersResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
@@ -312,7 +343,11 @@ class CustomersResource(SyncAPIResource):
                 payment_method_id=payment_method_id,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -531,16 +566,22 @@ class AsyncCustomersResource(AsyncAPIResource):
         name: str,
         metadata: MetadataParam | Omit = omit,
         phone_number: Optional[str] | Omit = omit,
+        preferred_locale: Optional[Locale] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Customer:
         """
         Args:
           metadata: Additional metadata for the customer
+
+          preferred_locale: The language of the customer emails, a code from `GET /locales`. With no value,
+              the emails are in English until a checkout or the customer portal sets a
+              language.
 
           extra_headers: Send extra headers
 
@@ -549,6 +590,8 @@ class AsyncCustomersResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/customers",
@@ -558,11 +601,16 @@ class AsyncCustomersResource(AsyncAPIResource):
                     "name": name,
                     "metadata": metadata,
                     "phone_number": phone_number,
+                    "preferred_locale": preferred_locale,
                 },
                 customer_create_params.CustomerCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Customer,
         )
@@ -606,16 +654,22 @@ class AsyncCustomersResource(AsyncAPIResource):
         metadata: Optional[MetadataParam] | Omit = omit,
         name: Optional[str] | Omit = omit,
         phone_number: Optional[str] | Omit = omit,
+        preferred_locale: Optional[Locale] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Customer:
         """
         Args:
           metadata: Additional metadata for the customer
+
+          preferred_locale: The language of the customer emails, a code from `GET /locales`. A value
+              replaces the current language, and `null` removes it. Send this field only to
+              change the language on purpose. With no language, the emails are in English.
 
           extra_headers: Send extra headers
 
@@ -624,6 +678,8 @@ class AsyncCustomersResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
@@ -635,11 +691,16 @@ class AsyncCustomersResource(AsyncAPIResource):
                     "metadata": metadata,
                     "name": name,
                     "phone_number": phone_number,
+                    "preferred_locale": preferred_locale,
                 },
                 customer_update_params.CustomerUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Customer,
         )
@@ -716,6 +777,7 @@ class AsyncCustomersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Args:
@@ -726,6 +788,8 @@ class AsyncCustomersResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
@@ -739,7 +803,11 @@ class AsyncCustomersResource(AsyncAPIResource):
                 payment_method_id=payment_method_id,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )

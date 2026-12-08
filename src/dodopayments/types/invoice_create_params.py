@@ -78,7 +78,7 @@ class InvoiceCreateParams(TypedDict, total=False):
 
     tax_id: Optional[str]
 
-    idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
+    api_idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
 
 
 class ItemCustomItem(TypedDict, total=False):

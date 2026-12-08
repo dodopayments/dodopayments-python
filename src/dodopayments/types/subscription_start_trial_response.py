@@ -9,7 +9,7 @@ __all__ = ["SubscriptionStartTrialResponse"]
 
 class SubscriptionStartTrialResponse(BaseModel):
     invoice_id: str
-    """The paid $0 invoice of the trial."""
+    """The first invoice. It covers the trial."""
 
     subscription_id: str
 
