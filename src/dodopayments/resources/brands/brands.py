@@ -6,55 +6,66 @@ from typing import Optional
 
 import httpx
 
-from ..types import meter_list_params, meter_create_params, meter_update_params
-from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
-from .._utils import path_template, maybe_transform, async_maybe_transform
-from .._compat import cached_property
-from .._resource import SyncAPIResource, AsyncAPIResource
-from .._response import (
+from ...types import brand_list_params, brand_create_params, brand_update_params, brand_archive_params
+from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
+from .policies import (
+    PoliciesResource,
+    AsyncPoliciesResource,
+    PoliciesResourceWithRawResponse,
+    AsyncPoliciesResourceWithRawResponse,
+    PoliciesResourceWithStreamingResponse,
+    AsyncPoliciesResourceWithStreamingResponse,
+)
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
-from ..types.meter import Meter
-from .._base_client import AsyncPaginator, make_request_options
-from ..types.meter_filter_param import MeterFilterParam
-from ..types.meter_aggregation_param import MeterAggregationParam
+from ...types.brand import Brand
+from ..._base_client import make_request_options
+from ...types.brand_list_response import BrandListResponse
+from ...types.brand_archive_response import BrandArchiveResponse
+from ...types.brand_update_images_response import BrandUpdateImagesResponse
 
-__all__ = ["MetersResource", "AsyncMetersResource"]
+__all__ = ["BrandsResource", "AsyncBrandsResource"]
 
 
-class MetersResource(SyncAPIResource):
+class BrandsResource(SyncAPIResource):
     @cached_property
-    def with_raw_response(self) -> MetersResourceWithRawResponse:
+    def policies(self) -> PoliciesResource:
+        return PoliciesResource(self._client)
+
+    @cached_property
+    def with_raw_response(self) -> BrandsResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
         the raw response object instead of the parsed content.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#accessing-raw-response-data-eg-headers
         """
-        return MetersResourceWithRawResponse(self)
+        return BrandsResourceWithRawResponse(self)
 
     @cached_property
-    def with_streaming_response(self) -> MetersResourceWithStreamingResponse:
+    def with_streaming_response(self) -> BrandsResourceWithStreamingResponse:
         """
         An alternative to `.with_raw_response` that doesn't eagerly read the response body.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#with_streaming_response
         """
-        return MetersResourceWithStreamingResponse(self)
+        return BrandsResourceWithStreamingResponse(self)
 
     def create(
         self,
         *,
-        aggregation: MeterAggregationParam,
-        event_name: str,
-        measurement_unit: str,
-        name: str,
         description: Optional[str] | Omit = omit,
-        filter: Optional[MeterFilterParam] | Omit = omit,
+        name: Optional[str] | Omit = omit,
+        statement_descriptor: Optional[str] | Omit = omit,
+        support_email: Optional[str] | Omit = omit,
+        url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -62,21 +73,9 @@ class MetersResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> Meter:
+    ) -> Brand:
         """
         Args:
-          aggregation: Aggregation configuration for the meter
-
-          event_name: Event name to track
-
-          measurement_unit: measurement unit
-
-          name: Name of the meter
-
-          description: Optional description of the meter
-
-          filter: Optional filter to apply to the meter
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -88,17 +87,16 @@ class MetersResource(SyncAPIResource):
           idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
-            "/meters",
+            "/brands",
             body=maybe_transform(
                 {
-                    "aggregation": aggregation,
-                    "event_name": event_name,
-                    "measurement_unit": measurement_unit,
-                    "name": name,
                     "description": description,
-                    "filter": filter,
+                    "name": name,
+                    "statement_descriptor": statement_descriptor,
+                    "support_email": support_email,
+                    "url": url,
                 },
-                meter_create_params.MeterCreateParams,
+                brand_create_params.BrandCreateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -107,7 +105,7 @@ class MetersResource(SyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=Meter,
+            cast_to=Brand,
         )
 
     def retrieve(
@@ -120,8 +118,10 @@ class MetersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> Meter:
+    ) -> Brand:
         """
+        Thin handler just calls `get_brand` and wraps in `Json(...)`
+
         Args:
           extra_headers: Send extra headers
 
@@ -134,11 +134,11 @@ class MetersResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._get(
-            path_template("/meters/{id}", id=id),
+            path_template("/brands/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=Meter,
+            cast_to=Brand,
         )
 
     def update(
@@ -146,8 +146,11 @@ class MetersResource(SyncAPIResource):
         id: str,
         *,
         description: Optional[str] | Omit = omit,
-        measurement_unit: Optional[str] | Omit = omit,
+        image_id: Optional[str] | Omit = omit,
         name: Optional[str] | Omit = omit,
+        statement_descriptor: Optional[str] | Omit = omit,
+        support_email: Optional[str] | Omit = omit,
+        url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -155,16 +158,10 @@ class MetersResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> Meter:
-        """Args:
-          description: Description of the meter.
-
-        Send `null` to remove the description. Omit it to keep
-              it.
-
-          measurement_unit: Measurement unit
-
-          name: Name of the meter
+    ) -> Brand:
+        """
+        Args:
+          image_id: The UUID you got back from the presigned‐upload call
 
           extra_headers: Send extra headers
 
@@ -179,14 +176,17 @@ class MetersResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._patch(
-            path_template("/meters/{id}", id=id),
+            path_template("/brands/{id}", id=id),
             body=maybe_transform(
                 {
                     "description": description,
-                    "measurement_unit": measurement_unit,
+                    "image_id": image_id,
                     "name": name,
+                    "statement_descriptor": statement_descriptor,
+                    "support_email": support_email,
+                    "url": url,
                 },
-                meter_update_params.MeterUpdateParams,
+                brand_update_params.BrandUpdateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -195,29 +195,24 @@ class MetersResource(SyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=Meter,
+            cast_to=Brand,
         )
 
     def list(
         self,
         *,
-        archived: bool | Omit = omit,
-        page_number: int | Omit = omit,
-        page_size: int | Omit = omit,
+        include_archived: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultPageNumberPagination[Meter]:
-        """
-        Args:
-          archived: List archived meters
+    ) -> BrandListResponse:
+        """Args:
+          include_archived: Set to true to also list archived brands.
 
-          page_number: Page number default is 0
-
-          page_size: Page size default is 10 max is 100
+        Default false.
 
           extra_headers: Send extra headers
 
@@ -227,30 +222,23 @@ class MetersResource(SyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
-        return self._get_api_list(
-            "/meters",
-            page=SyncDefaultPageNumberPagination[Meter],
+        return self._get(
+            "/brands",
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "archived": archived,
-                        "page_number": page_number,
-                        "page_size": page_size,
-                    },
-                    meter_list_params.MeterListParams,
-                ),
+                query=maybe_transform({"include_archived": include_archived}, brand_list_params.BrandListParams),
             ),
-            model=Meter,
+            cast_to=BrandListResponse,
         )
 
     def archive(
         self,
         id: str,
         *,
+        move_products_to: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -258,9 +246,18 @@ class MetersResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> None:
-        """
+    ) -> BrandArchiveResponse:
+        """Archive a brand.
+
+        Its products, live subscriptions, and product collections move
+        to the `move_products_to` brand. Archive is permanent.
+
         Args:
+          move_products_to: Brand that takes over the products and the live subscriptions of the brand you
+              archive. It must be a brand of the same business, and it must not be archived.
+              The primary brand (its brand id is the business id) is a valid target. Omit this
+              field only when the brand holds no products and no live subscriptions.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -273,9 +270,9 @@ class MetersResource(SyncAPIResource):
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return self._delete(
-            path_template("/meters/{id}", id=id),
+        return self._post(
+            path_template("/brands/{id}/archive", id=id),
+            body=maybe_transform({"move_products_to": move_products_to}, brand_archive_params.BrandArchiveParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -283,10 +280,10 @@ class MetersResource(SyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=NoneType,
+            cast_to=BrandArchiveResponse,
         )
 
-    def unarchive(
+    def update_images(
         self,
         id: str,
         *,
@@ -297,7 +294,7 @@ class MetersResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> None:
+    ) -> BrandUpdateImagesResponse:
         """
         Args:
           extra_headers: Send extra headers
@@ -312,9 +309,8 @@ class MetersResource(SyncAPIResource):
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return self._post(
-            path_template("/meters/{id}/unarchive", id=id),
+        return self._put(
+            path_template("/brands/{id}/images", id=id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -322,39 +318,42 @@ class MetersResource(SyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=NoneType,
+            cast_to=BrandUpdateImagesResponse,
         )
 
 
-class AsyncMetersResource(AsyncAPIResource):
+class AsyncBrandsResource(AsyncAPIResource):
     @cached_property
-    def with_raw_response(self) -> AsyncMetersResourceWithRawResponse:
+    def policies(self) -> AsyncPoliciesResource:
+        return AsyncPoliciesResource(self._client)
+
+    @cached_property
+    def with_raw_response(self) -> AsyncBrandsResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
         the raw response object instead of the parsed content.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#accessing-raw-response-data-eg-headers
         """
-        return AsyncMetersResourceWithRawResponse(self)
+        return AsyncBrandsResourceWithRawResponse(self)
 
     @cached_property
-    def with_streaming_response(self) -> AsyncMetersResourceWithStreamingResponse:
+    def with_streaming_response(self) -> AsyncBrandsResourceWithStreamingResponse:
         """
         An alternative to `.with_raw_response` that doesn't eagerly read the response body.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#with_streaming_response
         """
-        return AsyncMetersResourceWithStreamingResponse(self)
+        return AsyncBrandsResourceWithStreamingResponse(self)
 
     async def create(
         self,
         *,
-        aggregation: MeterAggregationParam,
-        event_name: str,
-        measurement_unit: str,
-        name: str,
         description: Optional[str] | Omit = omit,
-        filter: Optional[MeterFilterParam] | Omit = omit,
+        name: Optional[str] | Omit = omit,
+        statement_descriptor: Optional[str] | Omit = omit,
+        support_email: Optional[str] | Omit = omit,
+        url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -362,21 +361,9 @@ class AsyncMetersResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> Meter:
+    ) -> Brand:
         """
         Args:
-          aggregation: Aggregation configuration for the meter
-
-          event_name: Event name to track
-
-          measurement_unit: measurement unit
-
-          name: Name of the meter
-
-          description: Optional description of the meter
-
-          filter: Optional filter to apply to the meter
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -388,17 +375,16 @@ class AsyncMetersResource(AsyncAPIResource):
           idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
-            "/meters",
+            "/brands",
             body=await async_maybe_transform(
                 {
-                    "aggregation": aggregation,
-                    "event_name": event_name,
-                    "measurement_unit": measurement_unit,
-                    "name": name,
                     "description": description,
-                    "filter": filter,
+                    "name": name,
+                    "statement_descriptor": statement_descriptor,
+                    "support_email": support_email,
+                    "url": url,
                 },
-                meter_create_params.MeterCreateParams,
+                brand_create_params.BrandCreateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -407,7 +393,7 @@ class AsyncMetersResource(AsyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=Meter,
+            cast_to=Brand,
         )
 
     async def retrieve(
@@ -420,8 +406,10 @@ class AsyncMetersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> Meter:
+    ) -> Brand:
         """
+        Thin handler just calls `get_brand` and wraps in `Json(...)`
+
         Args:
           extra_headers: Send extra headers
 
@@ -434,11 +422,11 @@ class AsyncMetersResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._get(
-            path_template("/meters/{id}", id=id),
+            path_template("/brands/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=Meter,
+            cast_to=Brand,
         )
 
     async def update(
@@ -446,8 +434,11 @@ class AsyncMetersResource(AsyncAPIResource):
         id: str,
         *,
         description: Optional[str] | Omit = omit,
-        measurement_unit: Optional[str] | Omit = omit,
+        image_id: Optional[str] | Omit = omit,
         name: Optional[str] | Omit = omit,
+        statement_descriptor: Optional[str] | Omit = omit,
+        support_email: Optional[str] | Omit = omit,
+        url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -455,16 +446,10 @@ class AsyncMetersResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> Meter:
-        """Args:
-          description: Description of the meter.
-
-        Send `null` to remove the description. Omit it to keep
-              it.
-
-          measurement_unit: Measurement unit
-
-          name: Name of the meter
+    ) -> Brand:
+        """
+        Args:
+          image_id: The UUID you got back from the presigned‐upload call
 
           extra_headers: Send extra headers
 
@@ -479,14 +464,17 @@ class AsyncMetersResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._patch(
-            path_template("/meters/{id}", id=id),
+            path_template("/brands/{id}", id=id),
             body=await async_maybe_transform(
                 {
                     "description": description,
-                    "measurement_unit": measurement_unit,
+                    "image_id": image_id,
                     "name": name,
+                    "statement_descriptor": statement_descriptor,
+                    "support_email": support_email,
+                    "url": url,
                 },
-                meter_update_params.MeterUpdateParams,
+                brand_update_params.BrandUpdateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -495,29 +483,24 @@ class AsyncMetersResource(AsyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=Meter,
+            cast_to=Brand,
         )
 
-    def list(
+    async def list(
         self,
         *,
-        archived: bool | Omit = omit,
-        page_number: int | Omit = omit,
-        page_size: int | Omit = omit,
+        include_archived: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[Meter, AsyncDefaultPageNumberPagination[Meter]]:
-        """
-        Args:
-          archived: List archived meters
+    ) -> BrandListResponse:
+        """Args:
+          include_archived: Set to true to also list archived brands.
 
-          page_number: Page number default is 0
-
-          page_size: Page size default is 10 max is 100
+        Default false.
 
           extra_headers: Send extra headers
 
@@ -527,30 +510,25 @@ class AsyncMetersResource(AsyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
-        return self._get_api_list(
-            "/meters",
-            page=AsyncDefaultPageNumberPagination[Meter],
+        return await self._get(
+            "/brands",
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "archived": archived,
-                        "page_number": page_number,
-                        "page_size": page_size,
-                    },
-                    meter_list_params.MeterListParams,
+                query=await async_maybe_transform(
+                    {"include_archived": include_archived}, brand_list_params.BrandListParams
                 ),
             ),
-            model=Meter,
+            cast_to=BrandListResponse,
         )
 
     async def archive(
         self,
         id: str,
         *,
+        move_products_to: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -558,9 +536,18 @@ class AsyncMetersResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> None:
-        """
+    ) -> BrandArchiveResponse:
+        """Archive a brand.
+
+        Its products, live subscriptions, and product collections move
+        to the `move_products_to` brand. Archive is permanent.
+
         Args:
+          move_products_to: Brand that takes over the products and the live subscriptions of the brand you
+              archive. It must be a brand of the same business, and it must not be archived.
+              The primary brand (its brand id is the business id) is a valid target. Omit this
+              field only when the brand holds no products and no live subscriptions.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -573,9 +560,11 @@ class AsyncMetersResource(AsyncAPIResource):
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return await self._delete(
-            path_template("/meters/{id}", id=id),
+        return await self._post(
+            path_template("/brands/{id}/archive", id=id),
+            body=await async_maybe_transform(
+                {"move_products_to": move_products_to}, brand_archive_params.BrandArchiveParams
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -583,10 +572,10 @@ class AsyncMetersResource(AsyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=NoneType,
+            cast_to=BrandArchiveResponse,
         )
 
-    async def unarchive(
+    async def update_images(
         self,
         id: str,
         *,
@@ -597,7 +586,7 @@ class AsyncMetersResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
-    ) -> None:
+    ) -> BrandUpdateImagesResponse:
         """
         Args:
           extra_headers: Send extra headers
@@ -612,9 +601,8 @@ class AsyncMetersResource(AsyncAPIResource):
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
-        return await self._post(
-            path_template("/meters/{id}/unarchive", id=id),
+        return await self._put(
+            path_template("/brands/{id}/images", id=id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -622,101 +610,117 @@ class AsyncMetersResource(AsyncAPIResource):
                 timeout=timeout,
                 idempotency_key=idempotency_key,
             ),
-            cast_to=NoneType,
+            cast_to=BrandUpdateImagesResponse,
         )
 
 
-class MetersResourceWithRawResponse:
-    def __init__(self, meters: MetersResource) -> None:
-        self._meters = meters
+class BrandsResourceWithRawResponse:
+    def __init__(self, brands: BrandsResource) -> None:
+        self._brands = brands
 
         self.create = to_raw_response_wrapper(
-            meters.create,
+            brands.create,
         )
         self.retrieve = to_raw_response_wrapper(
-            meters.retrieve,
+            brands.retrieve,
         )
         self.update = to_raw_response_wrapper(
-            meters.update,
+            brands.update,
         )
         self.list = to_raw_response_wrapper(
-            meters.list,
+            brands.list,
         )
         self.archive = to_raw_response_wrapper(
-            meters.archive,
+            brands.archive,
         )
-        self.unarchive = to_raw_response_wrapper(
-            meters.unarchive,
+        self.update_images = to_raw_response_wrapper(
+            brands.update_images,
         )
 
+    @cached_property
+    def policies(self) -> PoliciesResourceWithRawResponse:
+        return PoliciesResourceWithRawResponse(self._brands.policies)
 
-class AsyncMetersResourceWithRawResponse:
-    def __init__(self, meters: AsyncMetersResource) -> None:
-        self._meters = meters
+
+class AsyncBrandsResourceWithRawResponse:
+    def __init__(self, brands: AsyncBrandsResource) -> None:
+        self._brands = brands
 
         self.create = async_to_raw_response_wrapper(
-            meters.create,
+            brands.create,
         )
         self.retrieve = async_to_raw_response_wrapper(
-            meters.retrieve,
+            brands.retrieve,
         )
         self.update = async_to_raw_response_wrapper(
-            meters.update,
+            brands.update,
         )
         self.list = async_to_raw_response_wrapper(
-            meters.list,
+            brands.list,
         )
         self.archive = async_to_raw_response_wrapper(
-            meters.archive,
+            brands.archive,
         )
-        self.unarchive = async_to_raw_response_wrapper(
-            meters.unarchive,
+        self.update_images = async_to_raw_response_wrapper(
+            brands.update_images,
         )
 
+    @cached_property
+    def policies(self) -> AsyncPoliciesResourceWithRawResponse:
+        return AsyncPoliciesResourceWithRawResponse(self._brands.policies)
 
-class MetersResourceWithStreamingResponse:
-    def __init__(self, meters: MetersResource) -> None:
-        self._meters = meters
+
+class BrandsResourceWithStreamingResponse:
+    def __init__(self, brands: BrandsResource) -> None:
+        self._brands = brands
 
         self.create = to_streamed_response_wrapper(
-            meters.create,
+            brands.create,
         )
         self.retrieve = to_streamed_response_wrapper(
-            meters.retrieve,
+            brands.retrieve,
         )
         self.update = to_streamed_response_wrapper(
-            meters.update,
+            brands.update,
         )
         self.list = to_streamed_response_wrapper(
-            meters.list,
+            brands.list,
         )
         self.archive = to_streamed_response_wrapper(
-            meters.archive,
+            brands.archive,
         )
-        self.unarchive = to_streamed_response_wrapper(
-            meters.unarchive,
+        self.update_images = to_streamed_response_wrapper(
+            brands.update_images,
         )
 
+    @cached_property
+    def policies(self) -> PoliciesResourceWithStreamingResponse:
+        return PoliciesResourceWithStreamingResponse(self._brands.policies)
 
-class AsyncMetersResourceWithStreamingResponse:
-    def __init__(self, meters: AsyncMetersResource) -> None:
-        self._meters = meters
+
+class AsyncBrandsResourceWithStreamingResponse:
+    def __init__(self, brands: AsyncBrandsResource) -> None:
+        self._brands = brands
 
         self.create = async_to_streamed_response_wrapper(
-            meters.create,
+            brands.create,
         )
         self.retrieve = async_to_streamed_response_wrapper(
-            meters.retrieve,
+            brands.retrieve,
         )
         self.update = async_to_streamed_response_wrapper(
-            meters.update,
+            brands.update,
         )
         self.list = async_to_streamed_response_wrapper(
-            meters.list,
+            brands.list,
         )
         self.archive = async_to_streamed_response_wrapper(
-            meters.archive,
+            brands.archive,
         )
-        self.unarchive = async_to_streamed_response_wrapper(
-            meters.unarchive,
+        self.update_images = async_to_streamed_response_wrapper(
+            brands.update_images,
         )
+
+    @cached_property
+    def policies(self) -> AsyncPoliciesResourceWithStreamingResponse:
+        return AsyncPoliciesResourceWithStreamingResponse(self._brands.policies)

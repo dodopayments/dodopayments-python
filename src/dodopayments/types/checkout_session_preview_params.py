@@ -29,6 +29,16 @@ class CheckoutSessionPreviewParams(TypedDict, total=False):
     the product later.
     """
 
+    locale: str
+    """
+    Shows the translated name, description and unit of the catalog entities in this
+    locale. The value must be a code from `GET /locales`, for example `fr`. A field
+    with no translation, an unknown code, or no code shows the base text.
+
+    Do not send a text from a localized response back in a create or update request.
+    The base text then changes to the translated text.
+    """
+
     allowed_payment_method_types: Optional[List[PaymentMethodTypes]]
     """
     Customers will never see payment methods that are not in this list. However,
@@ -119,8 +129,8 @@ class CheckoutSessionPreviewParams(TypedDict, total=False):
     If true, only zipcode is required when confirm is true; other address fields
     remain optional
 
-    Default is true when `feature_flags.single_page` is true. Otherwise, default is
-    false.
+    Default is true when the session uses the single-page flow. Otherwise, default
+    is false.
     """
 
     payment_method_id: Optional[str]

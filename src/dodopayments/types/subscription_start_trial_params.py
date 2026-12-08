@@ -36,7 +36,7 @@ class SubscriptionStartTrialParams(TypedDict, total=False):
     """A saved card of the customer. Automatic charge needs it."""
 
     payment_terms: Optional[PaymentTerms]
-    """The terms of the invoices after the trial."""
+    """The terms of the trial fee invoice and of the invoices after the trial."""
 
     quantity: int
 

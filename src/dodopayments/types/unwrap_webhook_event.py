@@ -60,6 +60,7 @@ from .entitlement_grant_delivered_webhook_event import EntitlementGrantDelivered
 from .abandoned_checkout_recovered_webhook_event import AbandonedCheckoutRecoveredWebhookEvent
 from .invoice_marked_uncollectable_webhook_event import InvoiceMarkedUncollectableWebhookEvent
 from .subscription_update_payment_method_webhook_event import SubscriptionUpdatePaymentMethodWebhookEvent
+from .subscription_payment_method_inactive_webhook_event import SubscriptionPaymentMethodInactiveWebhookEvent
 
 __all__ = ["UnwrapWebhookEvent"]
 
@@ -116,6 +117,7 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
         SubscriptionOnHoldWebhookEvent,
         SubscriptionPastDueWebhookEvent,
         SubscriptionPausedWebhookEvent,
+        SubscriptionPaymentMethodInactiveWebhookEvent,
         SubscriptionPlanChangedWebhookEvent,
         SubscriptionRenewedWebhookEvent,
         SubscriptionUnpausedWebhookEvent,
