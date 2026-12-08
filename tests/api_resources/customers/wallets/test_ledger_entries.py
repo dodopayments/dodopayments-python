@@ -38,7 +38,7 @@ class TestLedgerEntries:
             amount=0,
             currency="AED",
             entry_type="credit",
-            idempotency_key="idempotency_key",
+            api_idempotency_key="idempotency_key",
             reason="reason",
         )
         assert_matches_type(CustomerWallet, ledger_entry, path=["response"])
@@ -156,7 +156,7 @@ class TestAsyncLedgerEntries:
             amount=0,
             currency="AED",
             entry_type="credit",
-            idempotency_key="idempotency_key",
+            api_idempotency_key="idempotency_key",
             reason="reason",
         )
         assert_matches_type(CustomerWallet, ledger_entry, path=["response"])

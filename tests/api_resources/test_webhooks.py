@@ -38,7 +38,7 @@ class TestWebhooks:
             disabled=True,
             filter_types=["payment.succeeded"],
             headers={"foo": "string"},
-            idempotency_key="idempotency_key",
+            api_idempotency_key="idempotency_key",
             metadata={"foo": "string"},
             rate_limit=0,
         )
@@ -326,7 +326,7 @@ class TestAsyncWebhooks:
             disabled=True,
             filter_types=["payment.succeeded"],
             headers={"foo": "string"},
-            idempotency_key="idempotency_key",
+            api_idempotency_key="idempotency_key",
             metadata={"foo": "string"},
             rate_limit=0,
         )
