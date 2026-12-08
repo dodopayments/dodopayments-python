@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Iterable, Optional
 from typing_extensions import Required, TypedDict
 
-from .attach_addon_param import AttachAddonParam
+from .checkout_addon_param import CheckoutAddonParam
 
 __all__ = ["ProductItemReqParam", "CreditEntitlement"]
 
@@ -35,8 +35,12 @@ class ProductItemReqParam(TypedDict, total=False):
 
     quantity: Required[int]
 
-    addons: Optional[Iterable[AttachAddonParam]]
-    """only valid if product is a subscription"""
+    addons: Optional[Iterable[CheckoutAddonParam]]
+    """The add-ons of this product line.
+
+    A subscription line bills them on each renewal. A one-time line charges them one
+    time.
+    """
 
     amount: Optional[int]
     """Amount the customer pays if pay_what_you_want is enabled.

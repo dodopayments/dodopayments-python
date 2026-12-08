@@ -12,6 +12,8 @@ __all__ = ["CustomerRetrievePaymentMethodsResponse", "Item", "ItemCard"]
 
 
 class ItemCard(BaseModel):
+    """The card behind a payment method, as a succeeded payment recorded it."""
+
     card_holder_name: Optional[str] = None
 
     card_issuing_country: Optional[CountryCode] = None
@@ -49,7 +51,17 @@ class Item(BaseModel):
 
     payment_method_id: str
 
+    vault_stored: bool
+    """
+    False for a card that is saved without its card number, only with its mandate
+    (RBI card-on-file rules for cards issued in India). Renewals and other
+    merchant-initiated charges can use it. A payment that the customer starts
+    cannot: the customer must enter the card details again. True for every other
+    saved payment method.
+    """
+
     card: Optional[ItemCard] = None
+    """The card behind a payment method, as a succeeded payment recorded it."""
 
     last_used_at: Optional[datetime] = None
 
