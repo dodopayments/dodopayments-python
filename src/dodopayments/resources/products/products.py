@@ -19,6 +19,7 @@ from ...types import (
     product_list_params,
     product_create_params,
     product_update_params,
+    product_retrieve_params,
     product_update_files_params,
 )
 from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
@@ -40,6 +41,14 @@ from .short_links import (
     AsyncShortLinksResourceWithStreamingResponse,
 )
 from ...pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
+from .translations import (
+    TranslationsResource,
+    AsyncTranslationsResource,
+    TranslationsResourceWithRawResponse,
+    AsyncTranslationsResourceWithRawResponse,
+    TranslationsResourceWithStreamingResponse,
+    AsyncTranslationsResourceWithStreamingResponse,
+)
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.product import Product
 from ...types.products import PricingMode
@@ -65,6 +74,10 @@ __all__ = ["ProductsResource", "AsyncProductsResource"]
 
 
 class ProductsResource(SyncAPIResource):
+    @cached_property
+    def translations(self) -> TranslationsResource:
+        return TranslationsResource(self._client)
+
     @cached_property
     def images(self) -> ImagesResource:
         return ImagesResource(self._client)
@@ -114,6 +127,7 @@ class ProductsResource(SyncAPIResource):
         license_key_enabled: Optional[bool] | Omit = omit,
         metadata: MetadataParam | Omit = omit,
         pricing_mode: Optional[PricingMode] | Omit = omit,
+        receipt_note: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -173,6 +187,9 @@ class ProductsResource(SyncAPIResource):
               /products/{id}/localized-prices apply at checkout. NULL means base-only
               (existing behavior).
 
+          receipt_note: The note that the receipt email and the receipt PDF of a purchase show for this
+              product, 1 to 1000 characters, not only white space.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -202,6 +219,7 @@ class ProductsResource(SyncAPIResource):
                     "license_key_enabled": license_key_enabled,
                     "metadata": metadata,
                     "pricing_mode": pricing_mode,
+                    "receipt_note": receipt_note,
                 },
                 product_create_params.ProductCreateParams,
             ),
@@ -219,6 +237,7 @@ class ProductsResource(SyncAPIResource):
         self,
         id: str,
         *,
+        locale: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -228,6 +247,13 @@ class ProductsResource(SyncAPIResource):
     ) -> Product:
         """
         Args:
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -241,7 +267,11 @@ class ProductsResource(SyncAPIResource):
         return self._get(
             path_template("/products/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"locale": locale}, product_retrieve_params.ProductRetrieveParams),
             ),
             cast_to=Product,
         )
@@ -265,6 +295,7 @@ class ProductsResource(SyncAPIResource):
         name: Optional[str] | Omit = omit,
         price: Optional[PriceParam] | Omit = omit,
         pricing_mode: Optional[PricingMode] | Omit = omit,
+        receipt_note: Optional[str] | Omit = omit,
         tax_category: Optional[TaxCategory] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -330,6 +361,10 @@ class ProductsResource(SyncAPIResource):
               archives all active localized rules for this product). Changing to a different
               non-null mode also archives any rules whose mode doesn't match the new mode.
 
+          receipt_note: The note that the receipt email and the receipt PDF of a purchase show for this
+              product, 1 to 1000 characters, not only white space. Send `null` to remove the
+              note. Omit the field to keep the note.
+
           tax_category: Tax category of the product.
 
           extra_headers: Send extra headers
@@ -364,6 +399,7 @@ class ProductsResource(SyncAPIResource):
                     "name": name,
                     "price": price,
                     "pricing_mode": pricing_mode,
+                    "receipt_note": receipt_note,
                     "tax_category": tax_category,
                 },
                 product_update_params.ProductUpdateParams,
@@ -383,6 +419,7 @@ class ProductsResource(SyncAPIResource):
         *,
         archived: bool | Omit = omit,
         brand_id: str | Omit = omit,
+        locale: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         recurring: bool | Omit = omit,
@@ -398,6 +435,13 @@ class ProductsResource(SyncAPIResource):
           archived: List archived products
 
           brand_id: filter by Brand id
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           page_number: Page number default is 0
 
@@ -430,6 +474,7 @@ class ProductsResource(SyncAPIResource):
                     {
                         "archived": archived,
                         "brand_id": brand_id,
+                        "locale": locale,
                         "page_number": page_number,
                         "page_size": page_size,
                         "recurring": recurring,
@@ -561,6 +606,10 @@ class ProductsResource(SyncAPIResource):
 
 class AsyncProductsResource(AsyncAPIResource):
     @cached_property
+    def translations(self) -> AsyncTranslationsResource:
+        return AsyncTranslationsResource(self._client)
+
+    @cached_property
     def images(self) -> AsyncImagesResource:
         return AsyncImagesResource(self._client)
 
@@ -609,6 +658,7 @@ class AsyncProductsResource(AsyncAPIResource):
         license_key_enabled: Optional[bool] | Omit = omit,
         metadata: MetadataParam | Omit = omit,
         pricing_mode: Optional[PricingMode] | Omit = omit,
+        receipt_note: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -668,6 +718,9 @@ class AsyncProductsResource(AsyncAPIResource):
               /products/{id}/localized-prices apply at checkout. NULL means base-only
               (existing behavior).
 
+          receipt_note: The note that the receipt email and the receipt PDF of a purchase show for this
+              product, 1 to 1000 characters, not only white space.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -697,6 +750,7 @@ class AsyncProductsResource(AsyncAPIResource):
                     "license_key_enabled": license_key_enabled,
                     "metadata": metadata,
                     "pricing_mode": pricing_mode,
+                    "receipt_note": receipt_note,
                 },
                 product_create_params.ProductCreateParams,
             ),
@@ -714,6 +768,7 @@ class AsyncProductsResource(AsyncAPIResource):
         self,
         id: str,
         *,
+        locale: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -723,6 +778,13 @@ class AsyncProductsResource(AsyncAPIResource):
     ) -> Product:
         """
         Args:
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -736,7 +798,11 @@ class AsyncProductsResource(AsyncAPIResource):
         return await self._get(
             path_template("/products/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"locale": locale}, product_retrieve_params.ProductRetrieveParams),
             ),
             cast_to=Product,
         )
@@ -760,6 +826,7 @@ class AsyncProductsResource(AsyncAPIResource):
         name: Optional[str] | Omit = omit,
         price: Optional[PriceParam] | Omit = omit,
         pricing_mode: Optional[PricingMode] | Omit = omit,
+        receipt_note: Optional[str] | Omit = omit,
         tax_category: Optional[TaxCategory] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -825,6 +892,10 @@ class AsyncProductsResource(AsyncAPIResource):
               archives all active localized rules for this product). Changing to a different
               non-null mode also archives any rules whose mode doesn't match the new mode.
 
+          receipt_note: The note that the receipt email and the receipt PDF of a purchase show for this
+              product, 1 to 1000 characters, not only white space. Send `null` to remove the
+              note. Omit the field to keep the note.
+
           tax_category: Tax category of the product.
 
           extra_headers: Send extra headers
@@ -859,6 +930,7 @@ class AsyncProductsResource(AsyncAPIResource):
                     "name": name,
                     "price": price,
                     "pricing_mode": pricing_mode,
+                    "receipt_note": receipt_note,
                     "tax_category": tax_category,
                 },
                 product_update_params.ProductUpdateParams,
@@ -878,6 +950,7 @@ class AsyncProductsResource(AsyncAPIResource):
         *,
         archived: bool | Omit = omit,
         brand_id: str | Omit = omit,
+        locale: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         recurring: bool | Omit = omit,
@@ -893,6 +966,13 @@ class AsyncProductsResource(AsyncAPIResource):
           archived: List archived products
 
           brand_id: filter by Brand id
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           page_number: Page number default is 0
 
@@ -925,6 +1005,7 @@ class AsyncProductsResource(AsyncAPIResource):
                     {
                         "archived": archived,
                         "brand_id": brand_id,
+                        "locale": locale,
                         "page_number": page_number,
                         "page_size": page_size,
                         "recurring": recurring,
@@ -1083,6 +1164,10 @@ class ProductsResourceWithRawResponse:
         )
 
     @cached_property
+    def translations(self) -> TranslationsResourceWithRawResponse:
+        return TranslationsResourceWithRawResponse(self._products.translations)
+
+    @cached_property
     def images(self) -> ImagesResourceWithRawResponse:
         return ImagesResourceWithRawResponse(self._products.images)
 
@@ -1120,6 +1205,10 @@ class AsyncProductsResourceWithRawResponse:
         self.update_files = async_to_raw_response_wrapper(
             products.update_files,
         )
+
+    @cached_property
+    def translations(self) -> AsyncTranslationsResourceWithRawResponse:
+        return AsyncTranslationsResourceWithRawResponse(self._products.translations)
 
     @cached_property
     def images(self) -> AsyncImagesResourceWithRawResponse:
@@ -1161,6 +1250,10 @@ class ProductsResourceWithStreamingResponse:
         )
 
     @cached_property
+    def translations(self) -> TranslationsResourceWithStreamingResponse:
+        return TranslationsResourceWithStreamingResponse(self._products.translations)
+
+    @cached_property
     def images(self) -> ImagesResourceWithStreamingResponse:
         return ImagesResourceWithStreamingResponse(self._products.images)
 
@@ -1198,6 +1291,10 @@ class AsyncProductsResourceWithStreamingResponse:
         self.update_files = async_to_streamed_response_wrapper(
             products.update_files,
         )
+
+    @cached_property
+    def translations(self) -> AsyncTranslationsResourceWithStreamingResponse:
+        return AsyncTranslationsResourceWithStreamingResponse(self._products.translations)
 
     @cached_property
     def images(self) -> AsyncImagesResourceWithStreamingResponse:

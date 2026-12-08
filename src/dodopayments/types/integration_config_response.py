@@ -83,6 +83,9 @@ class DigitalFilesConfigDigitalFilesFile(BaseModel):
     filename: str
     """Original filename of the attached file."""
 
+    source: Literal["legacy", "digital"]
+    """The type of the file. Use it to select the route that reads the file."""
+
     content_type: Optional[str] = None
     """Optional content-type declared at upload."""
 

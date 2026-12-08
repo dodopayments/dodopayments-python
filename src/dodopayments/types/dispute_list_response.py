@@ -46,5 +46,11 @@ class DisputeListResponse(BaseModel):
     `dodo` for everything Dodo processed itself.
     """
 
+    respond_by: datetime
+    """The time by which the merchant must respond to the dispute, in UTC.
+
+    An open dispute that has no response by this time is accepted.
+    """
+
     is_resolved_by_rdr: Optional[bool] = None
     """Whether the dispute was resolved by Rapid Dispute Resolution"""

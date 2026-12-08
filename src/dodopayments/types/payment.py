@@ -12,12 +12,14 @@ from .charge_type import ChargeType
 from .country_code import CountryCode
 from .intent_status import IntentStatus
 from .three_ds_flow import ThreeDSFlow
+from .accepted_policy import AcceptedPolicy
 from .billing_address import BillingAddress
 from .discount_detail import DiscountDetail
 from .three_ds_status import ThreeDSStatus
 from .refund_list_item import RefundListItem
 from .custom_field_response import CustomFieldResponse
 from .payment_refund_status import PaymentRefundStatus
+from .addon_cart_response_item import AddonCartResponseItem
 from .customer_limited_details import CustomerLimitedDetails
 from .subscription_service_period import SubscriptionServicePeriod
 
@@ -29,8 +31,17 @@ class ProductCart(BaseModel):
 
     quantity: int
 
+    addons: Optional[List[AddonCartResponseItem]] = None
+    """The add-ons of this product line. Empty when the line has no add-ons."""
+
 
 class Payment(BaseModel):
+    accepted_policies: List[AcceptedPolicy]
+    """The policy links that the customer accepted, one item for each brand.
+
+    Empty when `terms_accepted` is false.
+    """
+
     billing: BillingAddress
     """Billing address details for payments"""
 
@@ -130,6 +141,13 @@ class Payment(BaseModel):
     Every subscription that this payment starts or charges, in a stable order. It is
     empty for a one-time payment. It holds the value of `subscription_id` when the
     payment names one subscription.
+    """
+
+    terms_accepted: bool
+    """True when the customer accepted the policy links of the merchant at checkout.
+
+    A later payment of the same subscription (a renewal, a retry or a plan change)
+    shows the acceptance of the first payment of the subscription.
     """
 
     total_amount: int
@@ -259,6 +277,12 @@ class Payment(BaseModel):
     """Amount of tax collected in the currency's smallest unit (e.g.
 
     cents for USD, yen for JPY, fils for KWD)
+    """
+
+    terms_accepted_at: Optional[datetime] = None
+    """The time when the customer accepted the policy links.
+
+    Null when `terms_accepted` is false.
     """
 
     three_ds_flow: Optional[ThreeDSFlow] = None
