@@ -16,6 +16,9 @@ class OneTimeProductCart(BaseModel):
 
     quantity: int
 
+    addons: Optional[List[AddonCartResponseItem]] = None
+    """The add-ons of this product line. Empty when the line has no add-ons."""
+
 
 class SubscriptionCreateResponse(BaseModel):
     addons: List[AddonCartResponseItem]

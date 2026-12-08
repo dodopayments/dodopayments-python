@@ -156,8 +156,8 @@ class CheckoutSessionsResource(SyncAPIResource):
           minimal_address: If true, only zipcode is required when confirm is true; other address fields
               remain optional
 
-              Default is true when `feature_flags.single_page` is true. Otherwise, default is
-              false.
+              Default is true when the session uses the single-page flow. Otherwise, default
+              is false.
 
           payment_method_id: Optional payment method ID to use for this checkout session. Only allowed when
               `confirm` is true. If provided, existing customer id must also be provided.
@@ -259,6 +259,7 @@ class CheckoutSessionsResource(SyncAPIResource):
         self,
         *,
         product_cart: Iterable[ProductItemReqParam],
+        locale: str | Omit = omit,
         allowed_payment_method_types: Optional[List[PaymentMethodTypes]] | Omit = omit,
         billing_address: Optional[CheckoutSessionBillingAddressParam] | Omit = omit,
         billing_currency: Optional[Currency] | Omit = omit,
@@ -296,6 +297,13 @@ class CheckoutSessionsResource(SyncAPIResource):
         A cart holds at most 20 of them, one-time and
               subscription products together. An empty cart is valid for the
               product-collection flow, where the customer chooses the product later.
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           allowed_payment_method_types: Customers will never see payment methods that are not in this list. However,
               adding a method here does not guarantee customers will see it. Availability
@@ -352,8 +360,8 @@ class CheckoutSessionsResource(SyncAPIResource):
           minimal_address: If true, only zipcode is required when confirm is true; other address fields
               remain optional
 
-              Default is true when `feature_flags.single_page` is true. Otherwise, default is
-              false.
+              Default is true when the session uses the single-page flow. Otherwise, default
+              is false.
 
           payment_method_id: Optional payment method ID to use for this checkout session. Only allowed when
               `confirm` is true. If provided, existing customer id must also be provided.
@@ -416,6 +424,7 @@ class CheckoutSessionsResource(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 idempotency_key=idempotency_key,
+                query=maybe_transform({"locale": locale}, checkout_session_preview_params.CheckoutSessionPreviewParams),
             ),
             cast_to=CheckoutSessionPreviewResponse,
         )
@@ -538,8 +547,8 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
           minimal_address: If true, only zipcode is required when confirm is true; other address fields
               remain optional
 
-              Default is true when `feature_flags.single_page` is true. Otherwise, default is
-              false.
+              Default is true when the session uses the single-page flow. Otherwise, default
+              is false.
 
           payment_method_id: Optional payment method ID to use for this checkout session. Only allowed when
               `confirm` is true. If provided, existing customer id must also be provided.
@@ -641,6 +650,7 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
         self,
         *,
         product_cart: Iterable[ProductItemReqParam],
+        locale: str | Omit = omit,
         allowed_payment_method_types: Optional[List[PaymentMethodTypes]] | Omit = omit,
         billing_address: Optional[CheckoutSessionBillingAddressParam] | Omit = omit,
         billing_currency: Optional[Currency] | Omit = omit,
@@ -678,6 +688,13 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
         A cart holds at most 20 of them, one-time and
               subscription products together. An empty cart is valid for the
               product-collection flow, where the customer chooses the product later.
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           allowed_payment_method_types: Customers will never see payment methods that are not in this list. However,
               adding a method here does not guarantee customers will see it. Availability
@@ -734,8 +751,8 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
           minimal_address: If true, only zipcode is required when confirm is true; other address fields
               remain optional
 
-              Default is true when `feature_flags.single_page` is true. Otherwise, default is
-              false.
+              Default is true when the session uses the single-page flow. Otherwise, default
+              is false.
 
           payment_method_id: Optional payment method ID to use for this checkout session. Only allowed when
               `confirm` is true. If provided, existing customer id must also be provided.
@@ -798,6 +815,9 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 idempotency_key=idempotency_key,
+                query=await async_maybe_transform(
+                    {"locale": locale}, checkout_session_preview_params.CheckoutSessionPreviewParams
+                ),
             ),
             cast_to=CheckoutSessionPreviewResponse,
         )

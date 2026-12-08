@@ -1,18 +1,22 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Optional
+from typing import List, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
 from .._models import BaseModel
 from .dispute_stage import DisputeStage
 from .dispute_status import DisputeStatus
+from .accepted_policy import AcceptedPolicy
 from .customer_limited_details import CustomerLimitedDetails
 
 __all__ = ["GetDispute"]
 
 
 class GetDispute(BaseModel):
+    accepted_policies: List[AcceptedPolicy]
+    """The policy links that the customer accepted, one item for each brand."""
+
     amount: str
     """
     The amount involved in the dispute, represented as a string to accommodate
@@ -49,8 +53,14 @@ class GetDispute(BaseModel):
     payment_provider: Literal["stripe", "adyen", "dodo"]
     """Which processor handled the underlying payment.
 
-    `stripe` / `adyen` for BYOP routes (the merchant's own Hyperswitch connector);
+    `stripe` / `adyen` for BYOP routes (the merchant's own payment connector);
     `dodo` for everything Dodo processed itself.
+    """
+
+    respond_by: datetime
+    """The time by which the merchant must respond to the dispute, in UTC.
+
+    An open dispute that has no response by this time is accepted.
     """
 
     is_resolved_by_rdr: Optional[bool] = None
@@ -61,3 +71,11 @@ class GetDispute(BaseModel):
 
     remarks: Optional[str] = None
     """Remarks"""
+
+    terms_accepted_at: Optional[datetime] = None
+    """The time when the customer accepted the policy links of the merchant at
+    checkout.
+
+    For a payment of a subscription, this is the acceptance of the first payment.
+    Null when the customer accepted no policy links.
+    """

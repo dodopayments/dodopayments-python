@@ -117,11 +117,26 @@ class CheckoutSessionFlagsParam(TypedDict, total=False):
     Default is false
     """
 
-    single_page: bool
+    require_terms_acceptance: bool
     """
-    If true, the session uses the single-page checkout flow: the page initializes
-    the payment at load time and confirms it in place, with no separate payment
-    page.
+    If true, the checkout page shows a checkbox for each brand of the purchase with
+    policy links. Set the links with `PUT /brands/{id}/policies`. The customer must
+    tick each checkbox before the payment. Dodo records each acceptance with the
+    payment.
+
+    A minimum of one brand of the checkout must have policy links. You cannot use
+    this flag with `confirm: true`.
 
     Default is false
+    """
+
+    single_page: bool
+    """If true, the session uses the single-page checkout flow.
+
+    The page initializes the payment at load time and confirms it in place, with no
+    separate payment page.
+
+    If false, the session uses the two-page flow.
+
+    If you do not set it, Dodo Payments selects the flow for the session.
     """

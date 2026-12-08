@@ -38,6 +38,12 @@ class Dispute(BaseModel):
     payment_id: str
     """The unique identifier of the payment associated with the dispute."""
 
+    respond_by: datetime
+    """The time by which the merchant must respond to the dispute, in UTC.
+
+    An open dispute that has no response by this time is accepted.
+    """
+
     is_resolved_by_rdr: Optional[bool] = None
     """Whether the dispute was resolved by Rapid Dispute Resolution"""
 
