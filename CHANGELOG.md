@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.128.0](https://github.com/dodopayments/dodopayments-python/compare/v1.127.0...v1.128.0) (2026-12-08)
+
+
+### Features
+
+* **client:** send an X-Idempotency-Key with each call that is not a GET ([bb3be8f](https://github.com/dodopayments/dodopayments-python/commit/bb3be8f14ea861a424e43e9e9267902b7ff6ab24))
+* **client:** send an X-Idempotency-Key with each call that is not a GET ([878ea4e](https://github.com/dodopayments/dodopayments-python/commit/878ea4e2c7a0aa654ded8d9937c37fa4ce315608))
+* **client:** the body field `idempotency_key` is now `api_idempotency_key` in `customers.wallets.ledger_entries.create`, `credit_entitlements.balances.create_ledger_entry` and `webhooks.create`, and the `Idempotency-Key` argument of `billing.invoices.create` and `billing.subscriptions.create` is now `api_idempotency_key`. The argument `idempotency_key` now sets the X-Idempotency-Key header. To keep the permanent duplicate check of a ledger entry, pass `api_idempotency_key`. ([bb3be8f](https://github.com/dodopayments/dodopayments-python/commit/bb3be8f14ea861a424e43e9e9267902b7ff6ab24))
+* **client:** the body field `idempotency_key` is now `api_idempotency_key` in `customers.wallets.ledger_entries.create`, `credit_entitlements.balances.create_ledger_entry` and `webhooks.create`, and the `Idempotency-Key` argument of `billing.invoices.create` and `billing.subscriptions.create` is now `api_idempotency_key`. The argument `idempotency_key` now sets the X-Idempotency-Key header. To keep the permanent duplicate check of a ledger entry, pass `api_idempotency_key`. ([878ea4e](https://github.com/dodopayments/dodopayments-python/commit/878ea4e2c7a0aa654ded8d9937c37fa4ce315608))
+
 ## [1.127.0](https://github.com/dodopayments/dodopayments-python/compare/v1.126.0...v1.127.0) (2026-11-16)
 
 
