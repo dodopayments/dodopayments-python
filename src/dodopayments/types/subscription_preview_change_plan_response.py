@@ -9,6 +9,8 @@ from .._models import BaseModel
 from .currency import Currency
 from .subscription import Subscription
 from .tax_category import TaxCategory
+from .price_breakdown import PriceBreakdown
+from .addon_pricing_model import AddonPricingModel
 
 __all__ = [
     "SubscriptionPreviewChangePlanResponse",
@@ -54,6 +56,9 @@ class ImmediateChargeLineItemAddon(BaseModel):
 
     name: str
 
+    pricing_model: AddonPricingModel
+    """The pricing model of the addon line."""
+
     proration_factor: float
 
     quantity: int
@@ -73,6 +78,12 @@ class ImmediateChargeLineItemAddon(BaseModel):
     unit_price: int
 
     description: Optional[str] = None
+
+    price_breakdown: Optional[PriceBreakdown] = None
+    """The tiers that set the line price, in the addon currency.
+
+    Absent for a flat addon. `unit_price` of a graduated addon is an average.
+    """
 
     tax: Optional[int] = None
 

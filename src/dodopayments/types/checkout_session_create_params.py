@@ -119,8 +119,8 @@ class CheckoutSessionCreateParams(TypedDict, total=False):
     If true, only zipcode is required when confirm is true; other address fields
     remain optional
 
-    Default is true when `feature_flags.single_page` is true. Otherwise, default is
-    false.
+    Default is true when the session uses the single-page flow. Otherwise, default
+    is false.
     """
 
     payment_method_id: Optional[str]
