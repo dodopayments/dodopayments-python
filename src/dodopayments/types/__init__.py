@@ -98,6 +98,7 @@ from .webhook_list_params import WebhookListParams as WebhookListParams
 from .balance_ledger_entry import BalanceLedgerEntry as BalanceLedgerEntry
 from .brand_archive_params import BrandArchiveParams as BrandArchiveParams
 from .cbb_overage_behavior import CbbOverageBehavior as CbbOverageBehavior
+from .checkout_addon_param import CheckoutAddonParam as CheckoutAddonParam
 from .customer_list_params import CustomerListParams as CustomerListParams
 from .discount_list_params import DiscountListParams as DiscountListParams
 from .license_key_duration import LicenseKeyDuration as LicenseKeyDuration

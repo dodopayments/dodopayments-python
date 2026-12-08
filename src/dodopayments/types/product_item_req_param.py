@@ -5,28 +5,9 @@ from __future__ import annotations
 from typing import Iterable, Optional
 from typing_extensions import Required, TypedDict
 
-__all__ = ["ProductItemReqParam", "Addon", "CreditEntitlement"]
+from .checkout_addon_param import CheckoutAddonParam
 
-
-class Addon(TypedDict, total=False):
-    """One add-on of a checkout session line."""
-
-    addon_id: Required[str]
-
-    quantity: Required[int]
-    """Number of units of this addon."""
-
-    max_quantity: Optional[int]
-    """
-    The maximum quantity of this add-on for this session, for one unit of the
-    product. It replaces the add-on maximum. Omit it to keep the add-on maximum.
-    """
-
-    min_quantity: Optional[int]
-    """
-    The minimum quantity of this add-on for this session, for one unit of the
-    product. It replaces the add-on minimum. Omit it to keep the add-on minimum.
-    """
+__all__ = ["ProductItemReqParam", "CreditEntitlement"]
 
 
 class CreditEntitlement(TypedDict, total=False):
@@ -54,7 +35,7 @@ class ProductItemReqParam(TypedDict, total=False):
 
     quantity: Required[int]
 
-    addons: Optional[Iterable[Addon]]
+    addons: Optional[Iterable[CheckoutAddonParam]]
     """The add-ons of this product line.
 
     A subscription line bills them on each renewal. A one-time line charges them one

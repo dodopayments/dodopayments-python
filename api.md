@@ -4,6 +4,7 @@ Types:
 
 ```python
 from dodopayments.types import (
+    CheckoutAddon,
     CheckoutSessionBillingAddress,
     CheckoutSessionCustomization,
     CheckoutSessionFlags,
