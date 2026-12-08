@@ -52,33 +52,37 @@ if TYPE_CHECKING:
         blocklist,
         customers,
         discounts,
+        audit_logs,
         moderation,
         entitlements,
         license_keys,
         usage_events,
         subscriptions,
         app_installation,
+        security_history,
         checkout_sessions,
         credit_entitlements,
         product_collections,
         license_key_instances,
     )
     from .resources.misc import MiscResource, AsyncMiscResource
-    from .resources.addons import AddonsResource, AsyncAddonsResource
-    from .resources.brands import BrandsResource, AsyncBrandsResource
-    from .resources.meters import MetersResource, AsyncMetersResource
     from .resources.refunds import RefundsResource, AsyncRefundsResource
     from .resources.balances import BalancesResource, AsyncBalancesResource
     from .resources.disputes import DisputesResource, AsyncDisputesResource
     from .resources.licenses import LicensesResource, AsyncLicensesResource
     from .resources.payments import PaymentsResource, AsyncPaymentsResource
     from .resources.discounts import DiscountsResource, AsyncDiscountsResource
+    from .resources.audit_logs import AuditLogsResource, AsyncAuditLogsResource
     from .resources.moderation import ModerationResource, AsyncModerationResource
     from .resources.license_keys import LicenseKeysResource, AsyncLicenseKeysResource
     from .resources.usage_events import UsageEventsResource, AsyncUsageEventsResource
+    from .resources.addons.addons import AddonsResource, AsyncAddonsResource
+    from .resources.brands.brands import BrandsResource, AsyncBrandsResource
+    from .resources.meters.meters import MetersResource, AsyncMetersResource
     from .resources.subscriptions import SubscriptionsResource, AsyncSubscriptionsResource
     from .resources.payouts.payouts import PayoutsResource, AsyncPayoutsResource
     from .resources.app_installation import AppInstallationResource, AsyncAppInstallationResource
+    from .resources.security_history import SecurityHistoryResource, AsyncSecurityHistoryResource
     from .resources.checkout_sessions import CheckoutSessionsResource, AsyncCheckoutSessionsResource
     from .resources.invoices.invoices import InvoicesResource, AsyncInvoicesResource
     from .resources.products.products import ProductsResource, AsyncProductsResource
@@ -375,6 +379,18 @@ class DodoPayments(SyncWorkloadIdentityAPIClient):
         from .resources.app_installation import AppInstallationResource
 
         return AppInstallationResource(self)
+
+    @cached_property
+    def audit_logs(self) -> AuditLogsResource:
+        from .resources.audit_logs import AuditLogsResource
+
+        return AuditLogsResource(self)
+
+    @cached_property
+    def security_history(self) -> SecurityHistoryResource:
+        from .resources.security_history import SecurityHistoryResource
+
+        return SecurityHistoryResource(self)
 
     @cached_property
     def with_raw_response(self) -> DodoPaymentsWithRawResponse:
@@ -762,6 +778,18 @@ class AsyncDodoPayments(AsyncWorkloadIdentityAPIClient):
         return AsyncAppInstallationResource(self)
 
     @cached_property
+    def audit_logs(self) -> AsyncAuditLogsResource:
+        from .resources.audit_logs import AsyncAuditLogsResource
+
+        return AsyncAuditLogsResource(self)
+
+    @cached_property
+    def security_history(self) -> AsyncSecurityHistoryResource:
+        from .resources.security_history import AsyncSecurityHistoryResource
+
+        return AsyncSecurityHistoryResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncDodoPaymentsWithRawResponse:
         return AsyncDodoPaymentsWithRawResponse(self)
 
@@ -1046,6 +1074,18 @@ class DodoPaymentsWithRawResponse:
 
         return AppInstallationResourceWithRawResponse(self._client.app_installation)
 
+    @cached_property
+    def audit_logs(self) -> audit_logs.AuditLogsResourceWithRawResponse:
+        from .resources.audit_logs import AuditLogsResourceWithRawResponse
+
+        return AuditLogsResourceWithRawResponse(self._client.audit_logs)
+
+    @cached_property
+    def security_history(self) -> security_history.SecurityHistoryResourceWithRawResponse:
+        from .resources.security_history import SecurityHistoryResourceWithRawResponse
+
+        return SecurityHistoryResourceWithRawResponse(self._client.security_history)
+
 
 class AsyncDodoPaymentsWithRawResponse:
     _client: AsyncDodoPayments
@@ -1208,6 +1248,18 @@ class AsyncDodoPaymentsWithRawResponse:
         from .resources.app_installation import AsyncAppInstallationResourceWithRawResponse
 
         return AsyncAppInstallationResourceWithRawResponse(self._client.app_installation)
+
+    @cached_property
+    def audit_logs(self) -> audit_logs.AsyncAuditLogsResourceWithRawResponse:
+        from .resources.audit_logs import AsyncAuditLogsResourceWithRawResponse
+
+        return AsyncAuditLogsResourceWithRawResponse(self._client.audit_logs)
+
+    @cached_property
+    def security_history(self) -> security_history.AsyncSecurityHistoryResourceWithRawResponse:
+        from .resources.security_history import AsyncSecurityHistoryResourceWithRawResponse
+
+        return AsyncSecurityHistoryResourceWithRawResponse(self._client.security_history)
 
 
 class DodoPaymentsWithStreamedResponse:
@@ -1372,6 +1424,18 @@ class DodoPaymentsWithStreamedResponse:
 
         return AppInstallationResourceWithStreamingResponse(self._client.app_installation)
 
+    @cached_property
+    def audit_logs(self) -> audit_logs.AuditLogsResourceWithStreamingResponse:
+        from .resources.audit_logs import AuditLogsResourceWithStreamingResponse
+
+        return AuditLogsResourceWithStreamingResponse(self._client.audit_logs)
+
+    @cached_property
+    def security_history(self) -> security_history.SecurityHistoryResourceWithStreamingResponse:
+        from .resources.security_history import SecurityHistoryResourceWithStreamingResponse
+
+        return SecurityHistoryResourceWithStreamingResponse(self._client.security_history)
+
 
 class AsyncDodoPaymentsWithStreamedResponse:
     _client: AsyncDodoPayments
@@ -1534,6 +1598,18 @@ class AsyncDodoPaymentsWithStreamedResponse:
         from .resources.app_installation import AsyncAppInstallationResourceWithStreamingResponse
 
         return AsyncAppInstallationResourceWithStreamingResponse(self._client.app_installation)
+
+    @cached_property
+    def audit_logs(self) -> audit_logs.AsyncAuditLogsResourceWithStreamingResponse:
+        from .resources.audit_logs import AsyncAuditLogsResourceWithStreamingResponse
+
+        return AsyncAuditLogsResourceWithStreamingResponse(self._client.audit_logs)
+
+    @cached_property
+    def security_history(self) -> security_history.AsyncSecurityHistoryResourceWithStreamingResponse:
+        from .resources.security_history import AsyncSecurityHistoryResourceWithStreamingResponse
+
+        return AsyncSecurityHistoryResourceWithStreamingResponse(self._client.security_history)
 
 
 Client = DodoPayments
