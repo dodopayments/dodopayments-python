@@ -90,6 +90,12 @@ class ProductCreateParams(TypedDict, total=False):
     means base-only (existing behavior).
     """
 
+    receipt_note: Optional[str]
+    """
+    The note that the receipt email and the receipt PDF of a purchase show for this
+    product, 1 to 1000 characters, not only white space.
+    """
+
 
 class DigitalProductDelivery(TypedDict, total=False):
     """Choose how you would like you digital product delivered
