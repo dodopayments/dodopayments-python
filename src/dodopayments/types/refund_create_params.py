@@ -37,7 +37,11 @@ class Item(TypedDict, total=False):
     """The id of the item (i.e. `product_id` or `addon_id`)"""
 
     amount: Optional[int]
-    """The amount to refund. if None the whole item is refunded"""
+    """The amount to refund, in the smallest unit of the request `currency`.
+
+    Without `currency`, the amount is in the settlement currency. If null, the whole
+    item is refunded.
+    """
 
     tax_inclusive: bool
     """Specify if tax is inclusive of the refund. Default true."""
