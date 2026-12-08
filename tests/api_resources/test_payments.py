@@ -60,6 +60,12 @@ class TestPayments:
                     {
                         "product_id": "product_id",
                         "quantity": 0,
+                        "addons": [
+                            {
+                                "addon_id": "addon_id",
+                                "quantity": 0,
+                            }
+                        ],
                         "amount": 0,
                     }
                 ],
@@ -362,6 +368,12 @@ class TestAsyncPayments:
                     {
                         "product_id": "product_id",
                         "quantity": 0,
+                        "addons": [
+                            {
+                                "addon_id": "addon_id",
+                                "quantity": 0,
+                            }
+                        ],
                         "amount": 0,
                     }
                 ],
