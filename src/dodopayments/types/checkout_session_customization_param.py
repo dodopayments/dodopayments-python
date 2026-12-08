@@ -11,15 +11,43 @@ __all__ = ["CheckoutSessionCustomizationParam"]
 
 
 class CheckoutSessionCustomizationParam(TypedDict, total=False):
+    checkout_variant: Literal["standard", "express"]
+    """Which checkout the buyer sees.
+
+    `express` always uses the single-page checkout, whatever the value of
+    `feature_flags.single_page`.
+
+    Default is `standard`
+    """
+
     force_language: Optional[str]
     """Force the checkout interface to render in a specific language (e.g. `en`, `es`)"""
 
     payment_method_layout: Optional[Literal["accordion", "tabs"]]
     """How a single-page checkout shows the payment methods.
 
-    You can set it only when `feature_flags.single_page` is true.
+    Set it only with `feature_flags.single_page: true`. Otherwise, Dodo Payments can
+    ignore it or refuse the request.
 
-    Default is `accordion`.
+    If you do not set it, Dodo Payments selects the layout.
+    """
+
+    show_inline_discount_input: bool
+    """Show a discount code field in an inline single-page checkout.
+
+    Inline checkouts have no order summary, so the field is off unless you enable it
+    here. It has no effect when `feature_flags.allow_discount_code` is false, or
+    outside an inline single-page checkout.
+
+    Default is false
+    """
+
+    show_non_express_payment_methods: bool
+    """
+    Show the payment methods that are not express (wallet) methods in an express
+    checkout. It has no effect when `checkout_variant` is `standard`.
+
+    Default is true
     """
 
     show_on_demand_tag: bool
