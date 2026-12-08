@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import Literal, Required, TypedDict
+from typing_extensions import Literal, Required, Annotated, TypedDict
 
+from ...._utils import PropertyInfo
 from ...currency import Currency
 
 __all__ = ["LedgerEntryCreateParams"]
@@ -19,7 +20,7 @@ class LedgerEntryCreateParams(TypedDict, total=False):
     entry_type: Required[Literal["credit", "debit"]]
     """Type of ledger entry - credit or debit"""
 
-    idempotency_key: Optional[str]
+    api_idempotency_key: Annotated[Optional[str], PropertyInfo(alias="idempotency_key")]
     """Optional idempotency key to prevent duplicate entries"""
 
     reason: Optional[str]

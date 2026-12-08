@@ -52,6 +52,7 @@ class NotesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BlockedCustomerNote:
         """
         Args:
@@ -62,6 +63,8 @@ class NotesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not entry_id:
             raise ValueError(f"Expected a non-empty value for `entry_id` but received {entry_id!r}")
@@ -69,7 +72,11 @@ class NotesResource(SyncAPIResource):
             path_template("/blocklist/customers/{entry_id}/notes", entry_id=entry_id),
             body=maybe_transform({"text": text}, note_create_params.NoteCreateParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BlockedCustomerNote,
         )
@@ -86,6 +93,7 @@ class NotesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BlockedCustomerNote:
         """
         Args:
@@ -96,6 +104,8 @@ class NotesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not entry_id:
             raise ValueError(f"Expected a non-empty value for `entry_id` but received {entry_id!r}")
@@ -105,7 +115,11 @@ class NotesResource(SyncAPIResource):
             path_template("/blocklist/customers/{entry_id}/notes/{note_id}", entry_id=entry_id, note_id=note_id),
             body=maybe_transform({"text": text}, note_update_params.NoteUpdateParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BlockedCustomerNote,
         )
@@ -142,6 +156,7 @@ class AsyncNotesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BlockedCustomerNote:
         """
         Args:
@@ -152,6 +167,8 @@ class AsyncNotesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not entry_id:
             raise ValueError(f"Expected a non-empty value for `entry_id` but received {entry_id!r}")
@@ -159,7 +176,11 @@ class AsyncNotesResource(AsyncAPIResource):
             path_template("/blocklist/customers/{entry_id}/notes", entry_id=entry_id),
             body=await async_maybe_transform({"text": text}, note_create_params.NoteCreateParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BlockedCustomerNote,
         )
@@ -176,6 +197,7 @@ class AsyncNotesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BlockedCustomerNote:
         """
         Args:
@@ -186,6 +208,8 @@ class AsyncNotesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not entry_id:
             raise ValueError(f"Expected a non-empty value for `entry_id` but received {entry_id!r}")
@@ -195,7 +219,11 @@ class AsyncNotesResource(AsyncAPIResource):
             path_template("/blocklist/customers/{entry_id}/notes/{note_id}", entry_id=entry_id, note_id=note_id),
             body=await async_maybe_transform({"text": text}, note_update_params.NoteUpdateParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BlockedCustomerNote,
         )

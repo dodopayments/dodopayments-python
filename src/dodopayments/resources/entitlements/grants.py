@@ -117,6 +117,7 @@ class GrantsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntitlementGrant:
         """
         For entitlements whose license-key config uses `manual` fulfillment, grants are
@@ -140,6 +141,8 @@ class GrantsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not grant_id:
             raise ValueError(f"Expected a non-empty value for `grant_id` but received {grant_id!r}")
@@ -154,7 +157,11 @@ class GrantsResource(SyncAPIResource):
                 grant_fulfill_license_key_params.GrantFulfillLicenseKeyParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntitlementGrant,
         )
@@ -170,6 +177,7 @@ class GrantsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntitlementGrant:
         """Revoke a single grant.
 
@@ -184,6 +192,8 @@ class GrantsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -192,7 +202,11 @@ class GrantsResource(SyncAPIResource):
         return self._delete(
             path_template("/entitlements/{id}/grants/{grant_id}", id=id, grant_id=grant_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntitlementGrant,
         )
@@ -289,6 +303,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntitlementGrant:
         """
         For entitlements whose license-key config uses `manual` fulfillment, grants are
@@ -312,6 +327,8 @@ class AsyncGrantsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not grant_id:
             raise ValueError(f"Expected a non-empty value for `grant_id` but received {grant_id!r}")
@@ -326,7 +343,11 @@ class AsyncGrantsResource(AsyncAPIResource):
                 grant_fulfill_license_key_params.GrantFulfillLicenseKeyParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntitlementGrant,
         )
@@ -342,6 +363,7 @@ class AsyncGrantsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> EntitlementGrant:
         """Revoke a single grant.
 
@@ -356,6 +378,8 @@ class AsyncGrantsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -364,7 +388,11 @@ class AsyncGrantsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/entitlements/{id}/grants/{grant_id}", id=id, grant_id=grant_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=EntitlementGrant,
         )
