@@ -30,6 +30,7 @@ WebhookEventType: TypeAlias = Literal[
     "subscription.plan_changed",
     "subscription.updated",
     "subscription.update_payment_method",
+    "subscription.payment_method_inactive",
     "invoice.finalized",
     "invoice.sent",
     "invoice.paid",

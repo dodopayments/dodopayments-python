@@ -87,3 +87,9 @@ class Product(BaseModel):
 
     product_collection_id: Optional[str] = None
     """The product collection ID this product belongs to, if any"""
+
+    receipt_note: Optional[str] = None
+    """
+    The note that the receipt email and the receipt PDF of a purchase show for this
+    product. `null` shows that the product has no note.
+    """
