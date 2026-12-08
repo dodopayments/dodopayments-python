@@ -36,7 +36,7 @@ class SubscriptionStartTrialParams(TypedDict, total=False):
     """A saved card of the customer. Automatic charge needs it."""
 
     payment_terms: Optional[PaymentTerms]
-    """The terms of the invoices after the trial."""
+    """The terms of the trial fee invoice and of the invoices after the trial."""
 
     quantity: int
 
@@ -51,7 +51,7 @@ class SubscriptionStartTrialParams(TypedDict, total=False):
     When this is not set, the product trial applies and the trial misuse check runs.
     """
 
-    idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
+    api_idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
 
 
 class BillingAddress(TypedDict, total=False):

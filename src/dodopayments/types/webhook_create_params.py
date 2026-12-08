@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from typing import Dict, List, Optional
-from typing_extensions import Required, TypedDict
+from typing_extensions import Required, Annotated, TypedDict
 
+from .._utils import PropertyInfo
 from .webhook_event_type import WebhookEventType
 
 __all__ = ["WebhookCreateParams"]
@@ -31,7 +32,7 @@ class WebhookCreateParams(TypedDict, total=False):
     headers: Optional[Dict[str, str]]
     """Custom headers to be passed"""
 
-    idempotency_key: Optional[str]
+    api_idempotency_key: Annotated[Optional[str], PropertyInfo(alias="idempotency_key")]
     """The request's idempotency key"""
 
     metadata: Optional[Dict[str, str]]

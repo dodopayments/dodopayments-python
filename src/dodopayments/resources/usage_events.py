@@ -141,7 +141,8 @@ class UsageEventsResource(SyncAPIResource):
         - **Event name filtering**: Filter by event type/name
         - **Meter-based filtering**: Use a meter ID to apply the meter's event name and
           filter criteria automatically
-        - **Time range filtering**: Filter events within a specific date range
+        - **Time range filtering**: Filter events within a specific date range. With no
+          `start`, the endpoint returns the events of the 30 days before `end`
         - **Pagination**: Navigate through large result sets
 
         ## Meter Integration:
@@ -164,7 +165,8 @@ class UsageEventsResource(SyncAPIResource):
         Args:
           customer_id: Filter events by customer ID
 
-          end: Filter events created before this timestamp
+          end: Filter events created before this timestamp (default: 5 minutes after now, the
+              latest timestamp that ingestion accepts)
 
           event_name: Filter events by event name. If both event_name and meter_id are provided, they
               must match the meter's configured event_name
@@ -176,7 +178,8 @@ class UsageEventsResource(SyncAPIResource):
 
           page_size: Number of events to return per page (default: 10)
 
-          start: Filter events created after this timestamp
+          start: Filter events created after this timestamp (default: 30 days before `end`, or
+              before 5 minutes after now when `end` is later)
 
           extra_headers: Send extra headers
 
@@ -220,6 +223,7 @@ class UsageEventsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> UsageEventIngestResponse:
         """
         This endpoint allows you to ingest custom events that can be used for:
@@ -271,12 +275,18 @@ class UsageEventsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/events/ingest",
             body=maybe_transform({"events": events}, usage_event_ingest_params.UsageEventIngestParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=UsageEventIngestResponse,
         )
@@ -396,7 +406,8 @@ class AsyncUsageEventsResource(AsyncAPIResource):
         - **Event name filtering**: Filter by event type/name
         - **Meter-based filtering**: Use a meter ID to apply the meter's event name and
           filter criteria automatically
-        - **Time range filtering**: Filter events within a specific date range
+        - **Time range filtering**: Filter events within a specific date range. With no
+          `start`, the endpoint returns the events of the 30 days before `end`
         - **Pagination**: Navigate through large result sets
 
         ## Meter Integration:
@@ -419,7 +430,8 @@ class AsyncUsageEventsResource(AsyncAPIResource):
         Args:
           customer_id: Filter events by customer ID
 
-          end: Filter events created before this timestamp
+          end: Filter events created before this timestamp (default: 5 minutes after now, the
+              latest timestamp that ingestion accepts)
 
           event_name: Filter events by event name. If both event_name and meter_id are provided, they
               must match the meter's configured event_name
@@ -431,7 +443,8 @@ class AsyncUsageEventsResource(AsyncAPIResource):
 
           page_size: Number of events to return per page (default: 10)
 
-          start: Filter events created after this timestamp
+          start: Filter events created after this timestamp (default: 30 days before `end`, or
+              before 5 minutes after now when `end` is later)
 
           extra_headers: Send extra headers
 
@@ -475,6 +488,7 @@ class AsyncUsageEventsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> UsageEventIngestResponse:
         """
         This endpoint allows you to ingest custom events that can be used for:
@@ -526,12 +540,18 @@ class AsyncUsageEventsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/events/ingest",
             body=await async_maybe_transform({"events": events}, usage_event_ingest_params.UsageEventIngestParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=UsageEventIngestResponse,
         )

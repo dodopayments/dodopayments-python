@@ -28,6 +28,7 @@ from ...types import (
     entitlement_list_params,
     entitlement_create_params,
     entitlement_update_params,
+    entitlement_retrieve_params,
 )
 from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
@@ -40,6 +41,14 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ...pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
+from .translations import (
+    TranslationsResource,
+    AsyncTranslationsResource,
+    TranslationsResourceWithRawResponse,
+    AsyncTranslationsResourceWithRawResponse,
+    TranslationsResourceWithStreamingResponse,
+    AsyncTranslationsResourceWithStreamingResponse,
+)
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.entitlement import Entitlement
 from ...types.metadata_param import MetadataParam
@@ -50,6 +59,10 @@ __all__ = ["EntitlementsResource", "AsyncEntitlementsResource"]
 
 
 class EntitlementsResource(SyncAPIResource):
+    @cached_property
+    def translations(self) -> TranslationsResource:
+        return TranslationsResource(self._client)
+
     @cached_property
     def files(self) -> FilesResource:
         return FilesResource(self._client)
@@ -91,6 +104,7 @@ class EntitlementsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Entitlement:
         """
         POST /entitlements
@@ -113,6 +127,8 @@ class EntitlementsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/entitlements",
@@ -127,7 +143,11 @@ class EntitlementsResource(SyncAPIResource):
                 entitlement_create_params.EntitlementCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Entitlement,
         )
@@ -136,6 +156,7 @@ class EntitlementsResource(SyncAPIResource):
         self,
         id: str,
         *,
+        locale: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -147,6 +168,13 @@ class EntitlementsResource(SyncAPIResource):
         GET /entitlements/{id}
 
         Args:
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -160,7 +188,11 @@ class EntitlementsResource(SyncAPIResource):
         return self._get(
             path_template("/entitlements/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"locale": locale}, entitlement_retrieve_params.EntitlementRetrieveParams),
             ),
             cast_to=Entitlement,
         )
@@ -179,6 +211,7 @@ class EntitlementsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Entitlement:
         """
         PATCH /entitlements/{id}
@@ -200,6 +233,8 @@ class EntitlementsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -215,7 +250,11 @@ class EntitlementsResource(SyncAPIResource):
                 entitlement_update_params.EntitlementUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Entitlement,
         )
@@ -227,6 +266,7 @@ class EntitlementsResource(SyncAPIResource):
             "discord", "telegram", "github", "figma", "framer", "notion", "digital_files", "license_key", "feature_flag"
         ]
         | Omit = omit,
+        locale: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -241,6 +281,13 @@ class EntitlementsResource(SyncAPIResource):
 
         Args:
           integration_type: Filter by integration type
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           page_number: Page number (default 0)
 
@@ -265,6 +312,7 @@ class EntitlementsResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "integration_type": integration_type,
+                        "locale": locale,
                         "page_number": page_number,
                         "page_size": page_size,
                     },
@@ -284,6 +332,7 @@ class EntitlementsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         DELETE /entitlements/{id} (soft-delete)
@@ -296,6 +345,8 @@ class EntitlementsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -303,13 +354,21 @@ class EntitlementsResource(SyncAPIResource):
         return self._delete(
             path_template("/entitlements/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
 
 
 class AsyncEntitlementsResource(AsyncAPIResource):
+    @cached_property
+    def translations(self) -> AsyncTranslationsResource:
+        return AsyncTranslationsResource(self._client)
+
     @cached_property
     def files(self) -> AsyncFilesResource:
         return AsyncFilesResource(self._client)
@@ -351,6 +410,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Entitlement:
         """
         POST /entitlements
@@ -373,6 +433,8 @@ class AsyncEntitlementsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/entitlements",
@@ -387,7 +449,11 @@ class AsyncEntitlementsResource(AsyncAPIResource):
                 entitlement_create_params.EntitlementCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Entitlement,
         )
@@ -396,6 +462,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         self,
         id: str,
         *,
+        locale: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -407,6 +474,13 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         GET /entitlements/{id}
 
         Args:
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -420,7 +494,13 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         return await self._get(
             path_template("/entitlements/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"locale": locale}, entitlement_retrieve_params.EntitlementRetrieveParams
+                ),
             ),
             cast_to=Entitlement,
         )
@@ -439,6 +519,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Entitlement:
         """
         PATCH /entitlements/{id}
@@ -460,6 +541,8 @@ class AsyncEntitlementsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -475,7 +558,11 @@ class AsyncEntitlementsResource(AsyncAPIResource):
                 entitlement_update_params.EntitlementUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Entitlement,
         )
@@ -487,6 +574,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
             "discord", "telegram", "github", "figma", "framer", "notion", "digital_files", "license_key", "feature_flag"
         ]
         | Omit = omit,
+        locale: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -501,6 +589,13 @@ class AsyncEntitlementsResource(AsyncAPIResource):
 
         Args:
           integration_type: Filter by integration type
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           page_number: Page number (default 0)
 
@@ -525,6 +620,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "integration_type": integration_type,
+                        "locale": locale,
                         "page_number": page_number,
                         "page_size": page_size,
                     },
@@ -544,6 +640,7 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         DELETE /entitlements/{id} (soft-delete)
@@ -556,6 +653,8 @@ class AsyncEntitlementsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -563,7 +662,11 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/entitlements/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -588,6 +691,10 @@ class EntitlementsResourceWithRawResponse:
         self.delete = to_raw_response_wrapper(
             entitlements.delete,
         )
+
+    @cached_property
+    def translations(self) -> TranslationsResourceWithRawResponse:
+        return TranslationsResourceWithRawResponse(self._entitlements.translations)
 
     @cached_property
     def files(self) -> FilesResourceWithRawResponse:
@@ -619,6 +726,10 @@ class AsyncEntitlementsResourceWithRawResponse:
         )
 
     @cached_property
+    def translations(self) -> AsyncTranslationsResourceWithRawResponse:
+        return AsyncTranslationsResourceWithRawResponse(self._entitlements.translations)
+
+    @cached_property
     def files(self) -> AsyncFilesResourceWithRawResponse:
         return AsyncFilesResourceWithRawResponse(self._entitlements.files)
 
@@ -648,6 +759,10 @@ class EntitlementsResourceWithStreamingResponse:
         )
 
     @cached_property
+    def translations(self) -> TranslationsResourceWithStreamingResponse:
+        return TranslationsResourceWithStreamingResponse(self._entitlements.translations)
+
+    @cached_property
     def files(self) -> FilesResourceWithStreamingResponse:
         return FilesResourceWithStreamingResponse(self._entitlements.files)
 
@@ -675,6 +790,10 @@ class AsyncEntitlementsResourceWithStreamingResponse:
         self.delete = async_to_streamed_response_wrapper(
             entitlements.delete,
         )
+
+    @cached_property
+    def translations(self) -> AsyncTranslationsResourceWithStreamingResponse:
+        return AsyncTranslationsResourceWithStreamingResponse(self._entitlements.translations)
 
     @cached_property
     def files(self) -> AsyncFilesResourceWithStreamingResponse:

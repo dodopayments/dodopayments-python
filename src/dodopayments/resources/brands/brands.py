@@ -6,27 +6,39 @@ from typing import Optional
 
 import httpx
 
-from ..types import brand_list_params, brand_create_params, brand_update_params, brand_archive_params
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from .._utils import path_template, maybe_transform, async_maybe_transform
-from .._compat import cached_property
-from .._resource import SyncAPIResource, AsyncAPIResource
-from .._response import (
+from ...types import brand_list_params, brand_create_params, brand_update_params, brand_archive_params
+from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
+from .policies import (
+    PoliciesResource,
+    AsyncPoliciesResource,
+    PoliciesResourceWithRawResponse,
+    AsyncPoliciesResourceWithRawResponse,
+    PoliciesResourceWithStreamingResponse,
+    AsyncPoliciesResourceWithStreamingResponse,
+)
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..types.brand import Brand
-from .._base_client import make_request_options
-from ..types.brand_list_response import BrandListResponse
-from ..types.brand_archive_response import BrandArchiveResponse
-from ..types.brand_update_images_response import BrandUpdateImagesResponse
+from ...types.brand import Brand
+from ..._base_client import make_request_options
+from ...types.brand_list_response import BrandListResponse
+from ...types.brand_archive_response import BrandArchiveResponse
+from ...types.brand_update_images_response import BrandUpdateImagesResponse
 
 __all__ = ["BrandsResource", "AsyncBrandsResource"]
 
 
 class BrandsResource(SyncAPIResource):
+    @cached_property
+    def policies(self) -> PoliciesResource:
+        return PoliciesResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> BrandsResourceWithRawResponse:
         """
@@ -60,6 +72,7 @@ class BrandsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Brand:
         """
         Args:
@@ -70,6 +83,8 @@ class BrandsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/brands",
@@ -84,7 +99,11 @@ class BrandsResource(SyncAPIResource):
                 brand_create_params.BrandCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Brand,
         )
@@ -138,6 +157,7 @@ class BrandsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Brand:
         """
         Args:
@@ -150,6 +170,8 @@ class BrandsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -167,7 +189,11 @@ class BrandsResource(SyncAPIResource):
                 brand_update_params.BrandUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Brand,
         )
@@ -219,6 +245,7 @@ class BrandsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BrandArchiveResponse:
         """Archive a brand.
 
@@ -238,6 +265,8 @@ class BrandsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -245,7 +274,11 @@ class BrandsResource(SyncAPIResource):
             path_template("/brands/{id}/archive", id=id),
             body=maybe_transform({"move_products_to": move_products_to}, brand_archive_params.BrandArchiveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BrandArchiveResponse,
         )
@@ -260,6 +293,7 @@ class BrandsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BrandUpdateImagesResponse:
         """
         Args:
@@ -270,19 +304,29 @@ class BrandsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._put(
             path_template("/brands/{id}/images", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BrandUpdateImagesResponse,
         )
 
 
 class AsyncBrandsResource(AsyncAPIResource):
+    @cached_property
+    def policies(self) -> AsyncPoliciesResource:
+        return AsyncPoliciesResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> AsyncBrandsResourceWithRawResponse:
         """
@@ -316,6 +360,7 @@ class AsyncBrandsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Brand:
         """
         Args:
@@ -326,6 +371,8 @@ class AsyncBrandsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/brands",
@@ -340,7 +387,11 @@ class AsyncBrandsResource(AsyncAPIResource):
                 brand_create_params.BrandCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Brand,
         )
@@ -394,6 +445,7 @@ class AsyncBrandsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> Brand:
         """
         Args:
@@ -406,6 +458,8 @@ class AsyncBrandsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -423,7 +477,11 @@ class AsyncBrandsResource(AsyncAPIResource):
                 brand_update_params.BrandUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=Brand,
         )
@@ -477,6 +535,7 @@ class AsyncBrandsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BrandArchiveResponse:
         """Archive a brand.
 
@@ -496,6 +555,8 @@ class AsyncBrandsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
@@ -505,7 +566,11 @@ class AsyncBrandsResource(AsyncAPIResource):
                 {"move_products_to": move_products_to}, brand_archive_params.BrandArchiveParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BrandArchiveResponse,
         )
@@ -520,6 +585,7 @@ class AsyncBrandsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> BrandUpdateImagesResponse:
         """
         Args:
@@ -530,13 +596,19 @@ class AsyncBrandsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._put(
             path_template("/brands/{id}/images", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=BrandUpdateImagesResponse,
         )
@@ -565,6 +637,10 @@ class BrandsResourceWithRawResponse:
             brands.update_images,
         )
 
+    @cached_property
+    def policies(self) -> PoliciesResourceWithRawResponse:
+        return PoliciesResourceWithRawResponse(self._brands.policies)
+
 
 class AsyncBrandsResourceWithRawResponse:
     def __init__(self, brands: AsyncBrandsResource) -> None:
@@ -588,6 +664,10 @@ class AsyncBrandsResourceWithRawResponse:
         self.update_images = async_to_raw_response_wrapper(
             brands.update_images,
         )
+
+    @cached_property
+    def policies(self) -> AsyncPoliciesResourceWithRawResponse:
+        return AsyncPoliciesResourceWithRawResponse(self._brands.policies)
 
 
 class BrandsResourceWithStreamingResponse:
@@ -613,6 +693,10 @@ class BrandsResourceWithStreamingResponse:
             brands.update_images,
         )
 
+    @cached_property
+    def policies(self) -> PoliciesResourceWithStreamingResponse:
+        return PoliciesResourceWithStreamingResponse(self._brands.policies)
+
 
 class AsyncBrandsResourceWithStreamingResponse:
     def __init__(self, brands: AsyncBrandsResource) -> None:
@@ -636,3 +720,7 @@ class AsyncBrandsResourceWithStreamingResponse:
         self.update_images = async_to_streamed_response_wrapper(
             brands.update_images,
         )
+
+    @cached_property
+    def policies(self) -> AsyncPoliciesResourceWithStreamingResponse:
+        return AsyncPoliciesResourceWithStreamingResponse(self._brands.policies)
