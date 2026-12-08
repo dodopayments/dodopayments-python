@@ -110,4 +110,6 @@ PaymentMethodTypes: TypeAlias = Literal[
     "naver_pay",
     "payco",
     "satispay",
+    "splitit",
+    "stripe_link",
 ]
