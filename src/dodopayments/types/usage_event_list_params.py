@@ -16,7 +16,10 @@ class UsageEventListParams(TypedDict, total=False):
     """Filter events by customer ID"""
 
     end: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
-    """Filter events created before this timestamp"""
+    """
+    Filter events created before this timestamp (default: 5 minutes after now, the
+    latest timestamp that ingestion accepts)
+    """
 
     event_name: str
     """Filter events by event name.
@@ -39,4 +42,7 @@ class UsageEventListParams(TypedDict, total=False):
     """Number of events to return per page (default: 10)"""
 
     start: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
-    """Filter events created after this timestamp"""
+    """
+    Filter events created after this timestamp (default: 30 days before `end`, or
+    before 5 minutes after now when `end` is later)
+    """
