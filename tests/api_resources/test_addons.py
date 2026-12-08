@@ -26,7 +26,6 @@ class TestAddons:
         addon = client.addons.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
@@ -36,9 +35,19 @@ class TestAddons:
         addon = client.addons.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
             description="description",
+            max_quantity=0,
+            min_quantity=0,
+            price=0,
+            price_tiers=[
+                {
+                    "min": 0,
+                    "unit_price": 0,
+                    "max": 0,
+                }
+            ],
+            pricing_model="flat",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 
@@ -47,7 +56,6 @@ class TestAddons:
         response = client.addons.with_raw_response.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
         )
 
@@ -61,7 +69,6 @@ class TestAddons:
         with client.addons.with_streaming_response.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
         ) as response:
             assert not response.is_closed
@@ -75,14 +82,22 @@ class TestAddons:
     @parametrize
     def test_method_retrieve(self, client: DodoPayments) -> None:
         addon = client.addons.retrieve(
-            "adn_NX1zdqW4Hbivsqz8vI9dc",
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
+        )
+        assert_matches_type(AddonResponse, addon, path=["response"])
+
+    @parametrize
+    def test_method_retrieve_with_all_params(self, client: DodoPayments) -> None:
+        addon = client.addons.retrieve(
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
+            locale="locale",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 
     @parametrize
     def test_raw_response_retrieve(self, client: DodoPayments) -> None:
         response = client.addons.with_raw_response.retrieve(
-            "adn_NX1zdqW4Hbivsqz8vI9dc",
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
         )
 
         assert response.is_closed is True
@@ -93,7 +108,7 @@ class TestAddons:
     @parametrize
     def test_streaming_response_retrieve(self, client: DodoPayments) -> None:
         with client.addons.with_streaming_response.retrieve(
-            "adn_NX1zdqW4Hbivsqz8vI9dc",
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -107,7 +122,7 @@ class TestAddons:
     def test_path_params_retrieve(self, client: DodoPayments) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             client.addons.with_raw_response.retrieve(
-                "",
+                id="",
             )
 
     @parametrize
@@ -124,8 +139,18 @@ class TestAddons:
             currency="AED",
             description="description",
             image_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            max_quantity=0,
+            min_quantity=0,
             name="name",
             price=0,
+            price_tiers=[
+                {
+                    "min": 0,
+                    "unit_price": 0,
+                    "max": 0,
+                }
+            ],
+            pricing_model="flat",
             tax_category="digital_products",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
@@ -170,6 +195,7 @@ class TestAddons:
     def test_method_list_with_all_params(self, client: DodoPayments) -> None:
         addon = client.addons.list(
             archived=True,
+            locale="locale",
             page_number=0,
             page_size=0,
         )
@@ -320,7 +346,6 @@ class TestAsyncAddons:
         addon = await async_client.addons.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
@@ -330,9 +355,19 @@ class TestAsyncAddons:
         addon = await async_client.addons.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
             description="description",
+            max_quantity=0,
+            min_quantity=0,
+            price=0,
+            price_tiers=[
+                {
+                    "min": 0,
+                    "unit_price": 0,
+                    "max": 0,
+                }
+            ],
+            pricing_model="flat",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 
@@ -341,7 +376,6 @@ class TestAsyncAddons:
         response = await async_client.addons.with_raw_response.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
         )
 
@@ -355,7 +389,6 @@ class TestAsyncAddons:
         async with async_client.addons.with_streaming_response.create(
             currency="AED",
             name="name",
-            price=0,
             tax_category="digital_products",
         ) as response:
             assert not response.is_closed
@@ -369,14 +402,22 @@ class TestAsyncAddons:
     @parametrize
     async def test_method_retrieve(self, async_client: AsyncDodoPayments) -> None:
         addon = await async_client.addons.retrieve(
-            "adn_NX1zdqW4Hbivsqz8vI9dc",
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
+        )
+        assert_matches_type(AddonResponse, addon, path=["response"])
+
+    @parametrize
+    async def test_method_retrieve_with_all_params(self, async_client: AsyncDodoPayments) -> None:
+        addon = await async_client.addons.retrieve(
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
+            locale="locale",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncDodoPayments) -> None:
         response = await async_client.addons.with_raw_response.retrieve(
-            "adn_NX1zdqW4Hbivsqz8vI9dc",
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
         )
 
         assert response.is_closed is True
@@ -387,7 +428,7 @@ class TestAsyncAddons:
     @parametrize
     async def test_streaming_response_retrieve(self, async_client: AsyncDodoPayments) -> None:
         async with async_client.addons.with_streaming_response.retrieve(
-            "adn_NX1zdqW4Hbivsqz8vI9dc",
+            id="adn_NX1zdqW4Hbivsqz8vI9dc",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -401,7 +442,7 @@ class TestAsyncAddons:
     async def test_path_params_retrieve(self, async_client: AsyncDodoPayments) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.addons.with_raw_response.retrieve(
-                "",
+                id="",
             )
 
     @parametrize
@@ -418,8 +459,18 @@ class TestAsyncAddons:
             currency="AED",
             description="description",
             image_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            max_quantity=0,
+            min_quantity=0,
             name="name",
             price=0,
+            price_tiers=[
+                {
+                    "min": 0,
+                    "unit_price": 0,
+                    "max": 0,
+                }
+            ],
+            pricing_model="flat",
             tax_category="digital_products",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
@@ -464,6 +515,7 @@ class TestAsyncAddons:
     async def test_method_list_with_all_params(self, async_client: AsyncDodoPayments) -> None:
         addon = await async_client.addons.list(
             archived=True,
+            locale="locale",
             page_number=0,
             page_size=0,
         )

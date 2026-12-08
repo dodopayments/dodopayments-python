@@ -21,6 +21,12 @@ class RefundListItem(BaseModel):
     is_partial: bool
     """If true the refund is a partial refund"""
 
+    is_refunded_by_ethoca: bool
+    """
+    True when Dodo Payments made this refund automatically because of an Ethoca
+    alert on the payment. An Ethoca alert refund is always a full refund.
+    """
+
     payment_id: str
     """The unique identifier of the payment associated with the refund."""
 
