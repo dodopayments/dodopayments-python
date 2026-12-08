@@ -9,10 +9,18 @@ from ...._utils import path_template, maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import (
+    BinaryAPIResponse,
+    AsyncBinaryAPIResponse,
+    StreamedBinaryAPIResponse,
+    AsyncStreamedBinaryAPIResponse,
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
+    to_custom_raw_response_wrapper,
     async_to_streamed_response_wrapper,
+    to_custom_streamed_response_wrapper,
+    async_to_custom_raw_response_wrapper,
+    async_to_custom_streamed_response_wrapper,
 )
 from ....pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
 from ...._base_client import AsyncPaginator, make_request_options
@@ -60,7 +68,11 @@ class DetailsResource(SyncAPIResource):
         Each entry is
         converted into the payout's currency at the rate the payout settled at. Supports
         pagination via `page_size` (default 10, max 100) and `page_number` (default 0)
-        query parameters.
+        query parameters. A settlement batch payout shows a row in the payout currency
+        at its native amount, and a row in a different currency at the mid-market rate
+        of the payout's conversion. The `currency_conversion` line holds only the
+        conversion fee. `unattributed` is the payout amount less the sum of its rows in
+        the payout currency.
 
         Args:
           page_number: Page number (0-indexed). Default: 0.
@@ -112,7 +124,10 @@ class DetailsResource(SyncAPIResource):
         Each row represents a
         balance ledger entry with columns: Ledger ID, Event Type, Original Amount,
         Original Currency, Reference Object ID, Description, Created At, USD Equivalent
-        Amount, and Payout Currency Amount.
+        Amount, and Payout Currency Amount. A settlement batch payout shows a row in the
+        payout currency at its native amount, and a row in a different currency at the
+        mid-market rate of the payout's conversion. The `currency_conversion` line holds
+        only the conversion fee.
 
         Args:
           extra_headers: Send extra headers
@@ -132,6 +147,46 @@ class DetailsResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=NoneType,
+        )
+
+    def download_xlsx(
+        self,
+        payout_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BinaryAPIResponse:
+        """Downloads the complete payout breakup as an XLSX workbook.
+
+        The workbook has the
+        same 9 columns and rows as the CSV download. A null value is an empty cell. A
+        breakup over 100000 rows is refused with a 422.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not payout_id:
+            raise ValueError(f"Expected a non-empty value for `payout_id` but received {payout_id!r}")
+        extra_headers = {
+            "Accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            **(extra_headers or {}),
+        }
+        return self._get(
+            path_template("/payouts/{payout_id}/breakup/details/xlsx", payout_id=payout_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=BinaryAPIResponse,
         )
 
 
@@ -173,7 +228,11 @@ class AsyncDetailsResource(AsyncAPIResource):
         Each entry is
         converted into the payout's currency at the rate the payout settled at. Supports
         pagination via `page_size` (default 10, max 100) and `page_number` (default 0)
-        query parameters.
+        query parameters. A settlement batch payout shows a row in the payout currency
+        at its native amount, and a row in a different currency at the mid-market rate
+        of the payout's conversion. The `currency_conversion` line holds only the
+        conversion fee. `unattributed` is the payout amount less the sum of its rows in
+        the payout currency.
 
         Args:
           page_number: Page number (0-indexed). Default: 0.
@@ -225,7 +284,10 @@ class AsyncDetailsResource(AsyncAPIResource):
         Each row represents a
         balance ledger entry with columns: Ledger ID, Event Type, Original Amount,
         Original Currency, Reference Object ID, Description, Created At, USD Equivalent
-        Amount, and Payout Currency Amount.
+        Amount, and Payout Currency Amount. A settlement batch payout shows a row in the
+        payout currency at its native amount, and a row in a different currency at the
+        mid-market rate of the payout's conversion. The `currency_conversion` line holds
+        only the conversion fee.
 
         Args:
           extra_headers: Send extra headers
@@ -247,6 +309,46 @@ class AsyncDetailsResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
+    async def download_xlsx(
+        self,
+        payout_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncBinaryAPIResponse:
+        """Downloads the complete payout breakup as an XLSX workbook.
+
+        The workbook has the
+        same 9 columns and rows as the CSV download. A null value is an empty cell. A
+        breakup over 100000 rows is refused with a 422.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not payout_id:
+            raise ValueError(f"Expected a non-empty value for `payout_id` but received {payout_id!r}")
+        extra_headers = {
+            "Accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            **(extra_headers or {}),
+        }
+        return await self._get(
+            path_template("/payouts/{payout_id}/breakup/details/xlsx", payout_id=payout_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AsyncBinaryAPIResponse,
+        )
+
 
 class DetailsResourceWithRawResponse:
     def __init__(self, details: DetailsResource) -> None:
@@ -257,6 +359,10 @@ class DetailsResourceWithRawResponse:
         )
         self.download_csv = to_raw_response_wrapper(
             details.download_csv,
+        )
+        self.download_xlsx = to_custom_raw_response_wrapper(
+            details.download_xlsx,
+            BinaryAPIResponse,
         )
 
 
@@ -270,6 +376,10 @@ class AsyncDetailsResourceWithRawResponse:
         self.download_csv = async_to_raw_response_wrapper(
             details.download_csv,
         )
+        self.download_xlsx = async_to_custom_raw_response_wrapper(
+            details.download_xlsx,
+            AsyncBinaryAPIResponse,
+        )
 
 
 class DetailsResourceWithStreamingResponse:
@@ -282,6 +392,10 @@ class DetailsResourceWithStreamingResponse:
         self.download_csv = to_streamed_response_wrapper(
             details.download_csv,
         )
+        self.download_xlsx = to_custom_streamed_response_wrapper(
+            details.download_xlsx,
+            StreamedBinaryAPIResponse,
+        )
 
 
 class AsyncDetailsResourceWithStreamingResponse:
@@ -293,4 +407,8 @@ class AsyncDetailsResourceWithStreamingResponse:
         )
         self.download_csv = async_to_streamed_response_wrapper(
             details.download_csv,
+        )
+        self.download_xlsx = async_to_custom_streamed_response_wrapper(
+            details.download_xlsx,
+            AsyncStreamedBinaryAPIResponse,
         )

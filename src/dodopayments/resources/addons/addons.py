@@ -2,32 +2,54 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Iterable, Optional
 
 import httpx
 
-from ..types import Currency, TaxCategory, addon_list_params, addon_create_params, addon_update_params
-from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
-from .._utils import path_template, maybe_transform, async_maybe_transform
-from .._compat import cached_property
-from .._resource import SyncAPIResource, AsyncAPIResource
-from .._response import (
+from ...types import (
+    Currency,
+    TaxCategory,
+    AddonPricingModel,
+    addon_list_params,
+    addon_create_params,
+    addon_update_params,
+    addon_retrieve_params,
+)
+from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
-from .._base_client import AsyncPaginator, make_request_options
-from ..types.currency import Currency
-from ..types.tax_category import TaxCategory
-from ..types.addon_response import AddonResponse
-from ..types.addon_update_images_response import AddonUpdateImagesResponse
+from ...pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
+from .translations import (
+    TranslationsResource,
+    AsyncTranslationsResource,
+    TranslationsResourceWithRawResponse,
+    AsyncTranslationsResourceWithRawResponse,
+    TranslationsResourceWithStreamingResponse,
+    AsyncTranslationsResourceWithStreamingResponse,
+)
+from ..._base_client import AsyncPaginator, make_request_options
+from ...types.currency import Currency
+from ...types.tax_category import TaxCategory
+from ...types.addon_response import AddonResponse
+from ...types.addon_pricing_model import AddonPricingModel
+from ...types.addon_price_tier_param import AddonPriceTierParam
+from ...types.addon_update_images_response import AddonUpdateImagesResponse
 
 __all__ = ["AddonsResource", "AsyncAddonsResource"]
 
 
 class AddonsResource(SyncAPIResource):
+    @cached_property
+    def translations(self) -> TranslationsResource:
+        return TranslationsResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> AddonsResourceWithRawResponse:
         """
@@ -52,9 +74,13 @@ class AddonsResource(SyncAPIResource):
         *,
         currency: Currency,
         name: str,
-        price: int,
         tax_category: TaxCategory,
         description: Optional[str] | Omit = omit,
+        max_quantity: Optional[int] | Omit = omit,
+        min_quantity: int | Omit = omit,
+        price: Optional[int] | Omit = omit,
+        price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
+        pricing_model: AddonPricingModel | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -69,11 +95,25 @@ class AddonsResource(SyncAPIResource):
 
           name: Name of the Addon
 
-          price: Amount of the addon
-
           tax_category: Tax category applied to this Addon
 
           description: Optional description of the Addon
+
+          max_quantity: The maximum quantity of the addon for each unit of the product. It must be equal
+              to or more than `min_quantity`, and 1 or more. Omit it for no limit.
+
+          min_quantity: The minimum quantity of the addon for each unit of the product. A value of 1 or
+              more makes the addon required. The default is 0.
+
+          price: The unit price of a flat addon. It is necessary for the flat pricing model. For
+              the volume and graduated pricing models, the server stores the first tier price.
+
+          price_tiers: The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier starts
+              at 1. Each next tier starts at the max of the previous tier plus 1. Only the
+              last tier has a null max. A volume tier needs a unit_price of 1 or more. A
+              graduated tier can have a unit_price of 0, but not all tiers.
+
+          pricing_model: The pricing model of the addon. The default is `flat`.
 
           extra_headers: Send extra headers
 
@@ -91,9 +131,13 @@ class AddonsResource(SyncAPIResource):
                 {
                     "currency": currency,
                     "name": name,
-                    "price": price,
                     "tax_category": tax_category,
                     "description": description,
+                    "max_quantity": max_quantity,
+                    "min_quantity": min_quantity,
+                    "price": price,
+                    "price_tiers": price_tiers,
+                    "pricing_model": pricing_model,
                 },
                 addon_create_params.AddonCreateParams,
             ),
@@ -111,6 +155,7 @@ class AddonsResource(SyncAPIResource):
         self,
         id: str,
         *,
+        locale: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -120,6 +165,13 @@ class AddonsResource(SyncAPIResource):
     ) -> AddonResponse:
         """
         Args:
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -133,7 +185,11 @@ class AddonsResource(SyncAPIResource):
         return self._get(
             path_template("/addons/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"locale": locale}, addon_retrieve_params.AddonRetrieveParams),
             ),
             cast_to=AddonResponse,
         )
@@ -145,8 +201,12 @@ class AddonsResource(SyncAPIResource):
         currency: Optional[Currency] | Omit = omit,
         description: Optional[str] | Omit = omit,
         image_id: Optional[str] | Omit = omit,
+        max_quantity: Optional[int] | Omit = omit,
+        min_quantity: Optional[int] | Omit = omit,
         name: Optional[str] | Omit = omit,
         price: Optional[int] | Omit = omit,
+        price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
+        pricing_model: Optional[AddonPricingModel] | Omit = omit,
         tax_category: Optional[TaxCategory] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -165,9 +225,24 @@ class AddonsResource(SyncAPIResource):
           image_id: Addon image id after its uploaded to S3. Pass `null` to remove the existing
               image, omit to keep it unchanged.
 
+          max_quantity: The maximum quantity of the addon for each unit of the product. Pass `null` to
+              remove the limit, omit to keep it unchanged. Current subscriptions do not
+              change.
+
+          min_quantity: The minimum quantity of the addon for each unit of the product. A value of 1 or
+              more makes the addon required. Omit it to keep the current value. Current
+              subscriptions do not change.
+
           name: Name of the Addon, optional and must be at most 100 characters.
 
-          price: Amount of the addon
+          price: The unit price of a flat addon. For the volume and graduated pricing models, the
+              server stores the first tier price.
+
+          price_tiers: The tiers of a volume or a graduated addon. Omit them to keep the current tiers.
+              A change to the flat pricing model removes the tiers.
+
+          pricing_model: The pricing model of the addon. Omit it to keep the current model. A change
+              applies to new carts and later changes, not to renewals.
 
           tax_category: Tax category of the Addon.
 
@@ -190,8 +265,12 @@ class AddonsResource(SyncAPIResource):
                     "currency": currency,
                     "description": description,
                     "image_id": image_id,
+                    "max_quantity": max_quantity,
+                    "min_quantity": min_quantity,
                     "name": name,
                     "price": price,
+                    "price_tiers": price_tiers,
+                    "pricing_model": pricing_model,
                     "tax_category": tax_category,
                 },
                 addon_update_params.AddonUpdateParams,
@@ -210,6 +289,7 @@ class AddonsResource(SyncAPIResource):
         self,
         *,
         archived: bool | Omit = omit,
+        locale: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -223,6 +303,13 @@ class AddonsResource(SyncAPIResource):
           archived: List archived addons.
 
         The default is false.
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           page_number: Page number default is 0
 
@@ -247,6 +334,7 @@ class AddonsResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "archived": archived,
+                        "locale": locale,
                         "page_number": page_number,
                         "page_size": page_size,
                     },
@@ -375,6 +463,10 @@ class AddonsResource(SyncAPIResource):
 
 class AsyncAddonsResource(AsyncAPIResource):
     @cached_property
+    def translations(self) -> AsyncTranslationsResource:
+        return AsyncTranslationsResource(self._client)
+
+    @cached_property
     def with_raw_response(self) -> AsyncAddonsResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
@@ -398,9 +490,13 @@ class AsyncAddonsResource(AsyncAPIResource):
         *,
         currency: Currency,
         name: str,
-        price: int,
         tax_category: TaxCategory,
         description: Optional[str] | Omit = omit,
+        max_quantity: Optional[int] | Omit = omit,
+        min_quantity: int | Omit = omit,
+        price: Optional[int] | Omit = omit,
+        price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
+        pricing_model: AddonPricingModel | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -415,11 +511,25 @@ class AsyncAddonsResource(AsyncAPIResource):
 
           name: Name of the Addon
 
-          price: Amount of the addon
-
           tax_category: Tax category applied to this Addon
 
           description: Optional description of the Addon
+
+          max_quantity: The maximum quantity of the addon for each unit of the product. It must be equal
+              to or more than `min_quantity`, and 1 or more. Omit it for no limit.
+
+          min_quantity: The minimum quantity of the addon for each unit of the product. A value of 1 or
+              more makes the addon required. The default is 0.
+
+          price: The unit price of a flat addon. It is necessary for the flat pricing model. For
+              the volume and graduated pricing models, the server stores the first tier price.
+
+          price_tiers: The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier starts
+              at 1. Each next tier starts at the max of the previous tier plus 1. Only the
+              last tier has a null max. A volume tier needs a unit_price of 1 or more. A
+              graduated tier can have a unit_price of 0, but not all tiers.
+
+          pricing_model: The pricing model of the addon. The default is `flat`.
 
           extra_headers: Send extra headers
 
@@ -437,9 +547,13 @@ class AsyncAddonsResource(AsyncAPIResource):
                 {
                     "currency": currency,
                     "name": name,
-                    "price": price,
                     "tax_category": tax_category,
                     "description": description,
+                    "max_quantity": max_quantity,
+                    "min_quantity": min_quantity,
+                    "price": price,
+                    "price_tiers": price_tiers,
+                    "pricing_model": pricing_model,
                 },
                 addon_create_params.AddonCreateParams,
             ),
@@ -457,6 +571,7 @@ class AsyncAddonsResource(AsyncAPIResource):
         self,
         id: str,
         *,
+        locale: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -466,6 +581,13 @@ class AsyncAddonsResource(AsyncAPIResource):
     ) -> AddonResponse:
         """
         Args:
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -479,7 +601,11 @@ class AsyncAddonsResource(AsyncAPIResource):
         return await self._get(
             path_template("/addons/{id}", id=id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"locale": locale}, addon_retrieve_params.AddonRetrieveParams),
             ),
             cast_to=AddonResponse,
         )
@@ -491,8 +617,12 @@ class AsyncAddonsResource(AsyncAPIResource):
         currency: Optional[Currency] | Omit = omit,
         description: Optional[str] | Omit = omit,
         image_id: Optional[str] | Omit = omit,
+        max_quantity: Optional[int] | Omit = omit,
+        min_quantity: Optional[int] | Omit = omit,
         name: Optional[str] | Omit = omit,
         price: Optional[int] | Omit = omit,
+        price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
+        pricing_model: Optional[AddonPricingModel] | Omit = omit,
         tax_category: Optional[TaxCategory] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -511,9 +641,24 @@ class AsyncAddonsResource(AsyncAPIResource):
           image_id: Addon image id after its uploaded to S3. Pass `null` to remove the existing
               image, omit to keep it unchanged.
 
+          max_quantity: The maximum quantity of the addon for each unit of the product. Pass `null` to
+              remove the limit, omit to keep it unchanged. Current subscriptions do not
+              change.
+
+          min_quantity: The minimum quantity of the addon for each unit of the product. A value of 1 or
+              more makes the addon required. Omit it to keep the current value. Current
+              subscriptions do not change.
+
           name: Name of the Addon, optional and must be at most 100 characters.
 
-          price: Amount of the addon
+          price: The unit price of a flat addon. For the volume and graduated pricing models, the
+              server stores the first tier price.
+
+          price_tiers: The tiers of a volume or a graduated addon. Omit them to keep the current tiers.
+              A change to the flat pricing model removes the tiers.
+
+          pricing_model: The pricing model of the addon. Omit it to keep the current model. A change
+              applies to new carts and later changes, not to renewals.
 
           tax_category: Tax category of the Addon.
 
@@ -536,8 +681,12 @@ class AsyncAddonsResource(AsyncAPIResource):
                     "currency": currency,
                     "description": description,
                     "image_id": image_id,
+                    "max_quantity": max_quantity,
+                    "min_quantity": min_quantity,
                     "name": name,
                     "price": price,
+                    "price_tiers": price_tiers,
+                    "pricing_model": pricing_model,
                     "tax_category": tax_category,
                 },
                 addon_update_params.AddonUpdateParams,
@@ -556,6 +705,7 @@ class AsyncAddonsResource(AsyncAPIResource):
         self,
         *,
         archived: bool | Omit = omit,
+        locale: str | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -569,6 +719,13 @@ class AsyncAddonsResource(AsyncAPIResource):
           archived: List archived addons.
 
         The default is false.
+
+          locale: Shows the translated name, description and unit of the catalog entities in this
+              locale. The value must be a code from `GET /locales`, for example `fr`. A field
+              with no translation, an unknown code, or no code shows the base text.
+
+              Do not send a text from a localized response back in a create or update request.
+              The base text then changes to the translated text.
 
           page_number: Page number default is 0
 
@@ -593,6 +750,7 @@ class AsyncAddonsResource(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "archived": archived,
+                        "locale": locale,
                         "page_number": page_number,
                         "page_size": page_size,
                     },
@@ -745,6 +903,10 @@ class AddonsResourceWithRawResponse:
             addons.update_images,
         )
 
+    @cached_property
+    def translations(self) -> TranslationsResourceWithRawResponse:
+        return TranslationsResourceWithRawResponse(self._addons.translations)
+
 
 class AsyncAddonsResourceWithRawResponse:
     def __init__(self, addons: AsyncAddonsResource) -> None:
@@ -771,6 +933,10 @@ class AsyncAddonsResourceWithRawResponse:
         self.update_images = async_to_raw_response_wrapper(
             addons.update_images,
         )
+
+    @cached_property
+    def translations(self) -> AsyncTranslationsResourceWithRawResponse:
+        return AsyncTranslationsResourceWithRawResponse(self._addons.translations)
 
 
 class AddonsResourceWithStreamingResponse:
@@ -799,6 +965,10 @@ class AddonsResourceWithStreamingResponse:
             addons.update_images,
         )
 
+    @cached_property
+    def translations(self) -> TranslationsResourceWithStreamingResponse:
+        return TranslationsResourceWithStreamingResponse(self._addons.translations)
+
 
 class AsyncAddonsResourceWithStreamingResponse:
     def __init__(self, addons: AsyncAddonsResource) -> None:
@@ -825,3 +995,7 @@ class AsyncAddonsResourceWithStreamingResponse:
         self.update_images = async_to_streamed_response_wrapper(
             addons.update_images,
         )
+
+    @cached_property
+    def translations(self) -> AsyncTranslationsResourceWithStreamingResponse:
+        return AsyncTranslationsResourceWithStreamingResponse(self._addons.translations)
