@@ -36,6 +36,7 @@ from ._workload_identity import SyncWorkloadIdentityAPIClient, AsyncWorkloadIden
 
 if TYPE_CHECKING:
     from .resources import (
+        me,
         misc,
         addons,
         brands,
@@ -65,6 +66,7 @@ if TYPE_CHECKING:
         product_collections,
         license_key_instances,
     )
+    from .resources.me import MeResource, AsyncMeResource
     from .resources.misc import MiscResource, AsyncMiscResource
     from .resources.refunds import RefundsResource, AsyncRefundsResource
     from .resources.balances import BalancesResource, AsyncBalancesResource
@@ -391,6 +393,12 @@ class DodoPayments(SyncWorkloadIdentityAPIClient):
         from .resources.security_history import SecurityHistoryResource
 
         return SecurityHistoryResource(self)
+
+    @cached_property
+    def me(self) -> MeResource:
+        from .resources.me import MeResource
+
+        return MeResource(self)
 
     @cached_property
     def with_raw_response(self) -> DodoPaymentsWithRawResponse:
@@ -790,6 +798,12 @@ class AsyncDodoPayments(AsyncWorkloadIdentityAPIClient):
         return AsyncSecurityHistoryResource(self)
 
     @cached_property
+    def me(self) -> AsyncMeResource:
+        from .resources.me import AsyncMeResource
+
+        return AsyncMeResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncDodoPaymentsWithRawResponse:
         return AsyncDodoPaymentsWithRawResponse(self)
 
@@ -1086,6 +1100,12 @@ class DodoPaymentsWithRawResponse:
 
         return SecurityHistoryResourceWithRawResponse(self._client.security_history)
 
+    @cached_property
+    def me(self) -> me.MeResourceWithRawResponse:
+        from .resources.me import MeResourceWithRawResponse
+
+        return MeResourceWithRawResponse(self._client.me)
+
 
 class AsyncDodoPaymentsWithRawResponse:
     _client: AsyncDodoPayments
@@ -1260,6 +1280,12 @@ class AsyncDodoPaymentsWithRawResponse:
         from .resources.security_history import AsyncSecurityHistoryResourceWithRawResponse
 
         return AsyncSecurityHistoryResourceWithRawResponse(self._client.security_history)
+
+    @cached_property
+    def me(self) -> me.AsyncMeResourceWithRawResponse:
+        from .resources.me import AsyncMeResourceWithRawResponse
+
+        return AsyncMeResourceWithRawResponse(self._client.me)
 
 
 class DodoPaymentsWithStreamedResponse:
@@ -1436,6 +1462,12 @@ class DodoPaymentsWithStreamedResponse:
 
         return SecurityHistoryResourceWithStreamingResponse(self._client.security_history)
 
+    @cached_property
+    def me(self) -> me.MeResourceWithStreamingResponse:
+        from .resources.me import MeResourceWithStreamingResponse
+
+        return MeResourceWithStreamingResponse(self._client.me)
+
 
 class AsyncDodoPaymentsWithStreamedResponse:
     _client: AsyncDodoPayments
@@ -1610,6 +1642,12 @@ class AsyncDodoPaymentsWithStreamedResponse:
         from .resources.security_history import AsyncSecurityHistoryResourceWithStreamingResponse
 
         return AsyncSecurityHistoryResourceWithStreamingResponse(self._client.security_history)
+
+    @cached_property
+    def me(self) -> me.AsyncMeResourceWithStreamingResponse:
+        from .resources.me import AsyncMeResourceWithStreamingResponse
+
+        return AsyncMeResourceWithStreamingResponse(self._client.me)
 
 
 Client = DodoPayments
