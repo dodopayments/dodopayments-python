@@ -27,6 +27,7 @@ from .filter_type import FilterType as FilterType
 from .get_dispute import GetDispute as GetDispute
 from .license_key import LicenseKey as LicenseKey
 from .locale_info import LocaleInfo as LocaleInfo
+from .me_response import MeResponse as MeResponse
 from .price_param import PriceParam as PriceParam
 from .translation import Translation as Translation
 from .attach_addon import AttachAddon as AttachAddon
@@ -42,6 +43,7 @@ from .dispute_stage import DisputeStage as DisputeStage
 from .dunning_state import DunningState as DunningState
 from .intent_status import IntentStatus as IntentStatus
 from .invoice_event import InvoiceEvent as InvoiceEvent
+from .me_credential import MeCredential as MeCredential
 from .refund_status import RefundStatus as RefundStatus
 from .three_ds_flow import ThreeDSFlow as ThreeDSFlow
 from .time_interval import TimeInterval as TimeInterval
@@ -51,6 +53,7 @@ from .invoice_status import InvoiceStatus as InvoiceStatus
 from .metadata_param import MetadataParam as MetadataParam
 from .accepted_policy import AcceptedPolicy as AcceptedPolicy
 from .billing_address import BillingAddress as BillingAddress
+from .credential_kind import CredentialKind as CredentialKind
 from .discount_detail import DiscountDetail as DiscountDetail
 from .filter_operator import FilterOperator as FilterOperator
 from .price_breakdown import PriceBreakdown as PriceBreakdown
