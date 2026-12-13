@@ -1031,3 +1031,15 @@ Methods:
 Methods:
 
 - <code title="get /security-history">client.security_history.<a href="./src/dodopayments/resources/security_history.py">list</a>(\*\*<a href="src/dodopayments/types/security_history_list_params.py">params</a>) -> <a href="./src/dodopayments/types/audit_entry.py">SyncItemsCursorPagination[AuditEntry]</a></code>
+
+# Me
+
+Types:
+
+```python
+from dodopayments.types import CredentialKind, MeCredential, MeResponse
+```
+
+Methods:
+
+- <code title="get /me">client.me.<a href="./src/dodopayments/resources/me.py">retrieve</a>() -> <a href="./src/dodopayments/types/me_response.py">MeResponse</a></code>
