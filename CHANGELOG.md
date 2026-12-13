@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.130.0](https://github.com/dodopayments/dodopayments-python/compare/v1.129.0...v1.130.0) (2026-12-13)
+
+
+### Features
+
+* expose GET /me as client.me.retrieve() ([9a52fd3](https://github.com/dodopayments/dodopayments-python/commit/9a52fd3aba3dc0e95420e434fcf76f0addb3ceca))
+* expose GET /me as client.me.retrieve() ([b2205e9](https://github.com/dodopayments/dodopayments-python/commit/b2205e926737eb121558af44dd60da32b09d0ce6))
+
 ## [1.129.0](https://github.com/dodopayments/dodopayments-python/compare/v1.128.0...v1.129.0) (2026-12-08)
 
 
