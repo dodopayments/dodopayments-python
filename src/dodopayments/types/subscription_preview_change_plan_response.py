@@ -9,6 +9,7 @@ from .._models import BaseModel
 from .currency import Currency
 from .subscription import Subscription
 from .tax_category import TaxCategory
+from .future_payment import FuturePayment
 from .price_breakdown import PriceBreakdown
 from .addon_pricing_model import AddonPricingModel
 
@@ -78,6 +79,14 @@ class ImmediateChargeLineItemAddon(BaseModel):
     unit_price: int
 
     description: Optional[str] = None
+
+    line_total: Optional[int] = None
+    """The amount of the line in `currency` minor units, before `proration_factor`.
+
+    Like `unit_price`, it includes the tax when `tax_inclusive` is true. `tax` holds
+    the tax of the line. `unit_price` is rounded, so `unit_price` times `quantity`
+    can differ from this value.
+    """
 
     price_breakdown: Optional[PriceBreakdown] = None
     """The tiers that set the line price, in the addon currency.
@@ -167,3 +176,9 @@ class SubscriptionPreviewChangePlanResponse(BaseModel):
 
     new_plan: Subscription
     """Response struct representing subscription details"""
+
+    future_payments: Optional[List[FuturePayment]] = None
+    """The renewals of the new plan, one item each time a code ends.
+
+    Absent when the add-on discounts are off.
+    """
