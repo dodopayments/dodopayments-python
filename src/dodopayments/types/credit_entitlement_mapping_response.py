@@ -5,6 +5,7 @@ from typing import Optional
 from .._models import BaseModel
 from .currency import Currency
 from .time_interval import TimeInterval
+from .auto_top_up_response import AutoTopUpResponse
 from .cbb_overage_behavior import CbbOverageBehavior
 from .cbb_proration_behavior import CbbProrationBehavior
 
@@ -16,6 +17,9 @@ class CreditEntitlementMappingResponse(BaseModel):
 
     id: str
     """Unique ID of this mapping"""
+
+    auto_top_up: AutoTopUpResponse
+    """Auto top-up defaults of the credit entitlement."""
 
     credit_entitlement_id: str
     """ID of the credit entitlement"""

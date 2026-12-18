@@ -12,6 +12,8 @@ from .metadata_param import MetadataParam
 from .subscription_status import SubscriptionStatus
 from .billing_address_param import BillingAddressParam
 from .cancellation_feedback import CancellationFeedback
+from .auto_top_up_request_param import AutoTopUpRequestParam
+from .usage_threshold_failure_action import UsageThresholdFailureAction
 
 __all__ = ["SubscriptionUpdateParams", "CreditEntitlementCart", "DisableOnDemand"]
 
@@ -107,9 +109,28 @@ class SubscriptionUpdateParams(TypedDict, total=False):
 
     tax_id: Optional[str]
 
+    usage_threshold_amount: Optional[int]
+    """
+    When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+    usage at once. Represented in the lowest denomination of the subscription
+    currency. `null` removes the usage threshold. No field keeps the current value.
+    """
+
+    usage_threshold_failure_action: Optional[UsageThresholdFailureAction]
+    """The subscription status after a failed threshold payment.
+
+    The subscription must have a usage threshold. No field keeps the current value.
+    """
+
 
 class CreditEntitlementCart(TypedDict, total=False):
     credit_entitlement_id: Required[str]
+
+    auto_top_up: Optional[AutoTopUpRequestParam]
+    """Auto top-up settings of this credit entitlement on the subscription.
+
+    The object replaces all 4 settings.
+    """
 
     credits_amount: Optional[str]
 

@@ -209,6 +209,12 @@ class TestSubscriptions:
             credit_entitlement_cart=[
                 {
                     "credit_entitlement_id": "credit_entitlement_id",
+                    "auto_top_up": {
+                        "enabled": True,
+                        "credits": "credits",
+                        "max_refills_per_period": 0,
+                        "threshold": "threshold",
+                    },
                     "credits_amount": "credits_amount",
                     "expires_after_days": 0,
                     "low_balance_threshold_percent": 0,
@@ -231,6 +237,8 @@ class TestSubscriptions:
             subscription_period_count=0,
             subscription_period_interval="Day",
             tax_id="tax_id",
+            usage_threshold_amount=0,
+            usage_threshold_failure_action="hold",
         )
         assert_matches_type(Subscription, subscription, path=["response"])
 
@@ -1004,6 +1012,12 @@ class TestAsyncSubscriptions:
             credit_entitlement_cart=[
                 {
                     "credit_entitlement_id": "credit_entitlement_id",
+                    "auto_top_up": {
+                        "enabled": True,
+                        "credits": "credits",
+                        "max_refills_per_period": 0,
+                        "threshold": "threshold",
+                    },
                     "credits_amount": "credits_amount",
                     "expires_after_days": 0,
                     "low_balance_threshold_percent": 0,
@@ -1026,6 +1040,8 @@ class TestAsyncSubscriptions:
             subscription_period_count=0,
             subscription_period_interval="Day",
             tax_id="tax_id",
+            usage_threshold_amount=0,
+            usage_threshold_failure_action="hold",
         )
         assert_matches_type(Subscription, subscription, path=["response"])
 

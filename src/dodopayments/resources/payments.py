@@ -388,6 +388,8 @@ class PaymentsResource(SyncAPIResource):
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         product_id: str | Omit = omit,
+        sort_by: Literal["created_at", "amount"] | Omit = omit,
+        sort_order: Literal["asc", "desc"] | Omit = omit,
         status: Literal[
             "succeeded",
             "failed",
@@ -429,6 +431,17 @@ class PaymentsResource(SyncAPIResource):
 
           product_id: Filter by product id
 
+          sort_by: The field that sets the order of the list. The default is `created_at`. With no
+              `currency` filter, `amount` compares the stored USD equivalent of each payment,
+              at the exchange rate on the payment date. Thus two payments in one currency can
+              be in a different order than their `total_amount`, because the rates on their
+              dates are different. For some adaptive pricing payments, the stored value does
+              not include the adaptive pricing fee. With a `currency` filter, `amount`
+              compares `total_amount`. Payments with the same value are in `created_at` order,
+              then in `payment_id` order. These orders also follow `sort_order`.
+
+          sort_order: The direction of the sort. The default is `desc`.
+
           status: Filter by status
 
           subscription_id: Filter by subscription id
@@ -459,6 +472,8 @@ class PaymentsResource(SyncAPIResource):
                         "page_number": page_number,
                         "page_size": page_size,
                         "product_id": product_id,
+                        "sort_by": sort_by,
+                        "sort_order": sort_order,
                         "status": status,
                         "subscription_id": subscription_id,
                     },
@@ -925,6 +940,8 @@ class AsyncPaymentsResource(AsyncAPIResource):
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         product_id: str | Omit = omit,
+        sort_by: Literal["created_at", "amount"] | Omit = omit,
+        sort_order: Literal["asc", "desc"] | Omit = omit,
         status: Literal[
             "succeeded",
             "failed",
@@ -966,6 +983,17 @@ class AsyncPaymentsResource(AsyncAPIResource):
 
           product_id: Filter by product id
 
+          sort_by: The field that sets the order of the list. The default is `created_at`. With no
+              `currency` filter, `amount` compares the stored USD equivalent of each payment,
+              at the exchange rate on the payment date. Thus two payments in one currency can
+              be in a different order than their `total_amount`, because the rates on their
+              dates are different. For some adaptive pricing payments, the stored value does
+              not include the adaptive pricing fee. With a `currency` filter, `amount`
+              compares `total_amount`. Payments with the same value are in `created_at` order,
+              then in `payment_id` order. These orders also follow `sort_order`.
+
+          sort_order: The direction of the sort. The default is `desc`.
+
           status: Filter by status
 
           subscription_id: Filter by subscription id
@@ -996,6 +1024,8 @@ class AsyncPaymentsResource(AsyncAPIResource):
                         "page_number": page_number,
                         "page_size": page_size,
                         "product_id": product_id,
+                        "sort_by": sort_by,
+                        "sort_order": sort_order,
                         "status": status,
                         "subscription_id": subscription_id,
                     },

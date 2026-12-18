@@ -8,6 +8,7 @@ from typing_extensions import Literal, Required, TypeAlias, TypedDict
 from .currency import Currency
 from .time_interval import TimeInterval
 from .add_meter_to_price_param import AddMeterToPriceParam
+from .usage_threshold_failure_action import UsageThresholdFailureAction
 
 __all__ = ["PriceParam", "OneTimePrice", "RecurringPrice", "UsageBasedPrice"]
 
@@ -258,6 +259,21 @@ class UsageBasedPrice(TypedDict, total=False):
 
     tax_inclusive: Optional[bool]
     """Indicates if the price is tax inclusive"""
+
+    usage_threshold_amount: Optional[int]
+    """
+    When the unbilled usage of a subscription reaches this amount, Dodo Payments
+    charges the unbilled usage at once. Represented in the lowest denomination of
+    the currency. A new subscription copies this value. Null turns it off. In a
+    `PATCH`, no field keeps the current value.
+    """
+
+    usage_threshold_failure_action: Optional[UsageThresholdFailureAction]
+    """The subscription status after a failed threshold payment.
+
+    A new subscription copies this value. Defaults to `continue`. In a `PATCH`, no
+    field keeps the current value.
+    """
 
 
 PriceParam: TypeAlias = Union[OneTimePrice, RecurringPrice, UsageBasedPrice]
