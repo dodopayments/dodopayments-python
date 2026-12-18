@@ -10,6 +10,7 @@ from ...types import (
     Currency,
     TaxCategory,
     AddonPricingModel,
+    AddonTrialBilling,
     addon_list_params,
     addon_create_params,
     addon_update_params,
@@ -39,6 +40,7 @@ from ...types.currency import Currency
 from ...types.tax_category import TaxCategory
 from ...types.addon_response import AddonResponse
 from ...types.addon_pricing_model import AddonPricingModel
+from ...types.addon_trial_billing import AddonTrialBilling
 from ...types.addon_price_tier_param import AddonPriceTierParam
 from ...types.addon_update_images_response import AddonUpdateImagesResponse
 
@@ -81,6 +83,7 @@ class AddonsResource(SyncAPIResource):
         price: Optional[int] | Omit = omit,
         price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
         pricing_model: AddonPricingModel | Omit = omit,
+        trial_billing: AddonTrialBilling | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -115,6 +118,10 @@ class AddonsResource(SyncAPIResource):
 
           pricing_model: The pricing model of the addon. The default is `flat`.
 
+          trial_billing: When the addon bills in a trial of its subscription. `at_trial_end` (the
+              default) bills it with the plan at the trial end. `upfront` charges it at signup
+              and at each change in the trial, for the time until the trial end.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -138,6 +145,7 @@ class AddonsResource(SyncAPIResource):
                     "price": price,
                     "price_tiers": price_tiers,
                     "pricing_model": pricing_model,
+                    "trial_billing": trial_billing,
                 },
                 addon_create_params.AddonCreateParams,
             ),
@@ -208,6 +216,7 @@ class AddonsResource(SyncAPIResource):
         price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
         pricing_model: Optional[AddonPricingModel] | Omit = omit,
         tax_category: Optional[TaxCategory] | Omit = omit,
+        trial_billing: Optional[AddonTrialBilling] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -246,6 +255,10 @@ class AddonsResource(SyncAPIResource):
 
           tax_category: Tax category of the Addon.
 
+          trial_billing: When the addon bills in a trial of its subscription. Omit it to keep the current
+              value. A change applies to new signups and later changes, not to complete
+              charges.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -272,6 +285,7 @@ class AddonsResource(SyncAPIResource):
                     "price_tiers": price_tiers,
                     "pricing_model": pricing_model,
                     "tax_category": tax_category,
+                    "trial_billing": trial_billing,
                 },
                 addon_update_params.AddonUpdateParams,
             ),
@@ -497,6 +511,7 @@ class AsyncAddonsResource(AsyncAPIResource):
         price: Optional[int] | Omit = omit,
         price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
         pricing_model: AddonPricingModel | Omit = omit,
+        trial_billing: AddonTrialBilling | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -531,6 +546,10 @@ class AsyncAddonsResource(AsyncAPIResource):
 
           pricing_model: The pricing model of the addon. The default is `flat`.
 
+          trial_billing: When the addon bills in a trial of its subscription. `at_trial_end` (the
+              default) bills it with the plan at the trial end. `upfront` charges it at signup
+              and at each change in the trial, for the time until the trial end.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -554,6 +573,7 @@ class AsyncAddonsResource(AsyncAPIResource):
                     "price": price,
                     "price_tiers": price_tiers,
                     "pricing_model": pricing_model,
+                    "trial_billing": trial_billing,
                 },
                 addon_create_params.AddonCreateParams,
             ),
@@ -624,6 +644,7 @@ class AsyncAddonsResource(AsyncAPIResource):
         price_tiers: Optional[Iterable[AddonPriceTierParam]] | Omit = omit,
         pricing_model: Optional[AddonPricingModel] | Omit = omit,
         tax_category: Optional[TaxCategory] | Omit = omit,
+        trial_billing: Optional[AddonTrialBilling] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -662,6 +683,10 @@ class AsyncAddonsResource(AsyncAPIResource):
 
           tax_category: Tax category of the Addon.
 
+          trial_billing: When the addon bills in a trial of its subscription. Omit it to keep the current
+              value. A change applies to new signups and later changes, not to complete
+              charges.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -688,6 +713,7 @@ class AsyncAddonsResource(AsyncAPIResource):
                     "price_tiers": price_tiers,
                     "pricing_model": pricing_model,
                     "tax_category": tax_category,
+                    "trial_billing": trial_billing,
                 },
                 addon_update_params.AddonUpdateParams,
             ),

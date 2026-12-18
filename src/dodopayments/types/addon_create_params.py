@@ -8,6 +8,7 @@ from typing_extensions import Required, TypedDict
 from .currency import Currency
 from .tax_category import TaxCategory
 from .addon_pricing_model import AddonPricingModel
+from .addon_trial_billing import AddonTrialBilling
 from .addon_price_tier_param import AddonPriceTierParam
 
 __all__ = ["AddonCreateParams"]
@@ -56,3 +57,11 @@ class AddonCreateParams(TypedDict, total=False):
 
     pricing_model: AddonPricingModel
     """The pricing model of the addon. The default is `flat`."""
+
+    trial_billing: AddonTrialBilling
+    """When the addon bills in a trial of its subscription.
+
+    `at_trial_end` (the default) bills it with the plan at the trial end. `upfront`
+    charges it at signup and at each change in the trial, for the time until the
+    trial end.
+    """

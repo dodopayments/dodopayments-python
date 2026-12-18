@@ -55,6 +55,8 @@ class LicenseKeysResource(SyncAPIResource):
         product_id: str,
         activations_limit: Optional[int] | Omit = omit,
         expires_at: Union[str, datetime, None] | Omit = omit,
+        external_license_id: Optional[str] | Omit = omit,
+        subscription_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -75,6 +77,13 @@ class LicenseKeysResource(SyncAPIResource):
 
           expires_at: Expiration timestamp. Null means the key never expires.
 
+          external_license_id: The ID of the license key on the platform that you used before Dodo. It must be
+              unique in your business. The product must have a license key entitlement.
+
+          subscription_id: Links the key to a subscription of the same customer. The key then gets the
+              status of the subscription, and Dodo makes no second key for it. You cannot send
+              `expires_at` together with this field.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -94,6 +103,8 @@ class LicenseKeysResource(SyncAPIResource):
                     "product_id": product_id,
                     "activations_limit": activations_limit,
                     "expires_at": expires_at,
+                    "external_license_id": external_license_id,
+                    "subscription_id": subscription_id,
                 },
                 license_key_create_params.LicenseKeyCreateParams,
             ),
@@ -298,6 +309,8 @@ class AsyncLicenseKeysResource(AsyncAPIResource):
         product_id: str,
         activations_limit: Optional[int] | Omit = omit,
         expires_at: Union[str, datetime, None] | Omit = omit,
+        external_license_id: Optional[str] | Omit = omit,
+        subscription_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -318,6 +331,13 @@ class AsyncLicenseKeysResource(AsyncAPIResource):
 
           expires_at: Expiration timestamp. Null means the key never expires.
 
+          external_license_id: The ID of the license key on the platform that you used before Dodo. It must be
+              unique in your business. The product must have a license key entitlement.
+
+          subscription_id: Links the key to a subscription of the same customer. The key then gets the
+              status of the subscription, and Dodo makes no second key for it. You cannot send
+              `expires_at` together with this field.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -337,6 +357,8 @@ class AsyncLicenseKeysResource(AsyncAPIResource):
                     "product_id": product_id,
                     "activations_limit": activations_limit,
                     "expires_at": expires_at,
+                    "external_license_id": external_license_id,
+                    "subscription_id": subscription_id,
                 },
                 license_key_create_params.LicenseKeyCreateParams,
             ),

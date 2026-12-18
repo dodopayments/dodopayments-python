@@ -8,6 +8,7 @@ from .currency import Currency
 from .tax_category import TaxCategory
 from .addon_price_tier import AddonPriceTier
 from .addon_pricing_model import AddonPricingModel
+from .addon_trial_billing import AddonTrialBilling
 
 __all__ = ["AddonResponse"]
 
@@ -45,6 +46,9 @@ class AddonResponse(BaseModel):
 
     tax_category: TaxCategory
     """Tax category applied to this Addon"""
+
+    trial_billing: AddonTrialBilling
+    """When the addon bills in a trial of its subscription."""
 
     updated_at: datetime
     """Updated time"""
