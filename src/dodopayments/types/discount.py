@@ -67,7 +67,10 @@ class Discount(BaseModel):
     """
 
     restricted_to: List[str]
-    """List of product IDs to which this discount is restricted."""
+    """The product IDs and the add-on IDs that this discount covers.
+
+    Empty covers all items.
+    """
 
     times_used: int
     """How many times this discount has been used."""

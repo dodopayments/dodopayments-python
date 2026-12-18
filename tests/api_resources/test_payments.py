@@ -183,6 +183,8 @@ class TestPayments:
             page_number=0,
             page_size=0,
             product_id="product_id",
+            sort_by="created_at",
+            sort_order="asc",
             status="succeeded",
             subscription_id="subscription_id",
         )
@@ -491,6 +493,8 @@ class TestAsyncPayments:
             page_number=0,
             page_size=0,
             product_id="product_id",
+            sort_by="created_at",
+            sort_order="asc",
             status="succeeded",
             subscription_id="subscription_id",
         )

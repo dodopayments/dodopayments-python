@@ -15,6 +15,7 @@ from ..types import (
     CollectionMethod,
     SubscriptionStatus,
     CancellationFeedback,
+    UsageThresholdFailureAction,
     subscription_list_params,
     subscription_charge_params,
     subscription_create_params,
@@ -54,6 +55,7 @@ from ..types.subscription_list_response import SubscriptionListResponse
 from ..types.on_demand_subscription_param import OnDemandSubscriptionParam
 from ..types.subscription_charge_response import SubscriptionChargeResponse
 from ..types.subscription_create_response import SubscriptionCreateResponse
+from ..types.usage_threshold_failure_action import UsageThresholdFailureAction
 from ..types.one_time_product_cart_item_param import OneTimeProductCartItemParam
 from ..types.subscription_change_plan_response import SubscriptionChangePlanResponse
 from ..types.subscription_start_trial_response import SubscriptionStartTrialResponse
@@ -315,6 +317,8 @@ class SubscriptionsResource(SyncAPIResource):
         subscription_period_count: Optional[int] | Omit = omit,
         subscription_period_interval: Optional[TimeInterval] | Omit = omit,
         tax_id: Optional[str] | Omit = omit,
+        usage_threshold_amount: Optional[int] | Omit = omit,
+        usage_threshold_failure_action: Optional[UsageThresholdFailureAction] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -367,6 +371,13 @@ class SubscriptionsResource(SyncAPIResource):
               may be supplied alongside `subscription_period_count`; if omitted the existing
               interval is retained.
 
+          usage_threshold_amount: When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+              usage at once. Represented in the lowest denomination of the subscription
+              currency. `null` removes the usage threshold. No field keeps the current value.
+
+          usage_threshold_failure_action: The subscription status after a failed threshold payment. The subscription must
+              have a usage threshold. No field keeps the current value.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -399,6 +410,8 @@ class SubscriptionsResource(SyncAPIResource):
                     "subscription_period_count": subscription_period_count,
                     "subscription_period_interval": subscription_period_interval,
                     "tax_id": tax_id,
+                    "usage_threshold_amount": usage_threshold_amount,
+                    "usage_threshold_failure_action": usage_threshold_failure_action,
                 },
                 subscription_update_params.SubscriptionUpdateParams,
             ),
@@ -1505,6 +1518,8 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         subscription_period_count: Optional[int] | Omit = omit,
         subscription_period_interval: Optional[TimeInterval] | Omit = omit,
         tax_id: Optional[str] | Omit = omit,
+        usage_threshold_amount: Optional[int] | Omit = omit,
+        usage_threshold_failure_action: Optional[UsageThresholdFailureAction] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1557,6 +1572,13 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
               may be supplied alongside `subscription_period_count`; if omitted the existing
               interval is retained.
 
+          usage_threshold_amount: When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+              usage at once. Represented in the lowest denomination of the subscription
+              currency. `null` removes the usage threshold. No field keeps the current value.
+
+          usage_threshold_failure_action: The subscription status after a failed threshold payment. The subscription must
+              have a usage threshold. No field keeps the current value.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1589,6 +1611,8 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
                     "subscription_period_count": subscription_period_count,
                     "subscription_period_interval": subscription_period_interval,
                     "tax_id": tax_id,
+                    "usage_threshold_amount": usage_threshold_amount,
+                    "usage_threshold_failure_action": usage_threshold_failure_action,
                 },
                 subscription_update_params.SubscriptionUpdateParams,
             ),
