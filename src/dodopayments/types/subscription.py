@@ -19,6 +19,7 @@ from .addon_cart_response_item import AddonCartResponseItem
 from .customer_limited_details import CustomerLimitedDetails
 from .meter_cart_response_item import MeterCartResponseItem
 from .subscription_cancelled_by import SubscriptionCancelledBy
+from .usage_threshold_failure_action import UsageThresholdFailureAction
 from .credit_entitlement_cart_response import CreditEntitlementCartResponse
 from .meter_credit_entitlement_cart_response import MeterCreditEntitlementCartResponse
 
@@ -180,4 +181,17 @@ class Subscription(BaseModel):
     Per-unit trial amount after discounts, snapshotted at subscription creation
     (price currency minor units, pre-quantity, pre-tax). Null for a free trial or no
     trial.
+    """
+
+    usage_threshold_amount: Optional[int] = None
+    """
+    When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+    usage at once. Represented in the lowest denomination of the subscription
+    currency. `null` when the subscription has no usage threshold.
+    """
+
+    usage_threshold_failure_action: Optional[UsageThresholdFailureAction] = None
+    """The subscription status after a failed threshold payment.
+
+    `null` when the subscription has no usage threshold.
     """
