@@ -111,7 +111,9 @@ class DiscountsResource(SyncAPIResource):
           preserve_on_plan_change: Whether this discount should be preserved when a subscription changes plans.
               Default: false (discount is removed on plan change)
 
-          restricted_to: List of product IDs to restrict usage (if any).
+          restricted_to: The product IDs and the add-on IDs that the code covers. An ID that starts with
+              `adn_` is an add-on. The code covers only the listed items. No list covers all
+              items.
 
           starts_at: When the discount becomes active, if scheduled for the future. NULL = active
               immediately. Must be strictly before `expires_at` when both are set.
@@ -249,8 +251,11 @@ class DiscountsResource(SyncAPIResource):
           preserve_on_plan_change: Whether this discount should be preserved when a subscription changes plans. If
               not provided, the existing value is kept.
 
-          restricted_to: If present, replaces all restricted product IDs with this new set. To remove all
-              restrictions, send empty array
+          restricted_to: If present, replaces the full list with these product IDs and add-on IDs. Omit
+              it to keep the list. Send an empty array to remove all restrictions. A code made
+              before add-on discounts covers the add-ons of its listed products while the list
+              holds no add-on ID. A running subscription keeps its coverage until its next
+              plan change.
 
           starts_at: If present, update `starts_at` (double-option: send `null` to clear it).
 
@@ -336,7 +341,7 @@ class DiscountsResource(SyncAPIResource):
 
           page_size: Page size (default = 10, max = 100).
 
-          product_id: Filter by product restriction (only discounts that apply to this product)
+          product_id: Filter by restriction: only the discounts that list this product ID or add-on ID
 
           extra_headers: Send extra headers
 
@@ -530,7 +535,9 @@ class AsyncDiscountsResource(AsyncAPIResource):
           preserve_on_plan_change: Whether this discount should be preserved when a subscription changes plans.
               Default: false (discount is removed on plan change)
 
-          restricted_to: List of product IDs to restrict usage (if any).
+          restricted_to: The product IDs and the add-on IDs that the code covers. An ID that starts with
+              `adn_` is an add-on. The code covers only the listed items. No list covers all
+              items.
 
           starts_at: When the discount becomes active, if scheduled for the future. NULL = active
               immediately. Must be strictly before `expires_at` when both are set.
@@ -668,8 +675,11 @@ class AsyncDiscountsResource(AsyncAPIResource):
           preserve_on_plan_change: Whether this discount should be preserved when a subscription changes plans. If
               not provided, the existing value is kept.
 
-          restricted_to: If present, replaces all restricted product IDs with this new set. To remove all
-              restrictions, send empty array
+          restricted_to: If present, replaces the full list with these product IDs and add-on IDs. Omit
+              it to keep the list. Send an empty array to remove all restrictions. A code made
+              before add-on discounts covers the add-ons of its listed products while the list
+              holds no add-on ID. A running subscription keeps its coverage until its next
+              plan change.
 
           starts_at: If present, update `starts_at` (double-option: send `null` to clear it).
 
@@ -755,7 +765,7 @@ class AsyncDiscountsResource(AsyncAPIResource):
 
           page_size: Page size (default = 10, max = 100).
 
-          product_id: Filter by product restriction (only discounts that apply to this product)
+          product_id: Filter by restriction: only the discounts that list this product ID or add-on ID
 
           extra_headers: Send extra headers
 

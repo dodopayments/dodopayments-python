@@ -7,7 +7,10 @@ from .._models import BaseModel
 from .currency import Currency
 from .country_code import CountryCode
 from .tax_category import TaxCategory
+from .future_payment import FuturePayment
 from .price_breakdown import PriceBreakdown
+from .applied_discount import AppliedDiscount
+from .discount_coverage import DiscountCoverage
 from .addon_pricing_model import AddonPricingModel
 
 __all__ = [
@@ -15,6 +18,7 @@ __all__ = [
     "CurrentBreakup",
     "ProductCart",
     "ProductCartCreditEntitlement",
+    "ProductCartCreditEntitlementOverage",
     "ProductCartMeter",
     "ProductCartAddon",
     "RecurringBreakup",
@@ -38,6 +42,15 @@ class CurrentBreakup(BaseModel):
     """Total tax amount"""
 
 
+class ProductCartCreditEntitlementOverage(BaseModel):
+    """Price of each credit used beyond the balance. Null when overage is not billed."""
+
+    currency: Currency
+
+    price_per_unit: str
+    """Price of one credit, in the lowest denomination of `currency`"""
+
+
 class ProductCartCreditEntitlement(BaseModel):
     """
     Minimal credit entitlement info shown at checkout — what credits the customer will receive
@@ -55,6 +68,9 @@ class ProductCartCreditEntitlement(BaseModel):
     credits_amount: str
     """Number of credits granted"""
 
+    overage: Optional[ProductCartCreditEntitlementOverage] = None
+    """Price of each credit used beyond the balance. Null when overage is not billed."""
+
 
 class ProductCartMeter(BaseModel):
     measurement_unit: str
@@ -63,9 +79,18 @@ class ProductCartMeter(BaseModel):
 
     price_per_unit: str
 
+    credit_entitlement_id: Optional[str] = None
+    """The credit entitlement that the usage draws from.
+
+    Null when the meter bills in money.
+    """
+
     description: Optional[str] = None
 
     free_threshold: Optional[int] = None
+
+    meter_units_per_credit: Optional[str] = None
+    """Number of meter units that use one credit"""
 
 
 class ProductCartAddon(BaseModel):
@@ -109,6 +134,18 @@ class ProductCartAddon(BaseModel):
     tax_inclusive: bool
 
     tax_rate: int
+
+    applied_discounts: Optional[List[AppliedDiscount]] = None
+    """
+    The codes that reduce this add-on line, with the deduction of each code on the
+    line. Absent when the add-on discounts are off.
+    """
+
+    billing_starts_at: Optional[datetime] = None
+    """
+    The trial end, when the add-on bills from the trial end: an At trial end add-on
+    of a subscription in a trial. Absent in each other case.
+    """
 
     description: Optional[str] = None
 
@@ -167,6 +204,12 @@ class ProductCart(BaseModel):
 
     addons: Optional[List[ProductCartAddon]] = None
 
+    applied_discounts: Optional[List[AppliedDiscount]] = None
+    """
+    The codes that reduce the product line, with the deduction of each code on the
+    line. Absent when the add-on discounts are off.
+    """
+
     description: Optional[str] = None
 
     discount_amount: Optional[int] = None
@@ -188,6 +231,12 @@ class ProductCart(BaseModel):
 
     name: Optional[str] = None
     """name of the product"""
+
+    stacked_discount_bps: Optional[int] = None
+    """
+    The saving of all the applied discount codes together, in basis points of the
+    unit price before the codes, rounded down. Null when no code changes the price.
+    """
 
     tax: Optional[int] = None
     """total tax"""
@@ -220,6 +269,18 @@ class Subscription(BaseModel):
 
     recurring_amount: int
     """The amount of each renewal, including tax."""
+
+    discount_coverage: Optional[List[DiscountCoverage]] = None
+    """The lines of this subscription that each code covers.
+
+    Absent when the add-on discounts are off.
+    """
+
+    future_payments: Optional[List[FuturePayment]] = None
+    """The renewals of this subscription, one item each time a code ends.
+
+    Absent when the add-on discounts are off.
+    """
 
     next_billing_date: Optional[datetime] = None
     """A preview of the first renewal date.
@@ -269,6 +330,16 @@ class CheckoutSessionPreviewResponse(BaseModel):
 
     total_price: int
     """Total calculate price of the product cart"""
+
+    discount_coverage: Optional[List[DiscountCoverage]] = None
+    """The lines that each code covers. Absent when the add-on discounts are off."""
+
+    future_payments: Optional[List[FuturePayment]] = None
+    """The renewals of the subscription, one item each time a code ends.
+
+    Empty for a cart of more than one subscription: `subscriptions` gives the
+    renewals of each one. Absent when the add-on discounts are off.
+    """
 
     next_billing_date: Optional[datetime] = None
     """

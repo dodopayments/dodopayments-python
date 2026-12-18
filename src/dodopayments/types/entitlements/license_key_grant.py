@@ -42,3 +42,9 @@ class LicenseKeyGrant(BaseModel):
 
     expires_at: Optional[datetime] = None
     """When the license key expires, when applicable."""
+
+    external_license_id: Optional[str] = None
+    """
+    The ID of the license key on the platform that the business used before Dodo, if
+    it gave one. The customer portal always sends null.
+    """

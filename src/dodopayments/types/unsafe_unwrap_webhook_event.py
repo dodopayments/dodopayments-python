@@ -49,8 +49,10 @@ from .subscription_unpaused_webhook_event import SubscriptionUnpausedWebhookEven
 from .credit_overage_charged_webhook_event import CreditOverageChargedWebhookEvent
 from .invoice_payment_failed_webhook_event import InvoicePaymentFailedWebhookEvent
 from .subscription_cancelled_webhook_event import SubscriptionCancelledWebhookEvent
+from .checkout_session_blocked_webhook_event import CheckoutSessionBlockedWebhookEvent
 from .credit_manual_adjustment_webhook_event import CreditManualAdjustmentWebhookEvent
 from .entitlement_grant_failed_webhook_event import EntitlementGrantFailedWebhookEvent
+from .credit_auto_top_up_failed_webhook_event import CreditAutoTopUpFailedWebhookEvent
 from .credit_rollover_forfeited_webhook_event import CreditRolloverForfeitedWebhookEvent
 from .entitlement_grant_created_webhook_event import EntitlementGrantCreatedWebhookEvent
 from .entitlement_grant_revoked_webhook_event import EntitlementGrantRevokedWebhookEvent
@@ -58,6 +60,7 @@ from .subscription_plan_changed_webhook_event import SubscriptionPlanChangedWebh
 from .abandoned_checkout_detected_webhook_event import AbandonedCheckoutDetectedWebhookEvent
 from .entitlement_grant_delivered_webhook_event import EntitlementGrantDeliveredWebhookEvent
 from .abandoned_checkout_recovered_webhook_event import AbandonedCheckoutRecoveredWebhookEvent
+from .credit_auto_top_up_succeeded_webhook_event import CreditAutoTopUpSucceededWebhookEvent
 from .invoice_marked_uncollectable_webhook_event import InvoiceMarkedUncollectableWebhookEvent
 from .subscription_update_payment_method_webhook_event import SubscriptionUpdatePaymentMethodWebhookEvent
 from .subscription_payment_method_inactive_webhook_event import SubscriptionPaymentMethodInactiveWebhookEvent
@@ -68,7 +71,10 @@ UnsafeUnwrapWebhookEvent: TypeAlias = Annotated[
     Union[
         AbandonedCheckoutDetectedWebhookEvent,
         AbandonedCheckoutRecoveredWebhookEvent,
+        CheckoutSessionBlockedWebhookEvent,
         CreditAddedWebhookEvent,
+        CreditAutoTopUpFailedWebhookEvent,
+        CreditAutoTopUpSucceededWebhookEvent,
         CreditBalanceLowWebhookEvent,
         CreditDeductedWebhookEvent,
         CreditExpiredWebhookEvent,

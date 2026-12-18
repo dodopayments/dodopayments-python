@@ -11,6 +11,9 @@ class GrantListParams(TypedDict, total=False):
     customer_id: str
     """Filter by customer ID"""
 
+    external_license_id: str
+    """Filter by the ID of the license key on the platform that you used before Dodo"""
+
     page_number: int
     """Page number (default 0)"""
 
