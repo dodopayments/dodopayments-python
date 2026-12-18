@@ -4,6 +4,7 @@ Types:
 
 ```python
 from dodopayments.types import (
+    AppliedDiscount,
     CheckoutAddon,
     CheckoutSessionBillingAddress,
     CheckoutSessionCustomization,
@@ -12,6 +13,7 @@ from dodopayments.types import (
     CheckoutSessionResponse,
     CheckoutSessionStatus,
     CustomField,
+    DiscountCoverage,
     ProductItemReq,
     SubscriptionData,
     ThemeConfig,
@@ -77,6 +79,7 @@ from dodopayments.types import (
     AttachAddon,
     CancellationFeedback,
     CreditEntitlementCartResponse,
+    FuturePayment,
     MeterCartResponseItem,
     MeterCreditEntitlementCartResponse,
     OnDemandSubscription,
@@ -86,6 +89,7 @@ from dodopayments.types import (
     SubscriptionStatus,
     TimeInterval,
     UpdateSubscriptionPlanReq,
+    UsageThresholdFailureAction,
     SubscriptionCreateResponse,
     SubscriptionListResponse,
     SubscriptionChangePlanResponse,
@@ -517,6 +521,7 @@ from dodopayments.types import (
     AddonPriceTier,
     AddonPricingModel,
     AddonResponse,
+    AddonTrialBilling,
     PriceBreakdown,
     AddonUpdateImagesResponse,
 )
@@ -585,7 +590,10 @@ from dodopayments.types import (
     WebhookRetrieveSecretResponse,
     AbandonedCheckoutDetectedWebhookEvent,
     AbandonedCheckoutRecoveredWebhookEvent,
+    CheckoutSessionBlockedWebhookEvent,
     CreditAddedWebhookEvent,
+    CreditAutoTopUpFailedWebhookEvent,
+    CreditAutoTopUpSucceededWebhookEvent,
     CreditBalanceLowWebhookEvent,
     CreditDeductedWebhookEvent,
     CreditExpiredWebhookEvent,
@@ -642,7 +650,10 @@ from dodopayments.types import (
     SubscriptionUpdatedWebhookEvent,
     AbandonedCheckoutDetectedWebhookEvent,
     AbandonedCheckoutRecoveredWebhookEvent,
+    CheckoutSessionBlockedWebhookEvent,
     CreditAddedWebhookEvent,
+    CreditAutoTopUpFailedWebhookEvent,
+    CreditAutoTopUpSucceededWebhookEvent,
     CreditBalanceLowWebhookEvent,
     CreditDeductedWebhookEvent,
     CreditExpiredWebhookEvent,
@@ -795,7 +806,12 @@ Methods:
 Types:
 
 ```python
-from dodopayments.types import CbbOverageBehavior, CreditEntitlement
+from dodopayments.types import (
+    AutoTopUpRequest,
+    AutoTopUpResponse,
+    CbbOverageBehavior,
+    CreditEntitlement,
+)
 ```
 
 Methods:
@@ -910,8 +926,11 @@ from dodopayments.types.entitlements import EntitlementGrant, LicenseKeyGrant
 
 Methods:
 
+- <code title="post /entitlements/{id}/grants">client.entitlements.grants.<a href="./src/dodopayments/resources/entitlements/grants.py">create</a>(id, \*\*<a href="src/dodopayments/types/entitlements/grant_create_params.py">params</a>) -> <a href="./src/dodopayments/types/entitlements/entitlement_grant.py">EntitlementGrant</a></code>
+- <code title="patch /entitlements/{id}/grants/{grant_id}">client.entitlements.grants.<a href="./src/dodopayments/resources/entitlements/grants.py">update</a>(grant_id, \*, id, \*\*<a href="src/dodopayments/types/entitlements/grant_update_params.py">params</a>) -> <a href="./src/dodopayments/types/entitlements/entitlement_grant.py">EntitlementGrant</a></code>
 - <code title="get /entitlements/{id}/grants">client.entitlements.grants.<a href="./src/dodopayments/resources/entitlements/grants.py">list</a>(id, \*\*<a href="src/dodopayments/types/entitlements/grant_list_params.py">params</a>) -> <a href="./src/dodopayments/types/entitlements/entitlement_grant.py">SyncDefaultPageNumberPagination[EntitlementGrant]</a></code>
 - <code title="post /grants/{grant_id}/license-key">client.entitlements.grants.<a href="./src/dodopayments/resources/entitlements/grants.py">fulfill_license_key</a>(grant_id, \*\*<a href="src/dodopayments/types/entitlements/grant_fulfill_license_key_params.py">params</a>) -> <a href="./src/dodopayments/types/entitlements/entitlement_grant.py">EntitlementGrant</a></code>
+- <code title="get /entitlements/grants">client.entitlements.grants.<a href="./src/dodopayments/resources/entitlements/grants.py">list_all</a>(\*\*<a href="src/dodopayments/types/entitlements/grant_list_all_params.py">params</a>) -> <a href="./src/dodopayments/types/entitlements/entitlement_grant.py">SyncDefaultPageNumberPagination[EntitlementGrant]</a></code>
 - <code title="delete /entitlements/{id}/grants/{grant_id}">client.entitlements.grants.<a href="./src/dodopayments/resources/entitlements/grants.py">revoke</a>(grant_id, \*, id) -> <a href="./src/dodopayments/types/entitlements/entitlement_grant.py">EntitlementGrant</a></code>
 
 # ProductCollections

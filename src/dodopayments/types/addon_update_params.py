@@ -8,6 +8,7 @@ from typing_extensions import TypedDict
 from .currency import Currency
 from .tax_category import TaxCategory
 from .addon_pricing_model import AddonPricingModel
+from .addon_trial_billing import AddonTrialBilling
 from .addon_price_tier_param import AddonPriceTierParam
 
 __all__ = ["AddonUpdateParams"]
@@ -66,3 +67,10 @@ class AddonUpdateParams(TypedDict, total=False):
 
     tax_category: Optional[TaxCategory]
     """Tax category of the Addon."""
+
+    trial_billing: Optional[AddonTrialBilling]
+    """When the addon bills in a trial of its subscription.
+
+    Omit it to keep the current value. A change applies to new signups and later
+    changes, not to complete charges.
+    """

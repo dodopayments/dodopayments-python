@@ -49,6 +49,7 @@ from .three_ds_flow import ThreeDSFlow as ThreeDSFlow
 from .time_interval import TimeInterval as TimeInterval
 from .addon_response import AddonResponse as AddonResponse
 from .dispute_status import DisputeStatus as DisputeStatus
+from .future_payment import FuturePayment as FuturePayment
 from .invoice_status import InvoiceStatus as InvoiceStatus
 from .metadata_param import MetadataParam as MetadataParam
 from .accepted_policy import AcceptedPolicy as AcceptedPolicy
@@ -60,10 +61,12 @@ from .price_breakdown import PriceBreakdown as PriceBreakdown
 from .three_ds_status import ThreeDSStatus as ThreeDSStatus
 from .webhook_details import WebhookDetails as WebhookDetails
 from .addon_price_tier import AddonPriceTier as AddonPriceTier
+from .applied_discount import AppliedDiscount as AppliedDiscount
 from .refund_list_item import RefundListItem as RefundListItem
 from .addon_list_params import AddonListParams as AddonListParams
 from .brand_list_params import BrandListParams as BrandListParams
 from .collection_method import CollectionMethod as CollectionMethod
+from .discount_coverage import DiscountCoverage as DiscountCoverage
 from .event_input_param import EventInputParam as EventInputParam
 from .filter_type_param import FilterTypeParam as FilterTypeParam
 from .github_permission import GitHubPermission as GitHubPermission
@@ -84,6 +87,7 @@ from .theme_config_param import ThemeConfigParam as ThemeConfigParam
 from .webhook_event_type import WebhookEventType as WebhookEventType
 from .addon_create_params import AddonCreateParams as AddonCreateParams
 from .addon_pricing_model import AddonPricingModel as AddonPricingModel
+from .addon_trial_billing import AddonTrialBilling as AddonTrialBilling
 from .addon_update_params import AddonUpdateParams as AddonUpdateParams
 from .brand_create_params import BrandCreateParams as BrandCreateParams
 from .brand_list_response import BrandListResponse as BrandListResponse
@@ -98,6 +102,7 @@ from .payment_list_params import PaymentListParams as PaymentListParams
 from .product_list_params import ProductListParams as ProductListParams
 from .subscription_status import SubscriptionStatus as SubscriptionStatus
 from .webhook_list_params import WebhookListParams as WebhookListParams
+from .auto_top_up_response import AutoTopUpResponse as AutoTopUpResponse
 from .balance_ledger_entry import BalanceLedgerEntry as BalanceLedgerEntry
 from .brand_archive_params import BrandArchiveParams as BrandArchiveParams
 from .cbb_overage_behavior import CbbOverageBehavior as CbbOverageBehavior
@@ -161,6 +166,7 @@ from .integration_config_param import IntegrationConfigParam as IntegrationConfi
 from .meter_cart_response_item import MeterCartResponseItem as MeterCartResponseItem
 from .moderation_screen_params import ModerationScreenParams as ModerationScreenParams
 from .subscription_list_params import SubscriptionListParams as SubscriptionListParams
+from .auto_top_up_request_param import AutoTopUpRequestParam as AutoTopUpRequestParam
 from .checkout_session_response import CheckoutSessionResponse as CheckoutSessionResponse
 from .dispute_won_webhook_event import DisputeWonWebhookEvent as DisputeWonWebhookEvent
 from .entitlement_create_params import EntitlementCreateParams as EntitlementCreateParams
@@ -229,6 +235,7 @@ from .invoice_reopened_webhook_event import InvoiceReopenedWebhookEvent as Invoi
 from .moderation_category_provenance import ModerationCategoryProvenance as ModerationCategoryProvenance
 from .product_collection_list_params import ProductCollectionListParams as ProductCollectionListParams
 from .refund_succeeded_webhook_event import RefundSucceededWebhookEvent as RefundSucceededWebhookEvent
+from .usage_threshold_failure_action import UsageThresholdFailureAction as UsageThresholdFailureAction
 from .attach_credit_entitlement_param import AttachCreditEntitlementParam as AttachCreditEntitlementParam
 from .checkout_session_preview_params import CheckoutSessionPreviewParams as CheckoutSessionPreviewParams
 from .dispute_cancelled_webhook_event import DisputeCancelledWebhookEvent as DisputeCancelledWebhookEvent
@@ -287,6 +294,9 @@ from .product_collection_unarchive_response import (
 from .checkout_session_billing_address_param import (
     CheckoutSessionBillingAddressParam as CheckoutSessionBillingAddressParam,
 )
+from .checkout_session_blocked_webhook_event import (
+    CheckoutSessionBlockedWebhookEvent as CheckoutSessionBlockedWebhookEvent,
+)
 from .credit_manual_adjustment_webhook_event import (
     CreditManualAdjustmentWebhookEvent as CreditManualAdjustmentWebhookEvent,
 )
@@ -298,6 +308,9 @@ from .meter_credit_entitlement_cart_response import (
 )
 from .misc_list_supported_countries_response import (
     MiscListSupportedCountriesResponse as MiscListSupportedCountriesResponse,
+)
+from .credit_auto_top_up_failed_webhook_event import (
+    CreditAutoTopUpFailedWebhookEvent as CreditAutoTopUpFailedWebhookEvent,
 )
 from .credit_rollover_forfeited_webhook_event import (
     CreditRolloverForfeitedWebhookEvent as CreditRolloverForfeitedWebhookEvent,
@@ -340,6 +353,9 @@ from .subscription_update_payment_method_params import (
 )
 from .abandoned_checkout_recovered_webhook_event import (
     AbandonedCheckoutRecoveredWebhookEvent as AbandonedCheckoutRecoveredWebhookEvent,
+)
+from .credit_auto_top_up_succeeded_webhook_event import (
+    CreditAutoTopUpSucceededWebhookEvent as CreditAutoTopUpSucceededWebhookEvent,
 )
 from .customer_list_credit_entitlements_response import (
     CustomerListCreditEntitlementsResponse as CustomerListCreditEntitlementsResponse,

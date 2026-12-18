@@ -48,6 +48,7 @@ class TestAddons:
                 }
             ],
             pricing_model="flat",
+            trial_billing="at_trial_end",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 
@@ -152,6 +153,7 @@ class TestAddons:
             ],
             pricing_model="flat",
             tax_category="digital_products",
+            trial_billing="at_trial_end",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 
@@ -368,6 +370,7 @@ class TestAsyncAddons:
                 }
             ],
             pricing_model="flat",
+            trial_billing="at_trial_end",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 
@@ -472,6 +475,7 @@ class TestAsyncAddons:
             ],
             pricing_model="flat",
             tax_category="digital_products",
+            trial_billing="at_trial_end",
         )
         assert_matches_type(AddonResponse, addon, path=["response"])
 

@@ -9,6 +9,7 @@ from .currency import Currency
 from .time_interval import TimeInterval
 from .cbb_overage_behavior import CbbOverageBehavior
 from .cbb_proration_behavior import CbbProrationBehavior
+from .auto_top_up_request_param import AutoTopUpRequestParam
 
 __all__ = ["AttachCreditEntitlementParam"]
 
@@ -21,6 +22,12 @@ class AttachCreditEntitlementParam(TypedDict, total=False):
 
     credits_amount: Required[str]
     """Number of credits to grant when this product is purchased"""
+
+    auto_top_up: Optional[AutoTopUpRequestParam]
+    """Auto top-up defaults.
+
+    A new subscription copies them. Null turns auto top-up off.
+    """
 
     currency: Optional[Currency]
     """Currency for credit-related pricing"""
