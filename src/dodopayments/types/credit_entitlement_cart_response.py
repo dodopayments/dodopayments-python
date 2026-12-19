@@ -4,6 +4,7 @@ from typing import Optional
 
 from .._models import BaseModel
 from .time_interval import TimeInterval
+from .auto_top_up_response import AutoTopUpResponse
 from .cbb_overage_behavior import CbbOverageBehavior
 
 __all__ = ["CreditEntitlementCartResponse"]
@@ -11,6 +12,9 @@ __all__ = ["CreditEntitlementCartResponse"]
 
 class CreditEntitlementCartResponse(BaseModel):
     """Response struct representing credit entitlement cart details for a subscription"""
+
+    auto_top_up: AutoTopUpResponse
+    """Auto top-up settings of this credit entitlement on the subscription."""
 
     credit_entitlement_id: str
 
@@ -43,6 +47,19 @@ class CreditEntitlementCartResponse(BaseModel):
 
     unit: str
     """Unit label for the credit entitlement (e.g., "API Calls", "Tokens")"""
+
+    auto_top_up_paused: Optional[bool] = None
+    """True after 3 failed auto top-up refills in sequence.
+
+    A new payment method or a turn on ends the pause. Only
+    `GET /subscriptions/{subscription_id}` returns it.
+    """
+
+    auto_top_up_refills_this_period: Optional[int] = None
+    """
+    The auto top-up refills of the current billing period that count toward the cap.
+    Only `GET /subscriptions/{subscription_id}` returns it.
+    """
 
     expires_after_days: Optional[int] = None
 

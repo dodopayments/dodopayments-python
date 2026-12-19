@@ -24,5 +24,8 @@ class BrandArchiveResponse(BaseModel):
     subscriptions_moved: int
     """Count of live subscriptions moved to the target brand."""
 
+    website_domains_moved: int
+    """The number of active website domains that moved to the target brand."""
+
     moved_to_brand_id: Optional[str] = None
     """Brand that received the moved records. Null when no target was given."""

@@ -41,7 +41,7 @@ class DiscountDetail(BaseModel):
     """Whether this discount should be preserved when a subscription changes plans"""
 
     restricted_to: List[str]
-    """List of product IDs to which this discount is restricted"""
+    """The product IDs and the add-on IDs to which this discount is restricted"""
 
     times_used: int
     """How many times this discount has been used"""

@@ -50,6 +50,12 @@ class LicenseKey(BaseModel):
     expires_at: Optional[datetime] = None
     """The timestamp indicating when the license key expires, in UTC."""
 
+    external_license_id: Optional[str] = None
+    """
+    The ID of the license key on the platform that you used before Dodo, if you gave
+    one.
+    """
+
     payment_id: Optional[str] = None
     """The unique identifier of the payment associated with the license key, if any."""
 

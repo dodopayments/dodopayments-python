@@ -31,4 +31,6 @@ class DiscountListParams(TypedDict, total=False):
     """Page size (default = 10, max = 100)."""
 
     product_id: str
-    """Filter by product restriction (only discounts that apply to this product)"""
+    """
+    Filter by restriction: only the discounts that list this product ID or add-on ID
+    """

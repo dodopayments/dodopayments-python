@@ -26,3 +26,17 @@ class LicenseKeyCreateParams(TypedDict, total=False):
 
     expires_at: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
     """Expiration timestamp. Null means the key never expires."""
+
+    external_license_id: Optional[str]
+    """The ID of the license key on the platform that you used before Dodo.
+
+    It must be unique in your business. The product must have a license key
+    entitlement.
+    """
+
+    subscription_id: Optional[str]
+    """Links the key to a subscription of the same customer.
+
+    The key then gets the status of the subscription, and Dodo makes no second key
+    for it. You cannot send `expires_at` together with this field.
+    """
