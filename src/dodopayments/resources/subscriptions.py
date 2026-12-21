@@ -849,8 +849,7 @@ class SubscriptionsResource(SyncAPIResource):
         sort_order: Literal["asc", "desc"] | Omit = omit,
         status: Literal["pending", "active", "on_hold", "paused", "cancelled", "failed", "expired", "past_due"]
         | Omit = omit,
-        statuses: List[Literal["pending", "active", "on_hold", "paused", "cancelled", "failed", "expired", "past_due"]]
-        | Omit = omit,
+        statuses: List[SubscriptionStatus] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2506,8 +2505,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         sort_order: Literal["asc", "desc"] | Omit = omit,
         status: Literal["pending", "active", "on_hold", "paused", "cancelled", "failed", "expired", "past_due"]
         | Omit = omit,
-        statuses: List[Literal["pending", "active", "on_hold", "paused", "cancelled", "failed", "expired", "past_due"]]
-        | Omit = omit,
+        statuses: List[SubscriptionStatus] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,

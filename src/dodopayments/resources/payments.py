@@ -30,6 +30,7 @@ from .._base_client import AsyncPaginator, make_request_options
 from ..types.payment import Payment
 from ..types.currency import Currency
 from ..types.manual_retry import ManualRetry
+from ..types.intent_status import IntentStatus
 from ..types.metadata_param import MetadataParam
 from ..types.manual_retry_state import ManualRetryState
 from ..types.payment_method_types import PaymentMethodTypes
@@ -663,22 +664,7 @@ class PaymentsResource(SyncAPIResource):
             "partially_captured_and_capturable",
         ]
         | Omit = omit,
-        statuses: List[
-            Literal[
-                "succeeded",
-                "failed",
-                "cancelled",
-                "processing",
-                "requires_customer_action",
-                "requires_merchant_action",
-                "requires_payment_method",
-                "requires_confirmation",
-                "requires_capture",
-                "partially_captured",
-                "partially_captured_and_capturable",
-            ]
-        ]
-        | Omit = omit,
+        statuses: List[IntentStatus] | Omit = omit,
         subscription_id: str | Omit = omit,
         total_amount_gte: int | Omit = omit,
         total_amount_lte: int | Omit = omit,
@@ -1529,22 +1515,7 @@ class AsyncPaymentsResource(AsyncAPIResource):
             "partially_captured_and_capturable",
         ]
         | Omit = omit,
-        statuses: List[
-            Literal[
-                "succeeded",
-                "failed",
-                "cancelled",
-                "processing",
-                "requires_customer_action",
-                "requires_merchant_action",
-                "requires_payment_method",
-                "requires_confirmation",
-                "requires_capture",
-                "partially_captured",
-                "partially_captured_and_capturable",
-            ]
-        ]
-        | Omit = omit,
+        statuses: List[IntentStatus] | Omit = omit,
         subscription_id: str | Omit = omit,
         total_amount_gte: int | Omit = omit,
         total_amount_lte: int | Omit = omit,

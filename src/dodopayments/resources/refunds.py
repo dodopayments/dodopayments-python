@@ -23,6 +23,7 @@ from ..pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumber
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.refund import Refund
 from ..types.currency import Currency
+from ..types.refund_status import RefundStatus
 from ..types.metadata_param import MetadataParam
 from ..types.refund_list_item import RefundListItem
 
@@ -557,7 +558,7 @@ class RefundsResource(SyncAPIResource):
         sort_by: Literal["created_at", "amount"] | Omit = omit,
         sort_order: Literal["asc", "desc"] | Omit = omit,
         status: Literal["succeeded", "failed", "pending", "review"] | Omit = omit,
-        statuses: List[Literal["succeeded", "failed", "pending", "review"]] | Omit = omit,
+        statuses: List[RefundStatus] | Omit = omit,
         subscription_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1175,7 +1176,7 @@ class AsyncRefundsResource(AsyncAPIResource):
         sort_by: Literal["created_at", "amount"] | Omit = omit,
         sort_order: Literal["asc", "desc"] | Omit = omit,
         status: Literal["succeeded", "failed", "pending", "review"] | Omit = omit,
-        statuses: List[Literal["succeeded", "failed", "pending", "review"]] | Omit = omit,
+        statuses: List[RefundStatus] | Omit = omit,
         subscription_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.

@@ -7,6 +7,7 @@ from datetime import datetime
 from typing_extensions import Literal, Annotated, TypedDict
 
 from .._utils import PropertyInfo
+from .refund_status import RefundStatus
 
 __all__ = ["RefundListParams"]
 
@@ -467,7 +468,7 @@ class RefundListParams(TypedDict, total=False):
     status: Literal["succeeded", "failed", "pending", "review"]
     """Filter by status"""
 
-    statuses: List[Literal["succeeded", "failed", "pending", "review"]]
+    statuses: List[RefundStatus]
     """Filter by more than one status.
 
     Each refund in the list has one of these statuses. With `status`, each refund

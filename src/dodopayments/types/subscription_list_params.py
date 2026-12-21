@@ -7,6 +7,7 @@ from datetime import datetime
 from typing_extensions import Literal, Annotated, TypedDict
 
 from .._utils import PropertyInfo
+from .subscription_status import SubscriptionStatus
 
 __all__ = ["SubscriptionListParams"]
 
@@ -501,7 +502,7 @@ class SubscriptionListParams(TypedDict, total=False):
     status: Literal["pending", "active", "on_hold", "paused", "cancelled", "failed", "expired", "past_due"]
     """Filter by status"""
 
-    statuses: List[Literal["pending", "active", "on_hold", "paused", "cancelled", "failed", "expired", "past_due"]]
+    statuses: List[SubscriptionStatus]
     """Filter by more than one status.
 
     Each subscription in the list has one of these statuses. With `status`, each

@@ -8,6 +8,7 @@ from typing_extensions import Literal, Annotated, TypedDict
 
 from .._types import SequenceNotStr
 from .._utils import PropertyInfo
+from .intent_status import IntentStatus
 
 __all__ = ["PaymentListParams"]
 
@@ -507,21 +508,7 @@ class PaymentListParams(TypedDict, total=False):
     ]
     """Filter by status"""
 
-    statuses: List[
-        Literal[
-            "succeeded",
-            "failed",
-            "cancelled",
-            "processing",
-            "requires_customer_action",
-            "requires_merchant_action",
-            "requires_payment_method",
-            "requires_confirmation",
-            "requires_capture",
-            "partially_captured",
-            "partially_captured_and_capturable",
-        ]
-    ]
+    statuses: List[IntentStatus]
     """Filter by more than one status.
 
     Each payment in the list has one of these statuses. With `status`, each payment
