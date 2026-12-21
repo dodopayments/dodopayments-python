@@ -274,7 +274,7 @@ wheels = [
 
 [[package]]
 name = "dodopayments"
-version = "1.131.0"
+version = "1.132.0"
 source = { editable = "." }
 dependencies = [
     { name = "anyio" },

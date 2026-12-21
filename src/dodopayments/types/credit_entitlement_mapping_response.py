@@ -33,6 +33,12 @@ class CreditEntitlementMappingResponse(BaseModel):
     credits_amount: str
     """Number of credits granted"""
 
+    expires_at_renewal: bool
+    """
+    Whether the unused subscription credits expire at the next renewal or plan
+    change
+    """
+
     overage_behavior: CbbOverageBehavior
     """Controls how overage is handled at billing cycle end."""
 
