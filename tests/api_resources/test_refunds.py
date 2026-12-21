@@ -113,12 +113,20 @@ class TestRefunds:
     @parametrize
     def test_method_list_with_all_params(self, client: DodoPayments) -> None:
         refund = client.refunds.list(
+            amount_gte=0,
+            amount_lte=0,
+            billing_country=["AF"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            currency="AED",
             customer_id="customer_id",
             page_number=0,
             page_size=0,
+            q="q",
+            sort_by="created_at",
+            sort_order="asc",
             status="succeeded",
+            statuses=["succeeded"],
             subscription_id="subscription_id",
         )
         assert_matches_type(SyncDefaultPageNumberPagination[RefundListItem], refund, path=["response"])
@@ -243,12 +251,20 @@ class TestAsyncRefunds:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncDodoPayments) -> None:
         refund = await async_client.refunds.list(
+            amount_gte=0,
+            amount_lte=0,
+            billing_country=["AF"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            currency="AED",
             customer_id="customer_id",
             page_number=0,
             page_size=0,
+            q="q",
+            sort_by="created_at",
+            sort_order="asc",
             status="succeeded",
+            statuses=["succeeded"],
             subscription_id="subscription_id",
         )
         assert_matches_type(AsyncDefaultPageNumberPagination[RefundListItem], refund, path=["response"])
