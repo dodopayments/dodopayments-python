@@ -4,6 +4,7 @@ from typing import Optional
 from datetime import datetime
 
 from .._models import BaseModel
+from .fee_amount import FeeAmount
 from .dispute_stage import DisputeStage
 from .dispute_status import DisputeStatus
 
@@ -42,6 +43,13 @@ class Dispute(BaseModel):
     """The time by which the merchant must respond to the dispute, in UTC.
 
     An open dispute that has no response by this time is accepted.
+    """
+
+    fee: Optional[FeeAmount] = None
+    """Dodo's fee for this dispute, net of reversals.
+
+    It changes when the dispute is resolved through Visa RDR. Null when no fee
+    applies.
     """
 
     is_resolved_by_rdr: Optional[bool] = None

@@ -256,6 +256,15 @@ class Payment(BaseModel):
     None if no succeeded refunds exist.
     """
 
+    settlement_fee: Optional[int] = None
+    """Dodo's fees for this payment, less any fee credit, in `settlement_currency`.
+
+    It is null until the fees are posted. Normally they are posted when the payment
+    succeeds. For IC++ pricing, it is null until the processor settles the payment.
+    It is also null when a fee row is in another currency, for example the USD BYOP
+    fee of a payment that settles in another currency.
+    """
+
     settlement_tax: Optional[int] = None
     """
     This represents the portion of settlement_amount that corresponds to taxes
