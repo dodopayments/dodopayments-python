@@ -6,6 +6,7 @@ from datetime import datetime
 from .._models import BaseModel
 from .currency import Currency
 from .metadata import Metadata
+from .fee_amount import FeeAmount
 from .refund_status import RefundStatus
 from .customer_limited_details import CustomerLimitedDetails
 from .refund_network_reference_type import RefundNetworkReferenceType
@@ -52,6 +53,12 @@ class Refund(BaseModel):
 
     currency: Optional[Currency] = None
     """The currency of the refund, represented as an ISO 4217 currency code."""
+
+    fee: Optional[FeeAmount] = None
+    """Dodo's fee for this refund, net of reversals.
+
+    It changes when the refund fails. Null when no fee applies.
+    """
 
     network_reference: Optional[str] = None
     """The reference number that the card network or the bank gives to the refund.

@@ -281,16 +281,27 @@ class TestSubscriptions:
     @parametrize
     def test_method_list_with_all_params(self, client: DodoPayments) -> None:
         subscription = client.subscriptions.list(
+            billing_country=["AF"],
             brand_id="brand_id",
             cancel_at_next_billing_date=True,
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            currency="AED",
             customer_id="customer_id",
             locale="locale",
+            next_billing_date_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            next_billing_date_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             page_number=0,
             page_size=0,
+            payment_frequency_interval=["Day"],
             product_id="product_id",
+            q="q",
+            recurring_pre_tax_amount_gte=0,
+            recurring_pre_tax_amount_lte=0,
+            sort_by="created_at",
+            sort_order="asc",
             status="pending",
+            statuses=["pending"],
         )
         assert_matches_type(SyncDefaultPageNumberPagination[SubscriptionListResponse], subscription, path=["response"])
 
@@ -1084,16 +1095,27 @@ class TestAsyncSubscriptions:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncDodoPayments) -> None:
         subscription = await async_client.subscriptions.list(
+            billing_country=["AF"],
             brand_id="brand_id",
             cancel_at_next_billing_date=True,
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            currency="AED",
             customer_id="customer_id",
             locale="locale",
+            next_billing_date_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            next_billing_date_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             page_number=0,
             page_size=0,
+            payment_frequency_interval=["Day"],
             product_id="product_id",
+            q="q",
+            recurring_pre_tax_amount_gte=0,
+            recurring_pre_tax_amount_lte=0,
+            sort_by="created_at",
+            sort_order="asc",
             status="pending",
+            statuses=["pending"],
         )
         assert_matches_type(AsyncDefaultPageNumberPagination[SubscriptionListResponse], subscription, path=["response"])
 
