@@ -135,6 +135,11 @@ class CreditEntitlementCart(TypedDict, total=False):
     credits_amount: Optional[str]
 
     expires_after_days: Optional[int]
+    """The number of days until the credits of each new grant expire.
+
+    On a row with `expires_at_renewal`, the credits also expire at the next renewal
+    or plan change. The earlier time applies.
+    """
 
     low_balance_threshold_percent: Optional[int]
 
