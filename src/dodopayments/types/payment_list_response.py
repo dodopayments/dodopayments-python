@@ -8,6 +8,7 @@ from .._models import BaseModel
 from .currency import Currency
 from .metadata import Metadata
 from .charge_type import ChargeType
+from .country_code import CountryCode
 from .intent_status import IntentStatus
 from .three_ds_flow import ThreeDSFlow
 from .dispute_status import DisputeStatus
@@ -20,6 +21,9 @@ __all__ = ["PaymentListResponse"]
 
 
 class PaymentListResponse(BaseModel):
+    billing_country: CountryCode
+    """The country of the billing address of the payment."""
+
     brand_id: str
 
     created_at: datetime

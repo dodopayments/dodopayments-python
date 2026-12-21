@@ -19,6 +19,7 @@ from .currency import Currency as Currency
 from .customer import Customer as Customer
 from .discount import Discount as Discount
 from .metadata import Metadata as Metadata
+from .fee_amount import FeeAmount as FeeAmount
 from .audit_entry import AuditEntry as AuditEntry
 from .charge_type import ChargeType as ChargeType
 from .conjunction import Conjunction as Conjunction
