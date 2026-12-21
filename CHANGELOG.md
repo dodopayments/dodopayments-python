@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.132.0](https://github.com/dodopayments/dodopayments-python/compare/v1.131.0...v1.132.0) (2026-12-21)
+
+
+### Features
+
+* **api:** list search, sort and filters, dispute and refund fees; sync spec to prod 1.128.10 ([1fc7821](https://github.com/dodopayments/dodopayments-python/commit/1fc7821f5dd7c71704e73ddae8589baaf163a543))
+* **api:** list search, sort and filters, dispute and refund fees; sync spec to prod 1.128.10 ([95e2472](https://github.com/dodopayments/dodopayments-python/commit/95e2472ea0274d4286406e1b2de634a31c38fe92))
+
 ## [1.131.0](https://github.com/dodopayments/dodopayments-python/compare/v1.130.0...v1.131.0) (2026-12-18)
 
 
