@@ -175,18 +175,27 @@ class TestPayments:
     @parametrize
     def test_method_list_with_all_params(self, client: DodoPayments) -> None:
         payment = client.payments.list(
+            billing_country=["AF"],
             brand_id="brand_id",
+            card_network=["string"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             currency="AED",
             customer_id="customer_id",
+            has_dispute=True,
+            has_refund=True,
             page_number=0,
             page_size=0,
+            payment_method_type=["string"],
             product_id="product_id",
+            q="q",
             sort_by="created_at",
             sort_order="asc",
             status="succeeded",
+            statuses=["succeeded"],
             subscription_id="subscription_id",
+            total_amount_gte=0,
+            total_amount_lte=0,
         )
         assert_matches_type(SyncDefaultPageNumberPagination[PaymentListResponse], payment, path=["response"])
 
@@ -485,18 +494,27 @@ class TestAsyncPayments:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncDodoPayments) -> None:
         payment = await async_client.payments.list(
+            billing_country=["AF"],
             brand_id="brand_id",
+            card_network=["string"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             currency="AED",
             customer_id="customer_id",
+            has_dispute=True,
+            has_refund=True,
             page_number=0,
             page_size=0,
+            payment_method_type=["string"],
             product_id="product_id",
+            q="q",
             sort_by="created_at",
             sort_order="asc",
             status="succeeded",
+            statuses=["succeeded"],
             subscription_id="subscription_id",
+            total_amount_gte=0,
+            total_amount_lte=0,
         )
         assert_matches_type(AsyncDefaultPageNumberPagination[PaymentListResponse], payment, path=["response"])
 
