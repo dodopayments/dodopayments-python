@@ -166,12 +166,18 @@ class TestCustomers:
     @parametrize
     def test_method_list_with_all_params(self, client: DodoPayments) -> None:
         customer = client.customers.list(
+            billing_country=["AF"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             email="email",
+            has_active_subscription=True,
+            has_succeeded_payment=True,
             name="name",
             page_number=0,
             page_size=0,
+            q="q",
+            sort_by="created_at",
+            sort_order="asc",
         )
         assert_matches_type(SyncDefaultPageNumberPagination[Customer], customer, path=["response"])
 
@@ -562,12 +568,18 @@ class TestAsyncCustomers:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncDodoPayments) -> None:
         customer = await async_client.customers.list(
+            billing_country=["AF"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             email="email",
+            has_active_subscription=True,
+            has_succeeded_payment=True,
             name="name",
             page_number=0,
             page_size=0,
+            q="q",
+            sort_by="created_at",
+            sort_order="asc",
         )
         assert_matches_type(AsyncDefaultPageNumberPagination[Customer], customer, path=["response"])
 

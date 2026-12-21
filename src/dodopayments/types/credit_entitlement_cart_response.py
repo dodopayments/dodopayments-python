@@ -22,6 +22,9 @@ class CreditEntitlementCartResponse(BaseModel):
 
     credits_amount: str
 
+    expires_at_renewal: bool
+    """Whether the unused credits expire at the next renewal or plan change"""
+
     overage_balance: str
     """Customer's current overage balance for this entitlement"""
 

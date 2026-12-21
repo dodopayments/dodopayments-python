@@ -37,6 +37,13 @@ class WebsiteDomain(BaseModel):
     can_appeal: bool
     """True when the merchant can send an appeal now. A domain gets one appeal."""
 
+    can_resubmit: bool
+    """
+    True when the reviewer lets the merchant change this on hold or failed domain
+    and submit it again. The merchant deletes it and adds the changed domain, which
+    gets a new review.
+    """
+
     created_at: datetime
 
     domain_name: str

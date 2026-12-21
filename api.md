@@ -479,6 +479,7 @@ Types:
 from dodopayments.types import (
     CountryCode,
     Currency,
+    FeeAmount,
     Locale,
     LocaleInfo,
     Metadata,
