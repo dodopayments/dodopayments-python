@@ -135,6 +135,15 @@ class CheckoutSessionCreateParams(TypedDict, total=False):
     return_url: Optional[str]
     """The url to redirect after payment failure or success."""
 
+    session_expires_in_minutes: Optional[int]
+    """
+    The time in minutes from creation until the checkout session expires. The
+    minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+    field when `confirm` is true. It does not change the payment deadline. A payment
+    can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+    proof of payment.
+    """
+
     short_link: bool
     """If true, returns a shortened checkout URL. Defaults to false if not specified."""
 
