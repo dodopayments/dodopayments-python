@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.133.0](https://github.com/dodopayments/dodopayments-python/compare/v1.132.0...v1.133.0) (2026-12-23)
+
+
+### Features
+
+* **api:** object change webhooks, payment cancel, discount reservations and session expire; sync spec to prod 1.128.19 ([cb558b0](https://github.com/dodopayments/dodopayments-python/commit/cb558b0cdb1c6e72441d001096207239ab2125ab))
+* **api:** object change webhooks, payment cancel, discount reservations and session expire; sync spec to prod 1.128.19 ([ac71a62](https://github.com/dodopayments/dodopayments-python/commit/ac71a62fadfb1d3492673a59559ac804da475c95))
+
 ## [1.132.0](https://github.com/dodopayments/dodopayments-python/compare/v1.131.0...v1.132.0) (2026-12-21)
 
 
