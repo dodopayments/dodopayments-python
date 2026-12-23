@@ -21,6 +21,13 @@ from .payout_success_webhook_event import PayoutSuccessWebhookEvent
 from .credit_deducted_webhook_event import CreditDeductedWebhookEvent
 from .dispute_expired_webhook_event import DisputeExpiredWebhookEvent
 from .dunning_started_webhook_event import DunningStartedWebhookEvent
+from .product_created_webhook_event import ProductCreatedWebhookEvent
+from .product_updated_webhook_event import ProductUpdatedWebhookEvent
+from .customer_created_webhook_event import CustomerCreatedWebhookEvent
+from .customer_updated_webhook_event import CustomerUpdatedWebhookEvent
+from .discount_created_webhook_event import DiscountCreatedWebhookEvent
+from .discount_deleted_webhook_event import DiscountDeletedWebhookEvent
+from .discount_updated_webhook_event import DiscountUpdatedWebhookEvent
 from .dispute_accepted_webhook_event import DisputeAcceptedWebhookEvent
 from .invoice_past_due_webhook_event import InvoicePastDueWebhookEvent
 from .invoice_reopened_webhook_event import InvoiceReopenedWebhookEvent
@@ -50,8 +57,12 @@ from .credit_overage_charged_webhook_event import CreditOverageChargedWebhookEve
 from .invoice_payment_failed_webhook_event import InvoicePaymentFailedWebhookEvent
 from .subscription_cancelled_webhook_event import SubscriptionCancelledWebhookEvent
 from .checkout_session_blocked_webhook_event import CheckoutSessionBlockedWebhookEvent
+from .checkout_session_created_webhook_event import CheckoutSessionCreatedWebhookEvent
+from .checkout_session_expired_webhook_event import CheckoutSessionExpiredWebhookEvent
+from .checkout_session_updated_webhook_event import CheckoutSessionUpdatedWebhookEvent
 from .credit_manual_adjustment_webhook_event import CreditManualAdjustmentWebhookEvent
 from .entitlement_grant_failed_webhook_event import EntitlementGrantFailedWebhookEvent
+from .subscription_reactivated_webhook_event import SubscriptionReactivatedWebhookEvent
 from .credit_auto_top_up_failed_webhook_event import CreditAutoTopUpFailedWebhookEvent
 from .credit_rollover_forfeited_webhook_event import CreditRolloverForfeitedWebhookEvent
 from .entitlement_grant_created_webhook_event import EntitlementGrantCreatedWebhookEvent
@@ -62,6 +73,7 @@ from .entitlement_grant_delivered_webhook_event import EntitlementGrantDelivered
 from .abandoned_checkout_recovered_webhook_event import AbandonedCheckoutRecoveredWebhookEvent
 from .credit_auto_top_up_succeeded_webhook_event import CreditAutoTopUpSucceededWebhookEvent
 from .invoice_marked_uncollectable_webhook_event import InvoiceMarkedUncollectableWebhookEvent
+from .subscription_upcoming_resume_webhook_event import SubscriptionUpcomingResumeWebhookEvent
 from .subscription_update_payment_method_webhook_event import SubscriptionUpdatePaymentMethodWebhookEvent
 from .subscription_payment_method_inactive_webhook_event import SubscriptionPaymentMethodInactiveWebhookEvent
 
@@ -72,6 +84,9 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
         AbandonedCheckoutDetectedWebhookEvent,
         AbandonedCheckoutRecoveredWebhookEvent,
         CheckoutSessionBlockedWebhookEvent,
+        CheckoutSessionCreatedWebhookEvent,
+        CheckoutSessionExpiredWebhookEvent,
+        CheckoutSessionUpdatedWebhookEvent,
         CreditAddedWebhookEvent,
         CreditAutoTopUpFailedWebhookEvent,
         CreditAutoTopUpSucceededWebhookEvent,
@@ -83,6 +98,11 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
         CreditOverageResetWebhookEvent,
         CreditRolledOverWebhookEvent,
         CreditRolloverForfeitedWebhookEvent,
+        CustomerCreatedWebhookEvent,
+        CustomerUpdatedWebhookEvent,
+        DiscountCreatedWebhookEvent,
+        DiscountDeletedWebhookEvent,
+        DiscountUpdatedWebhookEvent,
         DisputeAcceptedWebhookEvent,
         DisputeCancelledWebhookEvent,
         DisputeChallengedWebhookEvent,
@@ -114,6 +134,8 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
         PayoutInProgressWebhookEvent,
         PayoutOnHoldWebhookEvent,
         PayoutSuccessWebhookEvent,
+        ProductCreatedWebhookEvent,
+        ProductUpdatedWebhookEvent,
         RefundFailedWebhookEvent,
         RefundSucceededWebhookEvent,
         SubscriptionActiveWebhookEvent,
@@ -125,8 +147,10 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
         SubscriptionPausedWebhookEvent,
         SubscriptionPaymentMethodInactiveWebhookEvent,
         SubscriptionPlanChangedWebhookEvent,
+        SubscriptionReactivatedWebhookEvent,
         SubscriptionRenewedWebhookEvent,
         SubscriptionUnpausedWebhookEvent,
+        SubscriptionUpcomingResumeWebhookEvent,
         SubscriptionUpdatePaymentMethodWebhookEvent,
         SubscriptionUpdatedWebhookEvent,
     ],

@@ -12,6 +12,9 @@ class ProductCollectionListResponse(BaseModel):
     id: str
     """Collection ID"""
 
+    brand_id: str
+    """Brand ID of the collection. For the Primary Brand, this is the business ID."""
+
     created_at: datetime
     """Timestamp when created"""
 
