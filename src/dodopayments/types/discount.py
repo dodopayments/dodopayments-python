@@ -106,5 +106,12 @@ class Discount(BaseModel):
     related to the subscription.
     """
 
+    times_reserved: Optional[int] = None
+    """The number of uses that unpaid payments and open invoices hold now.
+
+    A held use counts against `usage_limit` until its payment closes or the hold
+    expires. The discount routes fill it.
+    """
+
     usage_limit: Optional[int] = None
     """Usage limit for this discount, if any."""

@@ -220,6 +220,44 @@ class TestPayments:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
+    def test_method_cancel(self, client: DodoPayments) -> None:
+        payment = client.payments.cancel(
+            "payment_id",
+        )
+        assert_matches_type(Payment, payment, path=["response"])
+
+    @parametrize
+    def test_raw_response_cancel(self, client: DodoPayments) -> None:
+        response = client.payments.with_raw_response.cancel(
+            "payment_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        payment = response.parse()
+        assert_matches_type(Payment, payment, path=["response"])
+
+    @parametrize
+    def test_streaming_response_cancel(self, client: DodoPayments) -> None:
+        with client.payments.with_streaming_response.cancel(
+            "payment_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            payment = response.parse()
+            assert_matches_type(Payment, payment, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_cancel(self, client: DodoPayments) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `payment_id` but received ''"):
+            client.payments.with_raw_response.cancel(
+                "",
+            )
+
+    @parametrize
     def test_method_retrieve_line_items(self, client: DodoPayments) -> None:
         payment = client.payments.retrieve_line_items(
             payment_id="pay_gr4RizvMOXFJ6xca3y2tU",
@@ -537,6 +575,44 @@ class TestAsyncPayments:
             assert_matches_type(AsyncDefaultPageNumberPagination[PaymentListResponse], payment, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_cancel(self, async_client: AsyncDodoPayments) -> None:
+        payment = await async_client.payments.cancel(
+            "payment_id",
+        )
+        assert_matches_type(Payment, payment, path=["response"])
+
+    @parametrize
+    async def test_raw_response_cancel(self, async_client: AsyncDodoPayments) -> None:
+        response = await async_client.payments.with_raw_response.cancel(
+            "payment_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        payment = await response.parse()
+        assert_matches_type(Payment, payment, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_cancel(self, async_client: AsyncDodoPayments) -> None:
+        async with async_client.payments.with_streaming_response.cancel(
+            "payment_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            payment = await response.parse()
+            assert_matches_type(Payment, payment, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_cancel(self, async_client: AsyncDodoPayments) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `payment_id` but received ''"):
+            await async_client.payments.with_raw_response.cancel(
+                "",
+            )
 
     @parametrize
     async def test_method_retrieve_line_items(self, async_client: AsyncDodoPayments) -> None:

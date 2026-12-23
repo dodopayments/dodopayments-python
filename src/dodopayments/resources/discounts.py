@@ -24,6 +24,7 @@ from .._base_client import AsyncPaginator, make_request_options
 from ..types.discount import Discount
 from ..types.discount_type import DiscountType
 from ..types.metadata_param import MetadataParam
+from ..types.discount_retrieve_reservations_response import DiscountRetrieveReservationsResponse
 
 __all__ = ["DiscountsResource", "AsyncDiscountsResource"]
 
@@ -451,6 +452,39 @@ class DiscountsResource(SyncAPIResource):
             cast_to=Discount,
         )
 
+    def retrieve_reservations(
+        self,
+        discount_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DiscountRetrieveReservationsResponse:
+        """
+        GET /discounts/{discount_id}/reservations
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not discount_id:
+            raise ValueError(f"Expected a non-empty value for `discount_id` but received {discount_id!r}")
+        return self._get(
+            path_template("/discounts/{discount_id}/reservations", discount_id=discount_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=DiscountRetrieveReservationsResponse,
+        )
+
 
 class AsyncDiscountsResource(AsyncAPIResource):
     @cached_property
@@ -875,6 +909,39 @@ class AsyncDiscountsResource(AsyncAPIResource):
             cast_to=Discount,
         )
 
+    async def retrieve_reservations(
+        self,
+        discount_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DiscountRetrieveReservationsResponse:
+        """
+        GET /discounts/{discount_id}/reservations
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not discount_id:
+            raise ValueError(f"Expected a non-empty value for `discount_id` but received {discount_id!r}")
+        return await self._get(
+            path_template("/discounts/{discount_id}/reservations", discount_id=discount_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=DiscountRetrieveReservationsResponse,
+        )
+
 
 class DiscountsResourceWithRawResponse:
     def __init__(self, discounts: DiscountsResource) -> None:
@@ -897,6 +964,9 @@ class DiscountsResourceWithRawResponse:
         )
         self.retrieve_by_code = to_raw_response_wrapper(
             discounts.retrieve_by_code,
+        )
+        self.retrieve_reservations = to_raw_response_wrapper(
+            discounts.retrieve_reservations,
         )
 
 
@@ -922,6 +992,9 @@ class AsyncDiscountsResourceWithRawResponse:
         self.retrieve_by_code = async_to_raw_response_wrapper(
             discounts.retrieve_by_code,
         )
+        self.retrieve_reservations = async_to_raw_response_wrapper(
+            discounts.retrieve_reservations,
+        )
 
 
 class DiscountsResourceWithStreamingResponse:
@@ -946,6 +1019,9 @@ class DiscountsResourceWithStreamingResponse:
         self.retrieve_by_code = to_streamed_response_wrapper(
             discounts.retrieve_by_code,
         )
+        self.retrieve_reservations = to_streamed_response_wrapper(
+            discounts.retrieve_reservations,
+        )
 
 
 class AsyncDiscountsResourceWithStreamingResponse:
@@ -969,4 +1045,7 @@ class AsyncDiscountsResourceWithStreamingResponse:
         )
         self.retrieve_by_code = async_to_streamed_response_wrapper(
             discounts.retrieve_by_code,
+        )
+        self.retrieve_reservations = async_to_streamed_response_wrapper(
+            discounts.retrieve_reservations,
         )
