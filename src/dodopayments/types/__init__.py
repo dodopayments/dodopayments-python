@@ -224,12 +224,19 @@ from .digital_product_delivery_file import DigitalProductDeliveryFile as Digital
 from .dispute_expired_webhook_event import DisputeExpiredWebhookEvent as DisputeExpiredWebhookEvent
 from .dunning_started_webhook_event import DunningStartedWebhookEvent as DunningStartedWebhookEvent
 from .invoice_update_dunning_params import InvoiceUpdateDunningParams as InvoiceUpdateDunningParams
+from .product_created_webhook_event import ProductCreatedWebhookEvent as ProductCreatedWebhookEvent
 from .product_update_files_response import ProductUpdateFilesResponse as ProductUpdateFilesResponse
+from .product_updated_webhook_event import ProductUpdatedWebhookEvent as ProductUpdatedWebhookEvent
 from .refund_network_reference_type import RefundNetworkReferenceType as RefundNetworkReferenceType
 from .attach_existing_customer_param import AttachExistingCustomerParam as AttachExistingCustomerParam
 from .balance_retrieve_ledger_params import BalanceRetrieveLedgerParams as BalanceRetrieveLedgerParams
 from .checkout_session_create_params import CheckoutSessionCreateParams as CheckoutSessionCreateParams
 from .credit_entitlement_list_params import CreditEntitlementListParams as CreditEntitlementListParams
+from .customer_created_webhook_event import CustomerCreatedWebhookEvent as CustomerCreatedWebhookEvent
+from .customer_updated_webhook_event import CustomerUpdatedWebhookEvent as CustomerUpdatedWebhookEvent
+from .discount_created_webhook_event import DiscountCreatedWebhookEvent as DiscountCreatedWebhookEvent
+from .discount_deleted_webhook_event import DiscountDeletedWebhookEvent as DiscountDeletedWebhookEvent
+from .discount_updated_webhook_event import DiscountUpdatedWebhookEvent as DiscountUpdatedWebhookEvent
 from .dispute_accepted_webhook_event import DisputeAcceptedWebhookEvent as DisputeAcceptedWebhookEvent
 from .invoice_past_due_webhook_event import InvoicePastDueWebhookEvent as InvoicePastDueWebhookEvent
 from .invoice_reopened_webhook_event import InvoiceReopenedWebhookEvent as InvoiceReopenedWebhookEvent
@@ -298,6 +305,15 @@ from .checkout_session_billing_address_param import (
 from .checkout_session_blocked_webhook_event import (
     CheckoutSessionBlockedWebhookEvent as CheckoutSessionBlockedWebhookEvent,
 )
+from .checkout_session_created_webhook_event import (
+    CheckoutSessionCreatedWebhookEvent as CheckoutSessionCreatedWebhookEvent,
+)
+from .checkout_session_expired_webhook_event import (
+    CheckoutSessionExpiredWebhookEvent as CheckoutSessionExpiredWebhookEvent,
+)
+from .checkout_session_updated_webhook_event import (
+    CheckoutSessionUpdatedWebhookEvent as CheckoutSessionUpdatedWebhookEvent,
+)
 from .credit_manual_adjustment_webhook_event import (
     CreditManualAdjustmentWebhookEvent as CreditManualAdjustmentWebhookEvent,
 )
@@ -310,6 +326,9 @@ from .meter_credit_entitlement_cart_response import (
 from .misc_list_supported_countries_response import (
     MiscListSupportedCountriesResponse as MiscListSupportedCountriesResponse,
 )
+from .subscription_reactivated_webhook_event import (
+    SubscriptionReactivatedWebhookEvent as SubscriptionReactivatedWebhookEvent,
+)
 from .credit_auto_top_up_failed_webhook_event import (
     CreditAutoTopUpFailedWebhookEvent as CreditAutoTopUpFailedWebhookEvent,
 )
@@ -318,6 +337,9 @@ from .credit_rollover_forfeited_webhook_event import (
 )
 from .customer_list_entitlement_grants_params import (
     CustomerListEntitlementGrantsParams as CustomerListEntitlementGrantsParams,
+)
+from .discount_retrieve_reservations_response import (
+    DiscountRetrieveReservationsResponse as DiscountRetrieveReservationsResponse,
 )
 from .entitlement_grant_created_webhook_event import (
     EntitlementGrantCreatedWebhookEvent as EntitlementGrantCreatedWebhookEvent,
@@ -369,6 +391,9 @@ from .invoice_marked_uncollectable_webhook_event import (
 )
 from .subscription_retrieve_usage_history_params import (
     SubscriptionRetrieveUsageHistoryParams as SubscriptionRetrieveUsageHistoryParams,
+)
+from .subscription_upcoming_resume_webhook_event import (
+    SubscriptionUpcomingResumeWebhookEvent as SubscriptionUpcomingResumeWebhookEvent,
 )
 from .app_installation_retrieve_settings_response import (
     AppInstallationRetrieveSettingsResponse as AppInstallationRetrieveSettingsResponse,

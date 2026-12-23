@@ -80,6 +80,9 @@ class Subscription(BaseModel):
     on_demand: bool
     """Wether the subscription is on-demand or not"""
 
+    pause_at_next_billing_date: bool
+    """Indicates if the subscription will pause at the next billing date"""
+
     payment_frequency_count: int
     """Number of payment frequency intervals"""
 
@@ -169,6 +172,12 @@ class Subscription(BaseModel):
 
     payment_terms_days: Optional[int] = None
     """Days from the invoice date to the due date. `null` for `normal`."""
+
+    resumes_at: Optional[datetime] = None
+    """
+    The date of the automatic resume of a paused subscription, or of a scheduled
+    pause. `null` when the subscription has no resume date.
+    """
 
     scheduled_change: Optional[ScheduledPlanChange] = None
     """Scheduled plan change details, if any"""

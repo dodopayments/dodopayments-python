@@ -313,6 +313,8 @@ class SubscriptionsResource(SyncAPIResource):
         metadata: Optional[MetadataParam] | Omit = omit,
         next_billing_date: Union[str, datetime, None] | Omit = omit,
         pause: Optional[bool] | Omit = omit,
+        pause_at_next_billing_date: Optional[bool] | Omit = omit,
+        resumes_at: Union[str, datetime, None] | Omit = omit,
         status: Optional[SubscriptionStatus] | Omit = omit,
         subscription_period_count: Optional[int] | Omit = omit,
         subscription_period_interval: Optional[TimeInterval] | Omit = omit,
@@ -349,6 +351,17 @@ class SubscriptionsResource(SyncAPIResource):
           pause: Removed. Use `status: paused` to pause and `status: active` to resume. This
               field always fails with 422, so a caller still on it gets a loud error instead
               of a silent no-op.
+
+          pause_at_next_billing_date: `true` pauses the subscription at `next_billing_date`, the end of the paid
+              period. `false` removes the scheduled pause and its resume date. Send it alone,
+              or with `resumes_at`.
+
+          resumes_at: The date of the automatic resume. On the resume date, the subscription becomes
+              `active` again and starts a new period. `null` removes the date. No field keeps
+              the current value.
+
+              Send it with `pause_at_next_billing_date: true`, with `status: paused`, or alone
+              for a subscription that is paused or has a scheduled pause.
 
           status: Set to `cancelled` to cancel the subscription. See `cancel_reason`,
               `cancellation_feedback`, `cancellation_comment`, and
@@ -406,6 +419,8 @@ class SubscriptionsResource(SyncAPIResource):
                     "metadata": metadata,
                     "next_billing_date": next_billing_date,
                     "pause": pause,
+                    "pause_at_next_billing_date": pause_at_next_billing_date,
+                    "resumes_at": resumes_at,
                     "status": status,
                     "subscription_period_count": subscription_period_count,
                     "subscription_period_interval": subscription_period_interval,
@@ -1969,6 +1984,8 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         metadata: Optional[MetadataParam] | Omit = omit,
         next_billing_date: Union[str, datetime, None] | Omit = omit,
         pause: Optional[bool] | Omit = omit,
+        pause_at_next_billing_date: Optional[bool] | Omit = omit,
+        resumes_at: Union[str, datetime, None] | Omit = omit,
         status: Optional[SubscriptionStatus] | Omit = omit,
         subscription_period_count: Optional[int] | Omit = omit,
         subscription_period_interval: Optional[TimeInterval] | Omit = omit,
@@ -2005,6 +2022,17 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
           pause: Removed. Use `status: paused` to pause and `status: active` to resume. This
               field always fails with 422, so a caller still on it gets a loud error instead
               of a silent no-op.
+
+          pause_at_next_billing_date: `true` pauses the subscription at `next_billing_date`, the end of the paid
+              period. `false` removes the scheduled pause and its resume date. Send it alone,
+              or with `resumes_at`.
+
+          resumes_at: The date of the automatic resume. On the resume date, the subscription becomes
+              `active` again and starts a new period. `null` removes the date. No field keeps
+              the current value.
+
+              Send it with `pause_at_next_billing_date: true`, with `status: paused`, or alone
+              for a subscription that is paused or has a scheduled pause.
 
           status: Set to `cancelled` to cancel the subscription. See `cancel_reason`,
               `cancellation_feedback`, `cancellation_comment`, and
@@ -2062,6 +2090,8 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
                     "metadata": metadata,
                     "next_billing_date": next_billing_date,
                     "pause": pause,
+                    "pause_at_next_billing_date": pause_at_next_billing_date,
+                    "resumes_at": resumes_at,
                     "status": status,
                     "subscription_period_count": subscription_period_count,
                     "subscription_period_interval": subscription_period_interval,
