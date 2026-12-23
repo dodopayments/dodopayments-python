@@ -77,6 +77,23 @@ class SubscriptionUpdateParams(TypedDict, total=False):
     no-op.
     """
 
+    pause_at_next_billing_date: Optional[bool]
+    """
+    `true` pauses the subscription at `next_billing_date`, the end of the paid
+    period. `false` removes the scheduled pause and its resume date. Send it alone,
+    or with `resumes_at`.
+    """
+
+    resumes_at: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
+    """The date of the automatic resume.
+
+    On the resume date, the subscription becomes `active` again and starts a new
+    period. `null` removes the date. No field keeps the current value.
+
+    Send it with `pause_at_next_billing_date: true`, with `status: paused`, or alone
+    for a subscription that is paused or has a scheduled pause.
+    """
+
     status: Optional[SubscriptionStatus]
     """Set to `cancelled` to cancel the subscription.
 

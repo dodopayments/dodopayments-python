@@ -15,6 +15,9 @@ __all__ = ["ProductListResponse"]
 
 
 class ProductListResponse(BaseModel):
+    brand_id: str
+    """Brand ID of the product. For the Primary Brand, this is the business ID."""
+
     business_id: str
     """Unique identifier for the business to which the product belongs."""
 
