@@ -82,6 +82,7 @@ class CheckoutSessionsResource(SyncAPIResource):
         payment_method_id: Optional[str] | Omit = omit,
         product_collection_id: Optional[str] | Omit = omit,
         return_url: Optional[str] | Omit = omit,
+        session_expires_in_minutes: Optional[int] | Omit = omit,
         short_link: bool | Omit = omit,
         show_saved_payment_methods: bool | Omit = omit,
         subscription_data: Optional[SubscriptionDataParam] | Omit = omit,
@@ -166,6 +167,12 @@ class CheckoutSessionsResource(SyncAPIResource):
 
           return_url: The url to redirect after payment failure or success.
 
+          session_expires_in_minutes: The time in minutes from creation until the checkout session expires. The
+              minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+              field when `confirm` is true. It does not change the payment deadline. A payment
+              can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+              proof of payment.
+
           short_link: If true, returns a shortened checkout URL. Defaults to false if not specified.
 
           show_saved_payment_methods: Display saved payment methods of a returning customer False by default
@@ -207,6 +214,7 @@ class CheckoutSessionsResource(SyncAPIResource):
                     "payment_method_id": payment_method_id,
                     "product_collection_id": product_collection_id,
                     "return_url": return_url,
+                    "session_expires_in_minutes": session_expires_in_minutes,
                     "short_link": short_link,
                     "show_saved_payment_methods": show_saved_payment_methods,
                     "subscription_data": subscription_data,
@@ -255,6 +263,44 @@ class CheckoutSessionsResource(SyncAPIResource):
             cast_to=CheckoutSessionStatus,
         )
 
+    def expire(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> CheckoutSessionStatus:
+        """
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._post(
+            path_template("/checkouts/{id}/expire", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=CheckoutSessionStatus,
+        )
+
     def preview(
         self,
         *,
@@ -279,6 +325,7 @@ class CheckoutSessionsResource(SyncAPIResource):
         payment_method_id: Optional[str] | Omit = omit,
         product_collection_id: Optional[str] | Omit = omit,
         return_url: Optional[str] | Omit = omit,
+        session_expires_in_minutes: Optional[int] | Omit = omit,
         short_link: bool | Omit = omit,
         show_saved_payment_methods: bool | Omit = omit,
         subscription_data: Optional[SubscriptionDataParam] | Omit = omit,
@@ -370,6 +417,12 @@ class CheckoutSessionsResource(SyncAPIResource):
 
           return_url: The url to redirect after payment failure or success.
 
+          session_expires_in_minutes: The time in minutes from creation until the checkout session expires. The
+              minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+              field when `confirm` is true. It does not change the payment deadline. A payment
+              can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+              proof of payment.
+
           short_link: If true, returns a shortened checkout URL. Defaults to false if not specified.
 
           show_saved_payment_methods: Display saved payment methods of a returning customer False by default
@@ -411,6 +464,7 @@ class CheckoutSessionsResource(SyncAPIResource):
                     "payment_method_id": payment_method_id,
                     "product_collection_id": product_collection_id,
                     "return_url": return_url,
+                    "session_expires_in_minutes": session_expires_in_minutes,
                     "short_link": short_link,
                     "show_saved_payment_methods": show_saved_payment_methods,
                     "subscription_data": subscription_data,
@@ -473,6 +527,7 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
         payment_method_id: Optional[str] | Omit = omit,
         product_collection_id: Optional[str] | Omit = omit,
         return_url: Optional[str] | Omit = omit,
+        session_expires_in_minutes: Optional[int] | Omit = omit,
         short_link: bool | Omit = omit,
         show_saved_payment_methods: bool | Omit = omit,
         subscription_data: Optional[SubscriptionDataParam] | Omit = omit,
@@ -557,6 +612,12 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
 
           return_url: The url to redirect after payment failure or success.
 
+          session_expires_in_minutes: The time in minutes from creation until the checkout session expires. The
+              minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+              field when `confirm` is true. It does not change the payment deadline. A payment
+              can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+              proof of payment.
+
           short_link: If true, returns a shortened checkout URL. Defaults to false if not specified.
 
           show_saved_payment_methods: Display saved payment methods of a returning customer False by default
@@ -598,6 +659,7 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
                     "payment_method_id": payment_method_id,
                     "product_collection_id": product_collection_id,
                     "return_url": return_url,
+                    "session_expires_in_minutes": session_expires_in_minutes,
                     "short_link": short_link,
                     "show_saved_payment_methods": show_saved_payment_methods,
                     "subscription_data": subscription_data,
@@ -646,6 +708,44 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
             cast_to=CheckoutSessionStatus,
         )
 
+    async def expire(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> CheckoutSessionStatus:
+        """
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._post(
+            path_template("/checkouts/{id}/expire", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=CheckoutSessionStatus,
+        )
+
     async def preview(
         self,
         *,
@@ -670,6 +770,7 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
         payment_method_id: Optional[str] | Omit = omit,
         product_collection_id: Optional[str] | Omit = omit,
         return_url: Optional[str] | Omit = omit,
+        session_expires_in_minutes: Optional[int] | Omit = omit,
         short_link: bool | Omit = omit,
         show_saved_payment_methods: bool | Omit = omit,
         subscription_data: Optional[SubscriptionDataParam] | Omit = omit,
@@ -761,6 +862,12 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
 
           return_url: The url to redirect after payment failure or success.
 
+          session_expires_in_minutes: The time in minutes from creation until the checkout session expires. The
+              minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit this
+              field when `confirm` is true. It does not change the payment deadline. A payment
+              can finish after `checkout_session.expired`. Always treat `payment.succeeded` as
+              proof of payment.
+
           short_link: If true, returns a shortened checkout URL. Defaults to false if not specified.
 
           show_saved_payment_methods: Display saved payment methods of a returning customer False by default
@@ -802,6 +909,7 @@ class AsyncCheckoutSessionsResource(AsyncAPIResource):
                     "payment_method_id": payment_method_id,
                     "product_collection_id": product_collection_id,
                     "return_url": return_url,
+                    "session_expires_in_minutes": session_expires_in_minutes,
                     "short_link": short_link,
                     "show_saved_payment_methods": show_saved_payment_methods,
                     "subscription_data": subscription_data,
@@ -833,6 +941,9 @@ class CheckoutSessionsResourceWithRawResponse:
         self.retrieve = to_raw_response_wrapper(
             checkout_sessions.retrieve,
         )
+        self.expire = to_raw_response_wrapper(
+            checkout_sessions.expire,
+        )
         self.preview = to_raw_response_wrapper(
             checkout_sessions.preview,
         )
@@ -847,6 +958,9 @@ class AsyncCheckoutSessionsResourceWithRawResponse:
         )
         self.retrieve = async_to_raw_response_wrapper(
             checkout_sessions.retrieve,
+        )
+        self.expire = async_to_raw_response_wrapper(
+            checkout_sessions.expire,
         )
         self.preview = async_to_raw_response_wrapper(
             checkout_sessions.preview,
@@ -863,6 +977,9 @@ class CheckoutSessionsResourceWithStreamingResponse:
         self.retrieve = to_streamed_response_wrapper(
             checkout_sessions.retrieve,
         )
+        self.expire = to_streamed_response_wrapper(
+            checkout_sessions.expire,
+        )
         self.preview = to_streamed_response_wrapper(
             checkout_sessions.preview,
         )
@@ -877,6 +994,9 @@ class AsyncCheckoutSessionsResourceWithStreamingResponse:
         )
         self.retrieve = async_to_streamed_response_wrapper(
             checkout_sessions.retrieve,
+        )
+        self.expire = async_to_streamed_response_wrapper(
+            checkout_sessions.expire,
         )
         self.preview = async_to_streamed_response_wrapper(
             checkout_sessions.preview,
