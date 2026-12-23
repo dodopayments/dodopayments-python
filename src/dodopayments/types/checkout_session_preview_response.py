@@ -21,6 +21,7 @@ __all__ = [
     "ProductCartCreditEntitlementOverage",
     "ProductCartMeter",
     "ProductCartAddon",
+    "DiscountHold",
     "RecurringBreakup",
     "Subscription",
 ]
@@ -242,6 +243,21 @@ class ProductCart(BaseModel):
     """total tax"""
 
 
+class DiscountHold(BaseModel):
+    """A discount code that holds of unpaid payments fill."""
+
+    code: str
+
+    discount_id: str
+
+    times_reserved: int
+    """The uses that unpaid payments and open invoices hold now."""
+
+    times_used: int
+
+    usage_limit: int
+
+
 class RecurringBreakup(BaseModel):
     """Breakup of recurring payments (None for one-time only)"""
 
@@ -299,7 +315,7 @@ class Subscription(BaseModel):
 
 
 class CheckoutSessionPreviewResponse(BaseModel):
-    """Data returned by the calculate checkout session API"""
+    """The quote of a session, and the merchant data that only the preview shows."""
 
     billing_country: CountryCode
     """Billing country"""
@@ -333,6 +349,12 @@ class CheckoutSessionPreviewResponse(BaseModel):
 
     discount_coverage: Optional[List[DiscountCoverage]] = None
     """The lines that each code covers. Absent when the add-on discounts are off."""
+
+    discount_holds: Optional[List[DiscountHold]] = None
+    """
+    The codes that reached `usage_limit` only because unpaid payments hold uses of
+    them. A new customer cannot redeem such a code.
+    """
 
     future_payments: Optional[List[FuturePayment]] = None
     """The renewals of the subscription, one item each time a code ends.
