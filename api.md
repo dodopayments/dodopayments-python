@@ -26,6 +26,7 @@ Methods:
 
 - <code title="post /checkouts">client.checkout_sessions.<a href="./src/dodopayments/resources/checkout_sessions.py">create</a>(\*\*<a href="src/dodopayments/types/checkout_session_create_params.py">params</a>) -> <a href="./src/dodopayments/types/checkout_session_response.py">CheckoutSessionResponse</a></code>
 - <code title="get /checkouts/{id}">client.checkout_sessions.<a href="./src/dodopayments/resources/checkout_sessions.py">retrieve</a>(id) -> <a href="./src/dodopayments/types/checkout_session_status.py">CheckoutSessionStatus</a></code>
+- <code title="post /checkouts/{id}/expire">client.checkout_sessions.<a href="./src/dodopayments/resources/checkout_sessions.py">expire</a>(id) -> <a href="./src/dodopayments/types/checkout_session_status.py">CheckoutSessionStatus</a></code>
 - <code title="post /checkouts/preview">client.checkout_sessions.<a href="./src/dodopayments/resources/checkout_sessions.py">preview</a>(\*\*<a href="src/dodopayments/types/checkout_session_preview_params.py">params</a>) -> <a href="./src/dodopayments/types/checkout_session_preview_response.py">CheckoutSessionPreviewResponse</a></code>
 
 # Payments
@@ -65,6 +66,7 @@ Methods:
 - <code title="post /payments">client.payments.<a href="./src/dodopayments/resources/payments.py">create</a>(\*\*<a href="src/dodopayments/types/payment_create_params.py">params</a>) -> <a href="./src/dodopayments/types/payment_create_response.py">PaymentCreateResponse</a></code>
 - <code title="get /payments/{payment_id}">client.payments.<a href="./src/dodopayments/resources/payments.py">retrieve</a>(payment_id) -> <a href="./src/dodopayments/types/payment.py">Payment</a></code>
 - <code title="get /payments">client.payments.<a href="./src/dodopayments/resources/payments.py">list</a>(\*\*<a href="src/dodopayments/types/payment_list_params.py">params</a>) -> <a href="./src/dodopayments/types/payment_list_response.py">SyncDefaultPageNumberPagination[PaymentListResponse]</a></code>
+- <code title="post /payments/{payment_id}/cancel">client.payments.<a href="./src/dodopayments/resources/payments.py">cancel</a>(payment_id) -> <a href="./src/dodopayments/types/payment.py">Payment</a></code>
 - <code title="get /payments/{payment_id}/line-items">client.payments.<a href="./src/dodopayments/resources/payments.py">retrieve_line_items</a>(payment_id, \*\*<a href="src/dodopayments/types/payment_retrieve_line_items_params.py">params</a>) -> <a href="./src/dodopayments/types/payment_retrieve_line_items_response.py">PaymentRetrieveLineItemsResponse</a></code>
 - <code title="get /payments/{payment_id}/retry">client.payments.<a href="./src/dodopayments/resources/payments.py">retrieve_retry_state</a>(payment_id) -> <a href="./src/dodopayments/types/manual_retry_state.py">ManualRetryState</a></code>
 - <code title="post /payments/{payment_id}/retry">client.payments.<a href="./src/dodopayments/resources/payments.py">retry</a>(payment_id) -> <a href="./src/dodopayments/types/manual_retry.py">ManualRetry</a></code>
@@ -501,7 +503,12 @@ Methods:
 Types:
 
 ```python
-from dodopayments.types import Discount, DiscountDetail, DiscountType
+from dodopayments.types import (
+    Discount,
+    DiscountDetail,
+    DiscountType,
+    DiscountRetrieveReservationsResponse,
+)
 ```
 
 Methods:
@@ -512,6 +519,7 @@ Methods:
 - <code title="get /discounts">client.discounts.<a href="./src/dodopayments/resources/discounts.py">list</a>(\*\*<a href="src/dodopayments/types/discount_list_params.py">params</a>) -> <a href="./src/dodopayments/types/discount.py">SyncDefaultPageNumberPagination[Discount]</a></code>
 - <code title="delete /discounts/{discount_id}">client.discounts.<a href="./src/dodopayments/resources/discounts.py">delete</a>(discount_id) -> None</code>
 - <code title="get /discounts/code/{code}">client.discounts.<a href="./src/dodopayments/resources/discounts.py">retrieve_by_code</a>(code) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
+- <code title="get /discounts/{discount_id}/reservations">client.discounts.<a href="./src/dodopayments/resources/discounts.py">retrieve_reservations</a>(discount_id) -> <a href="./src/dodopayments/types/discount_retrieve_reservations_response.py">DiscountRetrieveReservationsResponse</a></code>
 
 # Addons
 
@@ -592,6 +600,9 @@ from dodopayments.types import (
     AbandonedCheckoutDetectedWebhookEvent,
     AbandonedCheckoutRecoveredWebhookEvent,
     CheckoutSessionBlockedWebhookEvent,
+    CheckoutSessionCreatedWebhookEvent,
+    CheckoutSessionExpiredWebhookEvent,
+    CheckoutSessionUpdatedWebhookEvent,
     CreditAddedWebhookEvent,
     CreditAutoTopUpFailedWebhookEvent,
     CreditAutoTopUpSucceededWebhookEvent,
@@ -603,6 +614,11 @@ from dodopayments.types import (
     CreditOverageResetWebhookEvent,
     CreditRolledOverWebhookEvent,
     CreditRolloverForfeitedWebhookEvent,
+    CustomerCreatedWebhookEvent,
+    CustomerUpdatedWebhookEvent,
+    DiscountCreatedWebhookEvent,
+    DiscountDeletedWebhookEvent,
+    DiscountUpdatedWebhookEvent,
     DisputeAcceptedWebhookEvent,
     DisputeCancelledWebhookEvent,
     DisputeChallengedWebhookEvent,
@@ -634,6 +650,8 @@ from dodopayments.types import (
     PayoutInProgressWebhookEvent,
     PayoutOnHoldWebhookEvent,
     PayoutSuccessWebhookEvent,
+    ProductCreatedWebhookEvent,
+    ProductUpdatedWebhookEvent,
     RefundFailedWebhookEvent,
     RefundSucceededWebhookEvent,
     SubscriptionActiveWebhookEvent,
@@ -645,13 +663,18 @@ from dodopayments.types import (
     SubscriptionPausedWebhookEvent,
     SubscriptionPaymentMethodInactiveWebhookEvent,
     SubscriptionPlanChangedWebhookEvent,
+    SubscriptionReactivatedWebhookEvent,
     SubscriptionRenewedWebhookEvent,
     SubscriptionUnpausedWebhookEvent,
+    SubscriptionUpcomingResumeWebhookEvent,
     SubscriptionUpdatePaymentMethodWebhookEvent,
     SubscriptionUpdatedWebhookEvent,
     AbandonedCheckoutDetectedWebhookEvent,
     AbandonedCheckoutRecoveredWebhookEvent,
     CheckoutSessionBlockedWebhookEvent,
+    CheckoutSessionCreatedWebhookEvent,
+    CheckoutSessionExpiredWebhookEvent,
+    CheckoutSessionUpdatedWebhookEvent,
     CreditAddedWebhookEvent,
     CreditAutoTopUpFailedWebhookEvent,
     CreditAutoTopUpSucceededWebhookEvent,
@@ -663,6 +686,11 @@ from dodopayments.types import (
     CreditOverageResetWebhookEvent,
     CreditRolledOverWebhookEvent,
     CreditRolloverForfeitedWebhookEvent,
+    CustomerCreatedWebhookEvent,
+    CustomerUpdatedWebhookEvent,
+    DiscountCreatedWebhookEvent,
+    DiscountDeletedWebhookEvent,
+    DiscountUpdatedWebhookEvent,
     DisputeAcceptedWebhookEvent,
     DisputeCancelledWebhookEvent,
     DisputeChallengedWebhookEvent,
@@ -694,6 +722,8 @@ from dodopayments.types import (
     PayoutInProgressWebhookEvent,
     PayoutOnHoldWebhookEvent,
     PayoutSuccessWebhookEvent,
+    ProductCreatedWebhookEvent,
+    ProductUpdatedWebhookEvent,
     RefundFailedWebhookEvent,
     RefundSucceededWebhookEvent,
     SubscriptionActiveWebhookEvent,
@@ -705,8 +735,10 @@ from dodopayments.types import (
     SubscriptionPausedWebhookEvent,
     SubscriptionPaymentMethodInactiveWebhookEvent,
     SubscriptionPlanChangedWebhookEvent,
+    SubscriptionReactivatedWebhookEvent,
     SubscriptionRenewedWebhookEvent,
     SubscriptionUnpausedWebhookEvent,
+    SubscriptionUpcomingResumeWebhookEvent,
     SubscriptionUpdatePaymentMethodWebhookEvent,
     SubscriptionUpdatedWebhookEvent,
     UnsafeUnwrapWebhookEvent,

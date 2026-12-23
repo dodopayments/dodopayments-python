@@ -783,6 +783,44 @@ class PaymentsResource(SyncAPIResource):
             model=PaymentListResponse,
         )
 
+    def cancel(
+        self,
+        payment_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Payment:
+        """
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not payment_id:
+            raise ValueError(f"Expected a non-empty value for `payment_id` but received {payment_id!r}")
+        return self._post(
+            path_template("/payments/{payment_id}/cancel", payment_id=payment_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Payment,
+        )
+
     def retrieve_line_items(
         self,
         payment_id: str,
@@ -1634,6 +1672,44 @@ class AsyncPaymentsResource(AsyncAPIResource):
             model=PaymentListResponse,
         )
 
+    async def cancel(
+        self,
+        payment_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Payment:
+        """
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not payment_id:
+            raise ValueError(f"Expected a non-empty value for `payment_id` but received {payment_id!r}")
+        return await self._post(
+            path_template("/payments/{payment_id}/cancel", payment_id=payment_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Payment,
+        )
+
     async def retrieve_line_items(
         self,
         payment_id: str,
@@ -1761,6 +1837,9 @@ class PaymentsResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             payments.list,
         )
+        self.cancel = to_raw_response_wrapper(
+            payments.cancel,
+        )
         self.retrieve_line_items = to_raw_response_wrapper(
             payments.retrieve_line_items,
         )
@@ -1786,6 +1865,9 @@ class AsyncPaymentsResourceWithRawResponse:
         )
         self.list = async_to_raw_response_wrapper(
             payments.list,
+        )
+        self.cancel = async_to_raw_response_wrapper(
+            payments.cancel,
         )
         self.retrieve_line_items = async_to_raw_response_wrapper(
             payments.retrieve_line_items,
@@ -1813,6 +1895,9 @@ class PaymentsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             payments.list,
         )
+        self.cancel = to_streamed_response_wrapper(
+            payments.cancel,
+        )
         self.retrieve_line_items = to_streamed_response_wrapper(
             payments.retrieve_line_items,
         )
@@ -1838,6 +1923,9 @@ class AsyncPaymentsResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             payments.list,
+        )
+        self.cancel = async_to_streamed_response_wrapper(
+            payments.cancel,
         )
         self.retrieve_line_items = async_to_streamed_response_wrapper(
             payments.retrieve_line_items,

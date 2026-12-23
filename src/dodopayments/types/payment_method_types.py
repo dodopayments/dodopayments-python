@@ -112,4 +112,9 @@ PaymentMethodTypes: TypeAlias = Literal[
     "satispay",
     "splitit",
     "stripe_link",
+    "rabbit_line_pay",
+    "payu",
+    "mybank",
+    "skrill",
+    "spei",
 ]

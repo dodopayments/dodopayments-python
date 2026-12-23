@@ -16,6 +16,12 @@ class CheckoutSessionStatus(BaseModel):
     created_at: datetime
     """Created at timestamp"""
 
+    expires_at: datetime
+    """The session deadline does not cancel a payment.
+
+    `payment.succeeded` takes precedence over `checkout_session.expired`.
+    """
+
     customer_email: Optional[str] = None
     """Customer email: prefers payment's customer, falls back to session"""
 
