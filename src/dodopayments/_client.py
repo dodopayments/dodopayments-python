@@ -70,7 +70,6 @@ if TYPE_CHECKING:
     from .resources.misc import MiscResource, AsyncMiscResource
     from .resources.refunds import RefundsResource, AsyncRefundsResource
     from .resources.balances import BalancesResource, AsyncBalancesResource
-    from .resources.disputes import DisputesResource, AsyncDisputesResource
     from .resources.licenses import LicensesResource, AsyncLicensesResource
     from .resources.payments import PaymentsResource, AsyncPaymentsResource
     from .resources.discounts import DiscountsResource, AsyncDiscountsResource
@@ -86,6 +85,7 @@ if TYPE_CHECKING:
     from .resources.app_installation import AppInstallationResource, AsyncAppInstallationResource
     from .resources.security_history import SecurityHistoryResource, AsyncSecurityHistoryResource
     from .resources.checkout_sessions import CheckoutSessionsResource, AsyncCheckoutSessionsResource
+    from .resources.disputes.disputes import DisputesResource, AsyncDisputesResource
     from .resources.invoices.invoices import InvoicesResource, AsyncInvoicesResource
     from .resources.products.products import ProductsResource, AsyncProductsResource
     from .resources.webhooks.webhooks import WebhooksResource, AsyncWebhooksResource
