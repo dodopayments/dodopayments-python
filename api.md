@@ -345,8 +345,40 @@ from dodopayments.types import Dispute, DisputeStage, DisputeStatus, GetDispute,
 
 Methods:
 
-- <code title="get /disputes/{dispute_id}">client.disputes.<a href="./src/dodopayments/resources/disputes.py">retrieve</a>(dispute_id) -> <a href="./src/dodopayments/types/get_dispute.py">GetDispute</a></code>
-- <code title="get /disputes">client.disputes.<a href="./src/dodopayments/resources/disputes.py">list</a>(\*\*<a href="src/dodopayments/types/dispute_list_params.py">params</a>) -> <a href="./src/dodopayments/types/dispute_list_response.py">SyncDefaultPageNumberPagination[DisputeListResponse]</a></code>
+- <code title="get /disputes/{dispute_id}">client.disputes.<a href="./src/dodopayments/resources/disputes/disputes.py">retrieve</a>(dispute_id) -> <a href="./src/dodopayments/types/get_dispute.py">GetDispute</a></code>
+- <code title="get /disputes">client.disputes.<a href="./src/dodopayments/resources/disputes/disputes.py">list</a>(\*\*<a href="src/dodopayments/types/dispute_list_params.py">params</a>) -> <a href="./src/dodopayments/types/dispute_list_response.py">SyncDefaultPageNumberPagination[DisputeListResponse]</a></code>
+- <code title="post /disputes/{dispute_id}/accept">client.disputes.<a href="./src/dodopayments/resources/disputes/disputes.py">accept</a>(dispute_id) -> <a href="./src/dodopayments/types/get_dispute.py">GetDispute</a></code>
+- <code title="post /disputes/{dispute_id}/challenge">client.disputes.<a href="./src/dodopayments/resources/disputes/disputes.py">challenge</a>(dispute_id, \*\*<a href="src/dodopayments/types/dispute_challenge_params.py">params</a>) -> <a href="./src/dodopayments/types/get_dispute.py">GetDispute</a></code>
+
+## Evidences
+
+Types:
+
+```python
+from dodopayments.types.disputes import (
+    DisputeEvidence,
+    DisputeEvidenceFile,
+    EvidenceFileInput,
+    EvidenceFileType,
+)
+```
+
+Methods:
+
+- <code title="get /disputes/{dispute_id}/evidences/{evidence_id}">client.disputes.evidences.<a href="./src/dodopayments/resources/disputes/evidences.py">retrieve</a>(evidence_id, \*, dispute_id) -> <a href="./src/dodopayments/types/disputes/dispute_evidence.py">DisputeEvidence</a></code>
+- <code title="get /disputes/{dispute_id}/evidences">client.disputes.evidences.<a href="./src/dodopayments/resources/disputes/evidences.py">list</a>(dispute_id, \*\*<a href="src/dodopayments/types/disputes/evidence_list_params.py">params</a>) -> <a href="./src/dodopayments/types/disputes/dispute_evidence.py">SyncDefaultPageNumberPagination[DisputeEvidence]</a></code>
+
+## EvidenceFiles
+
+Types:
+
+```python
+from dodopayments.types.disputes import EvidenceFileUpload
+```
+
+Methods:
+
+- <code title="post /disputes/{dispute_id}/evidence-files">client.disputes.evidence_files.<a href="./src/dodopayments/resources/disputes/evidence_files.py">create</a>(dispute_id) -> <a href="./src/dodopayments/types/disputes/evidence_file_upload.py">EvidenceFileUpload</a></code>
 
 # Payouts
 
