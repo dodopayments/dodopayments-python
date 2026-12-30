@@ -163,6 +163,7 @@ from .add_meter_to_price_param import AddMeterToPriceParam as AddMeterToPricePar
 from .addon_cart_response_item import AddonCartResponseItem as AddonCartResponseItem
 from .customer_limited_details import CustomerLimitedDetails as CustomerLimitedDetails
 from .digital_product_delivery import DigitalProductDelivery as DigitalProductDelivery
+from .dispute_challenge_params import DisputeChallengeParams as DisputeChallengeParams
 from .integration_config_param import IntegrationConfigParam as IntegrationConfigParam
 from .meter_cart_response_item import MeterCartResponseItem as MeterCartResponseItem
 from .moderation_screen_params import ModerationScreenParams as ModerationScreenParams
