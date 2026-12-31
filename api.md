@@ -90,6 +90,7 @@ from dodopayments.types import (
     SubscriptionCancelledBy,
     SubscriptionStatus,
     TimeInterval,
+    TrialType,
     UpdateSubscriptionPlanReq,
     UsageThresholdFailureAction,
     SubscriptionCreateResponse,

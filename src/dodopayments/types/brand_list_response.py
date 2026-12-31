@@ -11,7 +11,11 @@ __all__ = ["BrandListResponse", "WebsiteDomain", "WebsiteDomainAppeal"]
 
 
 class WebsiteDomainAppeal(BaseModel):
-    """The last appeal of the domain. Null when the domain has no appeal."""
+    """The last appeal of the domain.
+
+    Null when the domain has no appeal, and after a reviewer
+    reopened the domain.
+    """
 
     note: str
     """What the merchant changed after the failed review."""
@@ -69,7 +73,10 @@ class WebsiteDomain(BaseModel):
     website_domain_id: str
 
     appeal: Optional[WebsiteDomainAppeal] = None
-    """The last appeal of the domain. Null when the domain has no appeal."""
+    """The last appeal of the domain.
+
+    Null when the domain has no appeal, and after a reviewer reopened the domain.
+    """
 
     failure_reason: Optional[str] = None
     """The reason of a failed review."""

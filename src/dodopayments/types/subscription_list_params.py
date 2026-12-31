@@ -437,6 +437,16 @@ class SubscriptionListParams(TypedDict, total=False):
     customer_id: str
     """Filter by customer id"""
 
+    in_trial: bool
+    """Filter by the trial.
+
+    `true` gives the subscriptions with a trial that runs now: `status` is `active`
+    and `trial_end` is after the current time. `false` gives all other
+    subscriptions. For a business with a very large number of subscriptions, `false`
+    can use all of the time of a list query. Then add a filter, for example
+    `created_at_gte`.
+    """
+
     locale: str
     """
     Shows the translated name, description and unit of the catalog entities in this

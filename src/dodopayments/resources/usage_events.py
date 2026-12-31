@@ -176,7 +176,7 @@ class UsageEventsResource(SyncAPIResource):
 
           page_number: Page number (0-based, default: 0)
 
-          page_size: Number of events to return per page (default: 10)
+          page_size: Number of events to return per page (default: 10, max: 1000)
 
           start: Filter events created after this timestamp (default: 30 days before `end`, or
               before 5 minutes after now when `end` is later)
@@ -441,7 +441,7 @@ class AsyncUsageEventsResource(AsyncAPIResource):
 
           page_number: Page number (0-based, default: 0)
 
-          page_size: Number of events to return per page (default: 10)
+          page_size: Number of events to return per page (default: 10, max: 1000)
 
           start: Filter events created after this timestamp (default: 30 days before `end`, or
               before 5 minutes after now when `end` is later)
