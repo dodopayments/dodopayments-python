@@ -29,7 +29,7 @@ class SyncDefaultPageNumberPagination(BaseSyncPage[_T], BasePage[_T], Generic[_T
 
     @override
     def next_page_info(self) -> Optional[PageInfo]:
-        last_page = cast("int | None", self._options.params.get("page_number")) or 1
+        last_page = cast("int | None", self._options.params.get("page_number")) or 0
 
         return PageInfo(params={"page_number": last_page + 1})
 
@@ -46,7 +46,7 @@ class AsyncDefaultPageNumberPagination(BaseAsyncPage[_T], BasePage[_T], Generic[
 
     @override
     def next_page_info(self) -> Optional[PageInfo]:
-        last_page = cast("int | None", self._options.params.get("page_number")) or 1
+        last_page = cast("int | None", self._options.params.get("page_number")) or 0
 
         return PageInfo(params={"page_number": last_page + 1})
 
