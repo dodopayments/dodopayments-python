@@ -59,6 +59,8 @@ if TYPE_CHECKING:
         license_keys,
         usage_events,
         subscriptions,
+        upsell_funnels,
+        upsell_journeys,
         app_installation,
         security_history,
         checkout_sessions,
@@ -81,7 +83,9 @@ if TYPE_CHECKING:
     from .resources.brands.brands import BrandsResource, AsyncBrandsResource
     from .resources.meters.meters import MetersResource, AsyncMetersResource
     from .resources.subscriptions import SubscriptionsResource, AsyncSubscriptionsResource
+    from .resources.upsell_funnels import UpsellFunnelsResource, AsyncUpsellFunnelsResource
     from .resources.payouts.payouts import PayoutsResource, AsyncPayoutsResource
+    from .resources.upsell_journeys import UpsellJourneysResource, AsyncUpsellJourneysResource
     from .resources.app_installation import AppInstallationResource, AsyncAppInstallationResource
     from .resources.security_history import SecurityHistoryResource, AsyncSecurityHistoryResource
     from .resources.checkout_sessions import CheckoutSessionsResource, AsyncCheckoutSessionsResource
@@ -315,6 +319,18 @@ class DodoPayments(SyncWorkloadIdentityAPIClient):
         from .resources.discounts import DiscountsResource
 
         return DiscountsResource(self)
+
+    @cached_property
+    def upsell_funnels(self) -> UpsellFunnelsResource:
+        from .resources.upsell_funnels import UpsellFunnelsResource
+
+        return UpsellFunnelsResource(self)
+
+    @cached_property
+    def upsell_journeys(self) -> UpsellJourneysResource:
+        from .resources.upsell_journeys import UpsellJourneysResource
+
+        return UpsellJourneysResource(self)
 
     @cached_property
     def addons(self) -> AddonsResource:
@@ -720,6 +736,18 @@ class AsyncDodoPayments(AsyncWorkloadIdentityAPIClient):
         return AsyncDiscountsResource(self)
 
     @cached_property
+    def upsell_funnels(self) -> AsyncUpsellFunnelsResource:
+        from .resources.upsell_funnels import AsyncUpsellFunnelsResource
+
+        return AsyncUpsellFunnelsResource(self)
+
+    @cached_property
+    def upsell_journeys(self) -> AsyncUpsellJourneysResource:
+        from .resources.upsell_journeys import AsyncUpsellJourneysResource
+
+        return AsyncUpsellJourneysResource(self)
+
+    @cached_property
     def addons(self) -> AsyncAddonsResource:
         from .resources.addons import AsyncAddonsResource
 
@@ -1023,6 +1051,18 @@ class DodoPaymentsWithRawResponse:
         return DiscountsResourceWithRawResponse(self._client.discounts)
 
     @cached_property
+    def upsell_funnels(self) -> upsell_funnels.UpsellFunnelsResourceWithRawResponse:
+        from .resources.upsell_funnels import UpsellFunnelsResourceWithRawResponse
+
+        return UpsellFunnelsResourceWithRawResponse(self._client.upsell_funnels)
+
+    @cached_property
+    def upsell_journeys(self) -> upsell_journeys.UpsellJourneysResourceWithRawResponse:
+        from .resources.upsell_journeys import UpsellJourneysResourceWithRawResponse
+
+        return UpsellJourneysResourceWithRawResponse(self._client.upsell_journeys)
+
+    @cached_property
     def addons(self) -> addons.AddonsResourceWithRawResponse:
         from .resources.addons import AddonsResourceWithRawResponse
 
@@ -1202,6 +1242,18 @@ class AsyncDodoPaymentsWithRawResponse:
         from .resources.discounts import AsyncDiscountsResourceWithRawResponse
 
         return AsyncDiscountsResourceWithRawResponse(self._client.discounts)
+
+    @cached_property
+    def upsell_funnels(self) -> upsell_funnels.AsyncUpsellFunnelsResourceWithRawResponse:
+        from .resources.upsell_funnels import AsyncUpsellFunnelsResourceWithRawResponse
+
+        return AsyncUpsellFunnelsResourceWithRawResponse(self._client.upsell_funnels)
+
+    @cached_property
+    def upsell_journeys(self) -> upsell_journeys.AsyncUpsellJourneysResourceWithRawResponse:
+        from .resources.upsell_journeys import AsyncUpsellJourneysResourceWithRawResponse
+
+        return AsyncUpsellJourneysResourceWithRawResponse(self._client.upsell_journeys)
 
     @cached_property
     def addons(self) -> addons.AsyncAddonsResourceWithRawResponse:
@@ -1385,6 +1437,18 @@ class DodoPaymentsWithStreamedResponse:
         return DiscountsResourceWithStreamingResponse(self._client.discounts)
 
     @cached_property
+    def upsell_funnels(self) -> upsell_funnels.UpsellFunnelsResourceWithStreamingResponse:
+        from .resources.upsell_funnels import UpsellFunnelsResourceWithStreamingResponse
+
+        return UpsellFunnelsResourceWithStreamingResponse(self._client.upsell_funnels)
+
+    @cached_property
+    def upsell_journeys(self) -> upsell_journeys.UpsellJourneysResourceWithStreamingResponse:
+        from .resources.upsell_journeys import UpsellJourneysResourceWithStreamingResponse
+
+        return UpsellJourneysResourceWithStreamingResponse(self._client.upsell_journeys)
+
+    @cached_property
     def addons(self) -> addons.AddonsResourceWithStreamingResponse:
         from .resources.addons import AddonsResourceWithStreamingResponse
 
@@ -1564,6 +1628,18 @@ class AsyncDodoPaymentsWithStreamedResponse:
         from .resources.discounts import AsyncDiscountsResourceWithStreamingResponse
 
         return AsyncDiscountsResourceWithStreamingResponse(self._client.discounts)
+
+    @cached_property
+    def upsell_funnels(self) -> upsell_funnels.AsyncUpsellFunnelsResourceWithStreamingResponse:
+        from .resources.upsell_funnels import AsyncUpsellFunnelsResourceWithStreamingResponse
+
+        return AsyncUpsellFunnelsResourceWithStreamingResponse(self._client.upsell_funnels)
+
+    @cached_property
+    def upsell_journeys(self) -> upsell_journeys.AsyncUpsellJourneysResourceWithStreamingResponse:
+        from .resources.upsell_journeys import AsyncUpsellJourneysResourceWithStreamingResponse
+
+        return AsyncUpsellJourneysResourceWithStreamingResponse(self._client.upsell_journeys)
 
     @cached_property
     def addons(self) -> addons.AsyncAddonsResourceWithStreamingResponse:

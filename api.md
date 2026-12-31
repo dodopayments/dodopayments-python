@@ -553,6 +553,68 @@ Methods:
 - <code title="get /discounts/code/{code}">client.discounts.<a href="./src/dodopayments/resources/discounts.py">retrieve_by_code</a>(code) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
 - <code title="get /discounts/{discount_id}/reservations">client.discounts.<a href="./src/dodopayments/resources/discounts.py">retrieve_reservations</a>(discount_id) -> <a href="./src/dodopayments/types/discount_retrieve_reservations_response.py">DiscountRetrieveReservationsResponse</a></code>
 
+# UpsellFunnels
+
+Types:
+
+```python
+from dodopayments.types import (
+    UpsellDraftOffer,
+    UpsellFunnel,
+    UpsellFunnelDraft,
+    UpsellFunnelListItem,
+    UpsellFunnelStatus,
+    UpsellFunnelTrigger,
+    UpsellFunnelVersion,
+    UpsellLiveCollection,
+    UpsellLiveProduct,
+    UpsellOffer,
+    UpsellOfferAddon,
+    UpsellOfferCondition,
+    UpsellOfferKind,
+    UpsellProductOptions,
+    UpsellReport,
+    UpsellReportEdge,
+    UpsellReportOffer,
+    UpsellReportRevenue,
+    UpsellTriggerScope,
+    UpsellTriggerSummary,
+    UpsellUpgradeProduct,
+)
+```
+
+Methods:
+
+- <code title="post /upsell-funnels">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">create</a>(\*\*<a href="src/dodopayments/types/upsell_funnel_create_params.py">params</a>) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+- <code title="get /upsell-funnels/{id}">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">retrieve</a>(id) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+- <code title="patch /upsell-funnels/{id}">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">update</a>(id, \*\*<a href="src/dodopayments/types/upsell_funnel_update_params.py">params</a>) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+- <code title="get /upsell-funnels">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">list</a>(\*\*<a href="src/dodopayments/types/upsell_funnel_list_params.py">params</a>) -> <a href="./src/dodopayments/types/upsell_funnel_list_item.py">SyncDefaultPageNumberPagination[UpsellFunnelListItem]</a></code>
+- <code title="post /upsell-funnels/{id}/archive">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">archive</a>(id) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+- <code title="post /upsell-funnels/{id}/publish">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">publish</a>(id) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+- <code title="post /upsell-funnels/{id}/restore">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">restore</a>(id) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+- <code title="get /upsell-funnels/product-options">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">retrieve_product_options</a>(\*\*<a href="src/dodopayments/types/upsell_funnel_retrieve_product_options_params.py">params</a>) -> <a href="./src/dodopayments/types/upsell_product_options.py">UpsellProductOptions</a></code>
+- <code title="get /upsell-funnels/{id}/report">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">retrieve_report</a>(id, \*\*<a href="src/dodopayments/types/upsell_funnel_retrieve_report_params.py">params</a>) -> <a href="./src/dodopayments/types/upsell_report.py">UpsellReport</a></code>
+- <code title="post /upsell-funnels/{id}/unpublish">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">unpublish</a>(id) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+- <code title="put /upsell-funnels/{id}/draft">client.upsell_funnels.<a href="./src/dodopayments/resources/upsell_funnels.py">update_draft</a>(id, \*\*<a href="src/dodopayments/types/upsell_funnel_update_draft_params.py">params</a>) -> <a href="./src/dodopayments/types/upsell_funnel.py">UpsellFunnel</a></code>
+
+# UpsellJourneys
+
+Types:
+
+```python
+from dodopayments.types import (
+    UpsellJourney,
+    UpsellJourneyStatus,
+    UpsellJourneyStep,
+    UpsellPayMode,
+    UpsellStepOutcome,
+)
+```
+
+Methods:
+
+- <code title="get /upsell-journeys/{id}">client.upsell_journeys.<a href="./src/dodopayments/resources/upsell_journeys.py">retrieve</a>(id) -> <a href="./src/dodopayments/types/upsell_journey.py">UpsellJourney</a></code>
+
 # Addons
 
 Types:

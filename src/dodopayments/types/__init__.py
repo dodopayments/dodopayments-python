@@ -39,6 +39,7 @@ from .manual_retry import ManualRetry as ManualRetry
 from .meter_filter import MeterFilter as MeterFilter
 from .subscription import Subscription as Subscription
 from .tax_category import TaxCategory as TaxCategory
+from .upsell_offer import UpsellOffer as UpsellOffer
 from .discount_type import DiscountType as DiscountType
 from .dispute_stage import DisputeStage as DisputeStage
 from .dunning_state import DunningState as DunningState
@@ -48,11 +49,14 @@ from .me_credential import MeCredential as MeCredential
 from .refund_status import RefundStatus as RefundStatus
 from .three_ds_flow import ThreeDSFlow as ThreeDSFlow
 from .time_interval import TimeInterval as TimeInterval
+from .upsell_funnel import UpsellFunnel as UpsellFunnel
+from .upsell_report import UpsellReport as UpsellReport
 from .addon_response import AddonResponse as AddonResponse
 from .dispute_status import DisputeStatus as DisputeStatus
 from .future_payment import FuturePayment as FuturePayment
 from .invoice_status import InvoiceStatus as InvoiceStatus
 from .metadata_param import MetadataParam as MetadataParam
+from .upsell_journey import UpsellJourney as UpsellJourney
 from .accepted_policy import AcceptedPolicy as AcceptedPolicy
 from .billing_address import BillingAddress as BillingAddress
 from .credential_kind import CredentialKind as CredentialKind
@@ -60,6 +64,7 @@ from .discount_detail import DiscountDetail as DiscountDetail
 from .filter_operator import FilterOperator as FilterOperator
 from .price_breakdown import PriceBreakdown as PriceBreakdown
 from .three_ds_status import ThreeDSStatus as ThreeDSStatus
+from .upsell_pay_mode import UpsellPayMode as UpsellPayMode
 from .webhook_details import WebhookDetails as WebhookDetails
 from .addon_price_tier import AddonPriceTier as AddonPriceTier
 from .applied_discount import AppliedDiscount as AppliedDiscount
@@ -73,6 +78,7 @@ from .filter_type_param import FilterTypeParam as FilterTypeParam
 from .github_permission import GitHubPermission as GitHubPermission
 from .meter_aggregation import MeterAggregation as MeterAggregation
 from .meter_list_params import MeterListParams as MeterListParams
+from .upsell_offer_kind import UpsellOfferKind as UpsellOfferKind
 from .add_meter_to_price import AddMeterToPrice as AddMeterToPrice
 from .attach_addon_param import AttachAddonParam as AttachAddonParam
 from .credit_entitlement import CreditEntitlement as CreditEntitlement
@@ -85,6 +91,8 @@ from .payout_list_params import PayoutListParams as PayoutListParams
 from .product_collection import ProductCollection as ProductCollection
 from .refund_list_params import RefundListParams as RefundListParams
 from .theme_config_param import ThemeConfigParam as ThemeConfigParam
+from .upsell_offer_addon import UpsellOfferAddon as UpsellOfferAddon
+from .upsell_report_edge import UpsellReportEdge as UpsellReportEdge
 from .webhook_event_type import WebhookEventType as WebhookEventType
 from .addon_create_params import AddonCreateParams as AddonCreateParams
 from .addon_pricing_model import AddonPricingModel as AddonPricingModel
@@ -102,6 +110,10 @@ from .moderation_decision import ModerationDecision as ModerationDecision
 from .payment_list_params import PaymentListParams as PaymentListParams
 from .product_list_params import ProductListParams as ProductListParams
 from .subscription_status import SubscriptionStatus as SubscriptionStatus
+from .upsell_journey_step import UpsellJourneyStep as UpsellJourneyStep
+from .upsell_live_product import UpsellLiveProduct as UpsellLiveProduct
+from .upsell_report_offer import UpsellReportOffer as UpsellReportOffer
+from .upsell_step_outcome import UpsellStepOutcome as UpsellStepOutcome
 from .webhook_list_params import WebhookListParams as WebhookListParams
 from .auto_top_up_response import AutoTopUpResponse as AutoTopUpResponse
 from .balance_ledger_entry import BalanceLedgerEntry as BalanceLedgerEntry
@@ -116,6 +128,8 @@ from .payment_method_types import PaymentMethodTypes as PaymentMethodTypes
 from .payout_list_response import PayoutListResponse as PayoutListResponse
 from .refund_create_params import RefundCreateParams as RefundCreateParams
 from .unwrap_webhook_event import UnwrapWebhookEvent as UnwrapWebhookEvent
+from .upsell_funnel_status import UpsellFunnelStatus as UpsellFunnelStatus
+from .upsell_trigger_scope import UpsellTriggerScope as UpsellTriggerScope
 from .addon_retrieve_params import AddonRetrieveParams as AddonRetrieveParams
 from .audit_log_list_params import AuditLogListParams as AuditLogListParams
 from .billing_address_param import BillingAddressParam as BillingAddressParam
@@ -133,6 +147,10 @@ from .product_create_params import ProductCreateParams as ProductCreateParams
 from .product_list_response import ProductListResponse as ProductListResponse
 from .product_update_params import ProductUpdateParams as ProductUpdateParams
 from .scheduled_plan_change import ScheduledPlanChange as ScheduledPlanChange
+from .upsell_funnel_trigger import UpsellFunnelTrigger as UpsellFunnelTrigger
+from .upsell_funnel_version import UpsellFunnelVersion as UpsellFunnelVersion
+from .upsell_journey_status import UpsellJourneyStatus as UpsellJourneyStatus
+from .upsell_report_revenue import UpsellReportRevenue as UpsellReportRevenue
 from .webhook_create_params import WebhookCreateParams as WebhookCreateParams
 from .webhook_update_params import WebhookUpdateParams as WebhookUpdateParams
 from .addon_price_tier_param import AddonPriceTierParam as AddonPriceTierParam
@@ -145,6 +163,11 @@ from .discount_create_params import DiscountCreateParams as DiscountCreateParams
 from .discount_update_params import DiscountUpdateParams as DiscountUpdateParams
 from .invoice_preview_params import InvoicePreviewParams as InvoicePreviewParams
 from .product_item_req_param import ProductItemReqParam as ProductItemReqParam
+from .upsell_live_collection import UpsellLiveCollection as UpsellLiveCollection
+from .upsell_offer_condition import UpsellOfferCondition as UpsellOfferCondition
+from .upsell_product_options import UpsellProductOptions as UpsellProductOptions
+from .upsell_trigger_summary import UpsellTriggerSummary as UpsellTriggerSummary
+from .upsell_upgrade_product import UpsellUpgradeProduct as UpsellUpgradeProduct
 from .checkout_session_status import CheckoutSessionStatus as CheckoutSessionStatus
 from .customer_portal_session import CustomerPortalSession as CustomerPortalSession
 from .entitlement_list_params import EntitlementListParams as EntitlementListParams
@@ -158,6 +181,7 @@ from .payment_create_response import PaymentCreateResponse as PaymentCreateRespo
 from .product_retrieve_params import ProductRetrieveParams as ProductRetrieveParams
 from .subscription_data_param import SubscriptionDataParam as SubscriptionDataParam
 from .theme_mode_config_param import ThemeModeConfigParam as ThemeModeConfigParam
+from .upsell_funnel_list_item import UpsellFunnelListItem as UpsellFunnelListItem
 from .usage_event_list_params import UsageEventListParams as UsageEventListParams
 from .add_meter_to_price_param import AddMeterToPriceParam as AddMeterToPriceParam
 from .addon_cart_response_item import AddonCartResponseItem as AddonCartResponseItem
@@ -168,6 +192,8 @@ from .integration_config_param import IntegrationConfigParam as IntegrationConfi
 from .meter_cart_response_item import MeterCartResponseItem as MeterCartResponseItem
 from .moderation_screen_params import ModerationScreenParams as ModerationScreenParams
 from .subscription_list_params import SubscriptionListParams as SubscriptionListParams
+from .upsell_draft_offer_param import UpsellDraftOfferParam as UpsellDraftOfferParam
+from .upsell_offer_addon_param import UpsellOfferAddonParam as UpsellOfferAddonParam
 from .auto_top_up_request_param import AutoTopUpRequestParam as AutoTopUpRequestParam
 from .checkout_session_response import CheckoutSessionResponse as CheckoutSessionResponse
 from .dispute_won_webhook_event import DisputeWonWebhookEvent as DisputeWonWebhookEvent
@@ -179,6 +205,7 @@ from .license_key_create_params import LicenseKeyCreateParams as LicenseKeyCreat
 from .license_key_update_params import LicenseKeyUpdateParams as LicenseKeyUpdateParams
 from .license_validate_response import LicenseValidateResponse as LicenseValidateResponse
 from .subscription_cancelled_by import SubscriptionCancelledBy as SubscriptionCancelledBy
+from .upsell_funnel_list_params import UpsellFunnelListParams as UpsellFunnelListParams
 from .usage_event_ingest_params import UsageEventIngestParams as UsageEventIngestParams
 from .credit_added_webhook_event import CreditAddedWebhookEvent as CreditAddedWebhookEvent
 from .dispute_lost_webhook_event import DisputeLostWebhookEvent as DisputeLostWebhookEvent
@@ -202,6 +229,9 @@ from .product_update_files_params import ProductUpdateFilesParams as ProductUpda
 from .refund_failed_webhook_event import RefundFailedWebhookEvent as RefundFailedWebhookEvent
 from .subscription_service_period import SubscriptionServicePeriod as SubscriptionServicePeriod
 from .unsafe_unwrap_webhook_event import UnsafeUnwrapWebhookEvent as UnsafeUnwrapWebhookEvent
+from .upsell_funnel_create_params import UpsellFunnelCreateParams as UpsellFunnelCreateParams
+from .upsell_funnel_trigger_param import UpsellFunnelTriggerParam as UpsellFunnelTriggerParam
+from .upsell_funnel_update_params import UpsellFunnelUpdateParams as UpsellFunnelUpdateParams
 from .usage_event_ingest_response import UsageEventIngestResponse as UsageEventIngestResponse
 from .addon_update_images_response import AddonUpdateImagesResponse as AddonUpdateImagesResponse
 from .brand_update_images_response import BrandUpdateImagesResponse as BrandUpdateImagesResponse
@@ -220,6 +250,7 @@ from .security_history_list_params import SecurityHistoryListParams as SecurityH
 from .subscription_charge_response import SubscriptionChargeResponse as SubscriptionChargeResponse
 from .subscription_create_response import SubscriptionCreateResponse as SubscriptionCreateResponse
 from .subscription_retrieve_params import SubscriptionRetrieveParams as SubscriptionRetrieveParams
+from .upsell_offer_condition_param import UpsellOfferConditionParam as UpsellOfferConditionParam
 from .credit_deducted_webhook_event import CreditDeductedWebhookEvent as CreditDeductedWebhookEvent
 from .digital_product_delivery_file import DigitalProductDeliveryFile as DigitalProductDeliveryFile
 from .dispute_expired_webhook_event import DisputeExpiredWebhookEvent as DisputeExpiredWebhookEvent
@@ -277,6 +308,7 @@ from .subscription_change_plan_response import SubscriptionChangePlanResponse as
 from .subscription_failed_webhook_event import SubscriptionFailedWebhookEvent as SubscriptionFailedWebhookEvent
 from .subscription_paused_webhook_event import SubscriptionPausedWebhookEvent as SubscriptionPausedWebhookEvent
 from .subscription_start_trial_response import SubscriptionStartTrialResponse as SubscriptionStartTrialResponse
+from .upsell_funnel_update_draft_params import UpsellFunnelUpdateDraftParams as UpsellFunnelUpdateDraftParams
 from .credit_entitlement_retrieve_params import CreditEntitlementRetrieveParams as CreditEntitlementRetrieveParams
 from .credit_overage_reset_webhook_event import CreditOverageResetWebhookEvent as CreditOverageResetWebhookEvent
 from .license_key_instance_update_params import LicenseKeyInstanceUpdateParams as LicenseKeyInstanceUpdateParams
@@ -297,6 +329,7 @@ from .credit_overage_charged_webhook_event import CreditOverageChargedWebhookEve
 from .invoice_payment_failed_webhook_event import InvoicePaymentFailedWebhookEvent as InvoicePaymentFailedWebhookEvent
 from .payment_retrieve_line_items_response import PaymentRetrieveLineItemsResponse as PaymentRetrieveLineItemsResponse
 from .subscription_cancelled_webhook_event import SubscriptionCancelledWebhookEvent as SubscriptionCancelledWebhookEvent
+from .upsell_funnel_retrieve_report_params import UpsellFunnelRetrieveReportParams as UpsellFunnelRetrieveReportParams
 from .product_collection_unarchive_response import (
     ProductCollectionUnarchiveResponse as ProductCollectionUnarchiveResponse,
 )
@@ -407,6 +440,9 @@ from .subscription_update_payment_method_response import (
 )
 from .subscription_retrieve_usage_history_response import (
     SubscriptionRetrieveUsageHistoryResponse as SubscriptionRetrieveUsageHistoryResponse,
+)
+from .upsell_funnel_retrieve_product_options_params import (
+    UpsellFunnelRetrieveProductOptionsParams as UpsellFunnelRetrieveProductOptionsParams,
 )
 from .subscription_update_payment_method_webhook_event import (
     SubscriptionUpdatePaymentMethodWebhookEvent as SubscriptionUpdatePaymentMethodWebhookEvent,

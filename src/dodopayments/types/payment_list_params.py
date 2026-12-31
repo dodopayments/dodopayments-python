@@ -529,3 +529,16 @@ class PaymentListParams(TypedDict, total=False):
     Get the payments with a `total_amount` that is equal to or less than this value,
     in the smallest unit of the payment currency.
     """
+
+    upsell: bool
+    """
+    With `true`, the list has only the payments of accepted upsell offers. With
+    `false`, the list has only the other payments.
+    """
+
+    upsell_journey_id: str
+    """Filter by the upsell journey.
+
+    The list has each payment of its offers, also a failed one. It does not have the
+    first payment of the journey.
+    """
