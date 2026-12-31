@@ -70,6 +70,14 @@ class CheckoutSessionFlagsParam(TypedDict, total=False):
     Default is true
     """
 
+    allow_upsell: bool
+    """If false, the customer gets no upsell offers after this purchase.
+
+    The offers come from the live upsell funnel of a product in the cart.
+
+    Default is true
+    """
+
     always_create_new_customer: bool
     """
     Set to true if a new customer object should be created. By default email is used

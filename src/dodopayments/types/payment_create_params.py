@@ -32,6 +32,15 @@ class PaymentCreateParams(TypedDict, total=False):
     on top (false). If not specified, defaults to the business-level setting.
     """
 
+    allow_upsell: Optional[bool]
+    """If false, the customer gets no upsell offers after this purchase.
+
+    The offers come from the live upsell funnel of a product in the cart. You must
+    also set `payment_link` to true.
+
+    Default is true
+    """
+
     allowed_payment_method_types: Optional[List[PaymentMethodTypes]]
     """List of payment methods allowed during checkout.
 

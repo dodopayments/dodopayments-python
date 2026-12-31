@@ -65,6 +65,7 @@ class TestSubscriptions:
                         "quantity": 0,
                     }
                 ],
+                allow_upsell=True,
                 allowed_payment_method_types=["ach"],
                 billing_currency="AED",
                 customer_business_name="customer_business_name",
@@ -881,6 +882,7 @@ class TestAsyncSubscriptions:
                         "quantity": 0,
                     }
                 ],
+                allow_upsell=True,
                 allowed_payment_method_types=["ach"],
                 billing_currency="AED",
                 customer_business_name="customer_business_name",

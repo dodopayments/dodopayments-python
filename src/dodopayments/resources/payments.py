@@ -72,6 +72,7 @@ class PaymentsResource(SyncAPIResource):
         customer: CustomerRequestParam,
         product_cart: Iterable[OneTimeProductCartItemParam],
         adaptive_currency_fees_inclusive: Optional[bool] | Omit = omit,
+        allow_upsell: Optional[bool] | Omit = omit,
         allowed_payment_method_types: Optional[List[PaymentMethodTypes]] | Omit = omit,
         billing_currency: Optional[Currency] | Omit = omit,
         customer_business_name: Optional[str] | Omit = omit,
@@ -105,6 +106,12 @@ class PaymentsResource(SyncAPIResource):
 
           adaptive_currency_fees_inclusive: Whether adaptive currency fees should be included in the price (true) or added
               on top (false). If not specified, defaults to the business-level setting.
+
+          allow_upsell: If false, the customer gets no upsell offers after this purchase. The offers
+              come from the live upsell funnel of a product in the cart. You must also set
+              `payment_link` to true.
+
+              Default is true
 
           allowed_payment_method_types: List of payment methods allowed during checkout.
 
@@ -172,6 +179,7 @@ class PaymentsResource(SyncAPIResource):
                     "customer": customer,
                     "product_cart": product_cart,
                     "adaptive_currency_fees_inclusive": adaptive_currency_fees_inclusive,
+                    "allow_upsell": allow_upsell,
                     "allowed_payment_method_types": allowed_payment_method_types,
                     "billing_currency": billing_currency,
                     "customer_business_name": customer_business_name,
@@ -668,6 +676,8 @@ class PaymentsResource(SyncAPIResource):
         subscription_id: str | Omit = omit,
         total_amount_gte: int | Omit = omit,
         total_amount_lte: int | Omit = omit,
+        upsell: bool | Omit = omit,
+        upsell_journey_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -737,6 +747,12 @@ class PaymentsResource(SyncAPIResource):
           total_amount_lte: Get the payments with a `total_amount` that is equal to or less than this value,
               in the smallest unit of the payment currency.
 
+          upsell: With `true`, the list has only the payments of accepted upsell offers. With
+              `false`, the list has only the other payments.
+
+          upsell_journey_id: Filter by the upsell journey. The list has each payment of its offers, also a
+              failed one. It does not have the first payment of the journey.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -776,6 +792,8 @@ class PaymentsResource(SyncAPIResource):
                         "subscription_id": subscription_id,
                         "total_amount_gte": total_amount_gte,
                         "total_amount_lte": total_amount_lte,
+                        "upsell": upsell,
+                        "upsell_journey_id": upsell_journey_id,
                     },
                     payment_list_params.PaymentListParams,
                 ),
@@ -961,6 +979,7 @@ class AsyncPaymentsResource(AsyncAPIResource):
         customer: CustomerRequestParam,
         product_cart: Iterable[OneTimeProductCartItemParam],
         adaptive_currency_fees_inclusive: Optional[bool] | Omit = omit,
+        allow_upsell: Optional[bool] | Omit = omit,
         allowed_payment_method_types: Optional[List[PaymentMethodTypes]] | Omit = omit,
         billing_currency: Optional[Currency] | Omit = omit,
         customer_business_name: Optional[str] | Omit = omit,
@@ -994,6 +1013,12 @@ class AsyncPaymentsResource(AsyncAPIResource):
 
           adaptive_currency_fees_inclusive: Whether adaptive currency fees should be included in the price (true) or added
               on top (false). If not specified, defaults to the business-level setting.
+
+          allow_upsell: If false, the customer gets no upsell offers after this purchase. The offers
+              come from the live upsell funnel of a product in the cart. You must also set
+              `payment_link` to true.
+
+              Default is true
 
           allowed_payment_method_types: List of payment methods allowed during checkout.
 
@@ -1061,6 +1086,7 @@ class AsyncPaymentsResource(AsyncAPIResource):
                     "customer": customer,
                     "product_cart": product_cart,
                     "adaptive_currency_fees_inclusive": adaptive_currency_fees_inclusive,
+                    "allow_upsell": allow_upsell,
                     "allowed_payment_method_types": allowed_payment_method_types,
                     "billing_currency": billing_currency,
                     "customer_business_name": customer_business_name,
@@ -1557,6 +1583,8 @@ class AsyncPaymentsResource(AsyncAPIResource):
         subscription_id: str | Omit = omit,
         total_amount_gte: int | Omit = omit,
         total_amount_lte: int | Omit = omit,
+        upsell: bool | Omit = omit,
+        upsell_journey_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1626,6 +1654,12 @@ class AsyncPaymentsResource(AsyncAPIResource):
           total_amount_lte: Get the payments with a `total_amount` that is equal to or less than this value,
               in the smallest unit of the payment currency.
 
+          upsell: With `true`, the list has only the payments of accepted upsell offers. With
+              `false`, the list has only the other payments.
+
+          upsell_journey_id: Filter by the upsell journey. The list has each payment of its offers, also a
+              failed one. It does not have the first payment of the journey.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1665,6 +1699,8 @@ class AsyncPaymentsResource(AsyncAPIResource):
                         "subscription_id": subscription_id,
                         "total_amount_gte": total_amount_gte,
                         "total_amount_lte": total_amount_lte,
+                        "upsell": upsell,
+                        "upsell_journey_id": upsell_journey_id,
                     },
                     payment_list_params.PaymentListParams,
                 ),
