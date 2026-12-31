@@ -65,13 +65,21 @@ class TestDisputes:
     @parametrize
     def test_method_list_with_all_params(self, client: DodoPayments) -> None:
         dispute = client.disputes.list(
+            amount_gte=0,
+            amount_lte=0,
+            billing_country=["AF"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            currency="AED",
             customer_id="customer_id",
             dispute_stage="pre_dispute",
+            dispute_stages=["pre_dispute"],
             dispute_status="dispute_opened",
+            dispute_statuses=["dispute_opened"],
             page_number=0,
             page_size=0,
+            sort_by="created_at",
+            sort_order="asc",
         )
         assert_matches_type(SyncDefaultPageNumberPagination[DisputeListResponse], dispute, path=["response"])
 
@@ -241,13 +249,21 @@ class TestAsyncDisputes:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncDodoPayments) -> None:
         dispute = await async_client.disputes.list(
+            amount_gte=0,
+            amount_lte=0,
+            billing_country=["AF"],
             created_at_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             created_at_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
+            currency="AED",
             customer_id="customer_id",
             dispute_stage="pre_dispute",
+            dispute_stages=["pre_dispute"],
             dispute_status="dispute_opened",
+            dispute_statuses=["dispute_opened"],
             page_number=0,
             page_size=0,
+            sort_by="created_at",
+            sort_order="asc",
         )
         assert_matches_type(AsyncDefaultPageNumberPagination[DisputeListResponse], dispute, path=["response"])
 

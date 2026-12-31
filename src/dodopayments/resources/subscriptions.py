@@ -333,6 +333,11 @@ class SubscriptionsResource(SyncAPIResource):
         Args:
           cancel_at_next_billing_date: When set, the subscription will remain active until the end of billing period
 
+              An on-demand subscription has no next billing date. For it, `true` fails with
+              400, unless the same request sends `disable_on_demand`. `false` removes a
+              scheduled cancel. To cancel an on-demand subscription now, send
+              `status: cancelled`.
+
           cancellation_comment: Free-text cancellation comment (only valid when cancelling or scheduling
               cancellation).
 
@@ -850,6 +855,7 @@ class SubscriptionsResource(SyncAPIResource):
         ]
         | Omit = omit,
         customer_id: str | Omit = omit,
+        in_trial: bool | Omit = omit,
         locale: str | Omit = omit,
         next_billing_date_gte: Union[str, datetime] | Omit = omit,
         next_billing_date_lte: Union[str, datetime] | Omit = omit,
@@ -889,6 +895,13 @@ class SubscriptionsResource(SyncAPIResource):
           currency: Filter by currency
 
           customer_id: Filter by customer id
+
+          in_trial:
+              Filter by the trial. `true` gives the subscriptions with a trial that runs now:
+              `status` is `active` and `trial_end` is after the current time. `false` gives
+              all other subscriptions. For a business with a very large number of
+              subscriptions, `false` can use all of the time of a list query. Then add a
+              filter, for example `created_at_gte`.
 
           locale: Shows the translated name, description and unit of the catalog entities in this
               locale. The value must be a code from `GET /locales`, for example `fr`. A field
@@ -957,6 +970,7 @@ class SubscriptionsResource(SyncAPIResource):
                         "created_at_lte": created_at_lte,
                         "currency": currency,
                         "customer_id": customer_id,
+                        "in_trial": in_trial,
                         "locale": locale,
                         "next_billing_date_gte": next_billing_date_gte,
                         "next_billing_date_lte": next_billing_date_lte,
@@ -2004,6 +2018,11 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         Args:
           cancel_at_next_billing_date: When set, the subscription will remain active until the end of billing period
 
+              An on-demand subscription has no next billing date. For it, `true` fails with
+              400, unless the same request sends `disable_on_demand`. `false` removes a
+              scheduled cancel. To cancel an on-demand subscription now, send
+              `status: cancelled`.
+
           cancellation_comment: Free-text cancellation comment (only valid when cancelling or scheduling
               cancellation).
 
@@ -2521,6 +2540,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         ]
         | Omit = omit,
         customer_id: str | Omit = omit,
+        in_trial: bool | Omit = omit,
         locale: str | Omit = omit,
         next_billing_date_gte: Union[str, datetime] | Omit = omit,
         next_billing_date_lte: Union[str, datetime] | Omit = omit,
@@ -2560,6 +2580,13 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
           currency: Filter by currency
 
           customer_id: Filter by customer id
+
+          in_trial:
+              Filter by the trial. `true` gives the subscriptions with a trial that runs now:
+              `status` is `active` and `trial_end` is after the current time. `false` gives
+              all other subscriptions. For a business with a very large number of
+              subscriptions, `false` can use all of the time of a list query. Then add a
+              filter, for example `created_at_gte`.
 
           locale: Shows the translated name, description and unit of the catalog entities in this
               locale. The value must be a code from `GET /locales`, for example `fr`. A field
@@ -2628,6 +2655,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
                         "created_at_lte": created_at_lte,
                         "currency": currency,
                         "customer_id": customer_id,
+                        "in_trial": in_trial,
                         "locale": locale,
                         "next_billing_date_gte": next_billing_date_gte,
                         "next_billing_date_lte": next_billing_date_lte,

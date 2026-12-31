@@ -50,7 +50,9 @@ class SecurityHistoryResource(SyncAPIResource):
         self,
         *,
         action: SequenceNotStr[str] | Omit = omit,
-        actor_type: List[Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system"]]
+        actor_type: List[
+            Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system", "connected_account"]
+        ]
         | Omit = omit,
         actor_user_id: SequenceNotStr[str] | Omit = omit,
         category: SequenceNotStr[str] | Omit = omit,
@@ -62,7 +64,18 @@ class SecurityHistoryResource(SyncAPIResource):
         ip_address: str | Omit = omit,
         mode: Literal["live", "test"] | Omit = omit,
         page_size: int | Omit = omit,
-        surface: List[Literal["dashboard", "api", "mcp", "sentra", "customer_portal", "dodo_internal", "system"]]
+        surface: List[
+            Literal[
+                "dashboard",
+                "api",
+                "mcp",
+                "sentra",
+                "customer_portal",
+                "dodo_internal",
+                "system",
+                "connected_account_portal",
+            ]
+        ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -167,7 +180,9 @@ class AsyncSecurityHistoryResource(AsyncAPIResource):
         self,
         *,
         action: SequenceNotStr[str] | Omit = omit,
-        actor_type: List[Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system"]]
+        actor_type: List[
+            Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system", "connected_account"]
+        ]
         | Omit = omit,
         actor_user_id: SequenceNotStr[str] | Omit = omit,
         category: SequenceNotStr[str] | Omit = omit,
@@ -179,7 +194,18 @@ class AsyncSecurityHistoryResource(AsyncAPIResource):
         ip_address: str | Omit = omit,
         mode: Literal["live", "test"] | Omit = omit,
         page_size: int | Omit = omit,
-        surface: List[Literal["dashboard", "api", "mcp", "sentra", "customer_portal", "dodo_internal", "system"]]
+        surface: List[
+            Literal[
+                "dashboard",
+                "api",
+                "mcp",
+                "sentra",
+                "customer_portal",
+                "dodo_internal",
+                "system",
+                "connected_account_portal",
+            ]
+        ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.

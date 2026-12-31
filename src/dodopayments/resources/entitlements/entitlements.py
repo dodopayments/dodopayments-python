@@ -217,6 +217,8 @@ class EntitlementsResource(SyncAPIResource):
         PATCH /entitlements/{id}
 
         Args:
+          description: Send `null` to clear the description. Leave the field out to keep it.
+
           integration_config: Integration-specific configuration supplied when creating or updating an
               entitlement. The shape required matches the entitlement's `integration_type`.
 
@@ -525,6 +527,8 @@ class AsyncEntitlementsResource(AsyncAPIResource):
         PATCH /entitlements/{id}
 
         Args:
+          description: Send `null` to clear the description. Leave the field out to keep it.
+
           integration_config: Integration-specific configuration supplied when creating or updating an
               entitlement. The shape required matches the entitlement's `integration_type`.
 
