@@ -10,7 +10,7 @@ __all__ = ["AuditEntry", "Actor", "Context", "Device", "IP", "Request", "Error",
 
 
 class Actor(BaseModel):
-    type: Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system"]
+    type: Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system", "connected_account"]
     """The type of the Actor of an Audit Entry."""
 
     credential_id: Optional[str] = None
@@ -145,7 +145,9 @@ class AuditEntry(BaseModel):
     summary: str
     """One sentence that gives the action of the Actor."""
 
-    surface: Literal["dashboard", "api", "mcp", "sentra", "customer_portal", "dodo_internal", "system"]
+    surface: Literal[
+        "dashboard", "api", "mcp", "sentra", "customer_portal", "dodo_internal", "system", "connected_account_portal"
+    ]
     """The Surface of an Audit Entry."""
 
     error: Optional[Error] = None

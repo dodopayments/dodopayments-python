@@ -22,7 +22,13 @@ class SubscriptionUpdateParams(TypedDict, total=False):
     billing: Optional[BillingAddressParam]
 
     cancel_at_next_billing_date: Optional[bool]
-    """When set, the subscription will remain active until the end of billing period"""
+    """When set, the subscription will remain active until the end of billing period
+
+    An on-demand subscription has no next billing date. For it, `true` fails with
+    400, unless the same request sends `disable_on_demand`. `false` removes a
+    scheduled cancel. To cancel an on-demand subscription now, send
+    `status: cancelled`.
+    """
 
     cancel_reason: Optional[
         Literal[

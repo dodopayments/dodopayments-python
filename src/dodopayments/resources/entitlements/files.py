@@ -53,8 +53,10 @@ class FilesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
-        """
-        Detach a previously-attached file from a `digital_files` entitlement.
+        """Detach a previously-attached file from a `digital_files` entitlement.
+
+        You can
+        also use this endpoint after you delete the entitlement.
 
         Args:
           extra_headers: Send extra headers
@@ -159,8 +161,10 @@ class AsyncFilesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
-        """
-        Detach a previously-attached file from a `digital_files` entitlement.
+        """Detach a previously-attached file from a `digital_files` entitlement.
+
+        You can
+        also use this endpoint after you delete the entitlement.
 
         Args:
           extra_headers: Send extra headers

@@ -33,6 +33,12 @@ class ModerationScreenResponse(BaseModel):
     latency_ms: int
     """The time the screen took, in milliseconds."""
 
+    mock: bool
+    """
+    True for a mock verdict of test mode, which does not come from the moderation
+    model. It is always false in live mode.
+    """
+
     normalized_applied: bool
     """
     True when the text was also screened in a normalized form, with obfuscation such
