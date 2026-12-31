@@ -20,6 +20,7 @@ from .customer import Customer as Customer
 from .discount import Discount as Discount
 from .metadata import Metadata as Metadata
 from .fee_amount import FeeAmount as FeeAmount
+from .trial_type import TrialType as TrialType
 from .audit_entry import AuditEntry as AuditEntry
 from .charge_type import ChargeType as ChargeType
 from .conjunction import Conjunction as Conjunction

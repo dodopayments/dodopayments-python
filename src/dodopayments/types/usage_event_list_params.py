@@ -39,7 +39,7 @@ class UsageEventListParams(TypedDict, total=False):
     """Page number (0-based, default: 0)"""
 
     page_size: int
-    """Number of events to return per page (default: 10)"""
+    """Number of events to return per page (default: 10, max: 1000)"""
 
     start: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
     """
