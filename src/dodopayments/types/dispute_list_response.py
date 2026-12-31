@@ -52,5 +52,32 @@ class DisputeListResponse(BaseModel):
     An open dispute that has no response by this time is accepted.
     """
 
+    customer_email: Optional[str] = None
+    """The email of the customer who filed the dispute.
+
+    Null when the dispute has no customer.
+    """
+
+    draft_updated_at: Optional[datetime] = None
+    """The last save of the draft evidence of the merchant.
+
+    Null when the dispute has no draft.
+    """
+
     is_resolved_by_rdr: Optional[bool] = None
     """Whether the dispute was resolved by Rapid Dispute Resolution"""
+
+    network: Optional[str] = None
+    """
+    The card network that has the reason code in its code list, for example `visa`
+    or `upi`. If no list has the code, this is the network of the payment.
+    """
+
+    network_reason_code: Optional[str] = None
+    """The reason code that the card network gave to the dispute, for example `10.4`."""
+
+    reason_title: Optional[str] = None
+    """
+    A short name for the dispute reason, for example "Fraud: card-absent
+    transaction".
+    """
