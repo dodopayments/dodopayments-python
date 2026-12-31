@@ -2,63 +2,61 @@
 
 from __future__ import annotations
 
-from typing import Union
-from datetime import datetime
-from typing_extensions import Literal
-
 import httpx
 
-from ..types import dispute_list_params
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from .._utils import path_template, maybe_transform
-from .._compat import cached_property
-from .._resource import SyncAPIResource, AsyncAPIResource
-from .._response import (
+from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._utils import path_template, maybe_transform
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
-from .._base_client import AsyncPaginator, make_request_options
-from ..types.get_dispute import GetDispute
-from ..types.dispute_list_response import DisputeListResponse
+from ...pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
+from ..._base_client import AsyncPaginator, make_request_options
+from ...types.disputes import evidence_list_params
+from ...types.disputes.dispute_evidence import DisputeEvidence
 
-__all__ = ["DisputesResource", "AsyncDisputesResource"]
+__all__ = ["EvidencesResource", "AsyncEvidencesResource"]
 
 
-class DisputesResource(SyncAPIResource):
+class EvidencesResource(SyncAPIResource):
     @cached_property
-    def with_raw_response(self) -> DisputesResourceWithRawResponse:
+    def with_raw_response(self) -> EvidencesResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
         the raw response object instead of the parsed content.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#accessing-raw-response-data-eg-headers
         """
-        return DisputesResourceWithRawResponse(self)
+        return EvidencesResourceWithRawResponse(self)
 
     @cached_property
-    def with_streaming_response(self) -> DisputesResourceWithStreamingResponse:
+    def with_streaming_response(self) -> EvidencesResourceWithStreamingResponse:
         """
         An alternative to `.with_raw_response` that doesn't eagerly read the response body.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#with_streaming_response
         """
-        return DisputesResourceWithStreamingResponse(self)
+        return EvidencesResourceWithStreamingResponse(self)
 
     def retrieve(
         self,
-        dispute_id: str,
+        evidence_id: str,
         *,
+        dispute_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> GetDispute:
+    ) -> DisputeEvidence:
         """
+        Get one evidence of a dispute.
+
         Args:
           extra_headers: Send extra headers
 
@@ -70,31 +68,22 @@ class DisputesResource(SyncAPIResource):
         """
         if not dispute_id:
             raise ValueError(f"Expected a non-empty value for `dispute_id` but received {dispute_id!r}")
+        if not evidence_id:
+            raise ValueError(f"Expected a non-empty value for `evidence_id` but received {evidence_id!r}")
         return self._get(
-            path_template("/disputes/{dispute_id}", dispute_id=dispute_id),
+            path_template(
+                "/disputes/{dispute_id}/evidences/{evidence_id}", dispute_id=dispute_id, evidence_id=evidence_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=GetDispute,
+            cast_to=DisputeEvidence,
         )
 
     def list(
         self,
+        dispute_id: str,
         *,
-        created_at_gte: Union[str, datetime] | Omit = omit,
-        created_at_lte: Union[str, datetime] | Omit = omit,
-        customer_id: str | Omit = omit,
-        dispute_stage: Literal["pre_dispute", "dispute", "pre_arbitration"] | Omit = omit,
-        dispute_status: Literal[
-            "dispute_opened",
-            "dispute_expired",
-            "dispute_accepted",
-            "dispute_cancelled",
-            "dispute_challenged",
-            "dispute_won",
-            "dispute_lost",
-        ]
-        | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -103,19 +92,11 @@ class DisputesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncDefaultPageNumberPagination[DisputeListResponse]:
+    ) -> SyncDefaultPageNumberPagination[DisputeEvidence]:
         """
+        List the evidences of a dispute, newest first.
+
         Args:
-          created_at_gte: Get events after this created time
-
-          created_at_lte: Get events created before this time
-
-          customer_id: Filter by customer_id
-
-          dispute_stage: Filter by dispute stage
-
-          dispute_status: Filter by dispute status
-
           page_number: Page number default is 0
 
           page_size: Page size default is 10 max is 100
@@ -128,9 +109,11 @@ class DisputesResource(SyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        if not dispute_id:
+            raise ValueError(f"Expected a non-empty value for `dispute_id` but received {dispute_id!r}")
         return self._get_api_list(
-            "/disputes",
-            page=SyncDefaultPageNumberPagination[DisputeListResponse],
+            path_template("/disputes/{dispute_id}/evidences", dispute_id=dispute_id),
+            page=SyncDefaultPageNumberPagination[DisputeEvidence],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -138,53 +121,51 @@ class DisputesResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
-                        "created_at_gte": created_at_gte,
-                        "created_at_lte": created_at_lte,
-                        "customer_id": customer_id,
-                        "dispute_stage": dispute_stage,
-                        "dispute_status": dispute_status,
                         "page_number": page_number,
                         "page_size": page_size,
                     },
-                    dispute_list_params.DisputeListParams,
+                    evidence_list_params.EvidenceListParams,
                 ),
             ),
-            model=DisputeListResponse,
+            model=DisputeEvidence,
         )
 
 
-class AsyncDisputesResource(AsyncAPIResource):
+class AsyncEvidencesResource(AsyncAPIResource):
     @cached_property
-    def with_raw_response(self) -> AsyncDisputesResourceWithRawResponse:
+    def with_raw_response(self) -> AsyncEvidencesResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
         the raw response object instead of the parsed content.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#accessing-raw-response-data-eg-headers
         """
-        return AsyncDisputesResourceWithRawResponse(self)
+        return AsyncEvidencesResourceWithRawResponse(self)
 
     @cached_property
-    def with_streaming_response(self) -> AsyncDisputesResourceWithStreamingResponse:
+    def with_streaming_response(self) -> AsyncEvidencesResourceWithStreamingResponse:
         """
         An alternative to `.with_raw_response` that doesn't eagerly read the response body.
 
         For more information, see https://www.github.com/dodopayments/dodopayments-python#with_streaming_response
         """
-        return AsyncDisputesResourceWithStreamingResponse(self)
+        return AsyncEvidencesResourceWithStreamingResponse(self)
 
     async def retrieve(
         self,
-        dispute_id: str,
+        evidence_id: str,
         *,
+        dispute_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> GetDispute:
+    ) -> DisputeEvidence:
         """
+        Get one evidence of a dispute.
+
         Args:
           extra_headers: Send extra headers
 
@@ -196,31 +177,22 @@ class AsyncDisputesResource(AsyncAPIResource):
         """
         if not dispute_id:
             raise ValueError(f"Expected a non-empty value for `dispute_id` but received {dispute_id!r}")
+        if not evidence_id:
+            raise ValueError(f"Expected a non-empty value for `evidence_id` but received {evidence_id!r}")
         return await self._get(
-            path_template("/disputes/{dispute_id}", dispute_id=dispute_id),
+            path_template(
+                "/disputes/{dispute_id}/evidences/{evidence_id}", dispute_id=dispute_id, evidence_id=evidence_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=GetDispute,
+            cast_to=DisputeEvidence,
         )
 
     def list(
         self,
+        dispute_id: str,
         *,
-        created_at_gte: Union[str, datetime] | Omit = omit,
-        created_at_lte: Union[str, datetime] | Omit = omit,
-        customer_id: str | Omit = omit,
-        dispute_stage: Literal["pre_dispute", "dispute", "pre_arbitration"] | Omit = omit,
-        dispute_status: Literal[
-            "dispute_opened",
-            "dispute_expired",
-            "dispute_accepted",
-            "dispute_cancelled",
-            "dispute_challenged",
-            "dispute_won",
-            "dispute_lost",
-        ]
-        | Omit = omit,
         page_number: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -229,19 +201,11 @@ class AsyncDisputesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[DisputeListResponse, AsyncDefaultPageNumberPagination[DisputeListResponse]]:
+    ) -> AsyncPaginator[DisputeEvidence, AsyncDefaultPageNumberPagination[DisputeEvidence]]:
         """
+        List the evidences of a dispute, newest first.
+
         Args:
-          created_at_gte: Get events after this created time
-
-          created_at_lte: Get events created before this time
-
-          customer_id: Filter by customer_id
-
-          dispute_stage: Filter by dispute stage
-
-          dispute_status: Filter by dispute status
-
           page_number: Page number default is 0
 
           page_size: Page size default is 10 max is 100
@@ -254,9 +218,11 @@ class AsyncDisputesResource(AsyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        if not dispute_id:
+            raise ValueError(f"Expected a non-empty value for `dispute_id` but received {dispute_id!r}")
         return self._get_api_list(
-            "/disputes",
-            page=AsyncDefaultPageNumberPagination[DisputeListResponse],
+            path_template("/disputes/{dispute_id}/evidences", dispute_id=dispute_id),
+            page=AsyncDefaultPageNumberPagination[DisputeEvidence],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -264,64 +230,59 @@ class AsyncDisputesResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
-                        "created_at_gte": created_at_gte,
-                        "created_at_lte": created_at_lte,
-                        "customer_id": customer_id,
-                        "dispute_stage": dispute_stage,
-                        "dispute_status": dispute_status,
                         "page_number": page_number,
                         "page_size": page_size,
                     },
-                    dispute_list_params.DisputeListParams,
+                    evidence_list_params.EvidenceListParams,
                 ),
             ),
-            model=DisputeListResponse,
+            model=DisputeEvidence,
         )
 
 
-class DisputesResourceWithRawResponse:
-    def __init__(self, disputes: DisputesResource) -> None:
-        self._disputes = disputes
+class EvidencesResourceWithRawResponse:
+    def __init__(self, evidences: EvidencesResource) -> None:
+        self._evidences = evidences
 
         self.retrieve = to_raw_response_wrapper(
-            disputes.retrieve,
+            evidences.retrieve,
         )
         self.list = to_raw_response_wrapper(
-            disputes.list,
+            evidences.list,
         )
 
 
-class AsyncDisputesResourceWithRawResponse:
-    def __init__(self, disputes: AsyncDisputesResource) -> None:
-        self._disputes = disputes
+class AsyncEvidencesResourceWithRawResponse:
+    def __init__(self, evidences: AsyncEvidencesResource) -> None:
+        self._evidences = evidences
 
         self.retrieve = async_to_raw_response_wrapper(
-            disputes.retrieve,
+            evidences.retrieve,
         )
         self.list = async_to_raw_response_wrapper(
-            disputes.list,
+            evidences.list,
         )
 
 
-class DisputesResourceWithStreamingResponse:
-    def __init__(self, disputes: DisputesResource) -> None:
-        self._disputes = disputes
+class EvidencesResourceWithStreamingResponse:
+    def __init__(self, evidences: EvidencesResource) -> None:
+        self._evidences = evidences
 
         self.retrieve = to_streamed_response_wrapper(
-            disputes.retrieve,
+            evidences.retrieve,
         )
         self.list = to_streamed_response_wrapper(
-            disputes.list,
+            evidences.list,
         )
 
 
-class AsyncDisputesResourceWithStreamingResponse:
-    def __init__(self, disputes: AsyncDisputesResource) -> None:
-        self._disputes = disputes
+class AsyncEvidencesResourceWithStreamingResponse:
+    def __init__(self, evidences: AsyncEvidencesResource) -> None:
+        self._evidences = evidences
 
         self.retrieve = async_to_streamed_response_wrapper(
-            disputes.retrieve,
+            evidences.retrieve,
         )
         self.list = async_to_streamed_response_wrapper(
-            disputes.list,
+            evidences.list,
         )
