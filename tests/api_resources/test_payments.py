@@ -70,6 +70,7 @@ class TestPayments:
                     }
                 ],
                 adaptive_currency_fees_inclusive=True,
+                allow_upsell=True,
                 allowed_payment_method_types=["ach"],
                 billing_currency="AED",
                 customer_business_name="customer_business_name",
@@ -196,6 +197,8 @@ class TestPayments:
             subscription_id="subscription_id",
             total_amount_gte=0,
             total_amount_lte=0,
+            upsell=True,
+            upsell_journey_id="upsell_journey_id",
         )
         assert_matches_type(SyncDefaultPageNumberPagination[PaymentListResponse], payment, path=["response"])
 
@@ -427,6 +430,7 @@ class TestAsyncPayments:
                     }
                 ],
                 adaptive_currency_fees_inclusive=True,
+                allow_upsell=True,
                 allowed_payment_method_types=["ach"],
                 billing_currency="AED",
                 customer_business_name="customer_business_name",
@@ -553,6 +557,8 @@ class TestAsyncPayments:
             subscription_id="subscription_id",
             total_amount_gte=0,
             total_amount_lte=0,
+            upsell=True,
+            upsell_journey_id="upsell_journey_id",
         )
         assert_matches_type(AsyncDefaultPageNumberPagination[PaymentListResponse], payment, path=["response"])
 

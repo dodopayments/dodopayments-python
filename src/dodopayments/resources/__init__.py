@@ -184,6 +184,22 @@ from .subscriptions import (
     SubscriptionsResourceWithStreamingResponse,
     AsyncSubscriptionsResourceWithStreamingResponse,
 )
+from .upsell_funnels import (
+    UpsellFunnelsResource,
+    AsyncUpsellFunnelsResource,
+    UpsellFunnelsResourceWithRawResponse,
+    AsyncUpsellFunnelsResourceWithRawResponse,
+    UpsellFunnelsResourceWithStreamingResponse,
+    AsyncUpsellFunnelsResourceWithStreamingResponse,
+)
+from .upsell_journeys import (
+    UpsellJourneysResource,
+    AsyncUpsellJourneysResource,
+    UpsellJourneysResourceWithRawResponse,
+    AsyncUpsellJourneysResourceWithRawResponse,
+    UpsellJourneysResourceWithStreamingResponse,
+    AsyncUpsellJourneysResourceWithStreamingResponse,
+)
 from .app_installation import (
     AppInstallationResource,
     AsyncAppInstallationResource,
@@ -324,6 +340,18 @@ __all__ = [
     "AsyncDiscountsResourceWithRawResponse",
     "DiscountsResourceWithStreamingResponse",
     "AsyncDiscountsResourceWithStreamingResponse",
+    "UpsellFunnelsResource",
+    "AsyncUpsellFunnelsResource",
+    "UpsellFunnelsResourceWithRawResponse",
+    "AsyncUpsellFunnelsResourceWithRawResponse",
+    "UpsellFunnelsResourceWithStreamingResponse",
+    "AsyncUpsellFunnelsResourceWithStreamingResponse",
+    "UpsellJourneysResource",
+    "AsyncUpsellJourneysResource",
+    "UpsellJourneysResourceWithRawResponse",
+    "AsyncUpsellJourneysResourceWithRawResponse",
+    "UpsellJourneysResourceWithStreamingResponse",
+    "AsyncUpsellJourneysResourceWithStreamingResponse",
     "AddonsResource",
     "AsyncAddonsResource",
     "AddonsResourceWithRawResponse",

@@ -315,3 +315,10 @@ class Payment(BaseModel):
 
     updated_at: Optional[datetime] = None
     """Timestamp when the payment was last updated"""
+
+    upsell_journey_id: Optional[str] = None
+    """The upsell journey, when the payment is for an upsell offer.
+
+    The value is null for each other payment, also for the first payment of the
+    journey. Refer to `GET /upsell-journeys/{id}`.
+    """

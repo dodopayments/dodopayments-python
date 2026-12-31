@@ -96,6 +96,7 @@ class SubscriptionsResource(SyncAPIResource):
         product_id: str,
         quantity: int,
         addons: Optional[Iterable[AttachAddonParam]] | Omit = omit,
+        allow_upsell: Optional[bool] | Omit = omit,
         allowed_payment_method_types: Optional[List[PaymentMethodTypes]] | Omit = omit,
         billing_currency: Optional[Currency] | Omit = omit,
         customer_business_name: Optional[str] | Omit = omit,
@@ -134,6 +135,12 @@ class SubscriptionsResource(SyncAPIResource):
           quantity: Number of units to subscribe for. Must be at least 1.
 
           addons: Attach addons to this subscription
+
+          allow_upsell: If false, the customer gets no upsell offers after this purchase. The offers
+              come from the live upsell funnel of a product in the cart. You must also set
+              `payment_link` to true.
+
+              Default is true
 
           allowed_payment_method_types: List of payment methods allowed during checkout.
 
@@ -213,6 +220,7 @@ class SubscriptionsResource(SyncAPIResource):
                     "product_id": product_id,
                     "quantity": quantity,
                     "addons": addons,
+                    "allow_upsell": allow_upsell,
                     "allowed_payment_method_types": allowed_payment_method_types,
                     "billing_currency": billing_currency,
                     "customer_business_name": customer_business_name,
@@ -1765,6 +1773,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         product_id: str,
         quantity: int,
         addons: Optional[Iterable[AttachAddonParam]] | Omit = omit,
+        allow_upsell: Optional[bool] | Omit = omit,
         allowed_payment_method_types: Optional[List[PaymentMethodTypes]] | Omit = omit,
         billing_currency: Optional[Currency] | Omit = omit,
         customer_business_name: Optional[str] | Omit = omit,
@@ -1803,6 +1812,12 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
           quantity: Number of units to subscribe for. Must be at least 1.
 
           addons: Attach addons to this subscription
+
+          allow_upsell: If false, the customer gets no upsell offers after this purchase. The offers
+              come from the live upsell funnel of a product in the cart. You must also set
+              `payment_link` to true.
+
+              Default is true
 
           allowed_payment_method_types: List of payment methods allowed during checkout.
 
@@ -1882,6 +1897,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
                     "product_id": product_id,
                     "quantity": quantity,
                     "addons": addons,
+                    "allow_upsell": allow_upsell,
                     "allowed_payment_method_types": allowed_payment_method_types,
                     "billing_currency": billing_currency,
                     "customer_business_name": customer_business_name,
