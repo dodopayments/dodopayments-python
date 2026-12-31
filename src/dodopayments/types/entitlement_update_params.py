@@ -13,6 +13,7 @@ __all__ = ["EntitlementUpdateParams"]
 
 class EntitlementUpdateParams(TypedDict, total=False):
     description: Optional[str]
+    """Send `null` to clear the description. Leave the field out to keep it."""
 
     integration_config: Optional[IntegrationConfigParam]
     """

@@ -7,6 +7,7 @@ from typing_extensions import Literal
 from .._models import BaseModel
 from .currency import Currency
 from .metadata import Metadata
+from .trial_type import TrialType
 from .time_interval import TimeInterval
 from .billing_address import BillingAddress
 from .discount_detail import DiscountDetail
@@ -122,6 +123,13 @@ class Subscription(BaseModel):
     trial_period_days: int
     """Number of days in the trial period (0 if no trial)"""
 
+    trial_type: TrialType
+    """The type of the trial.
+
+    `none` when the subscription has no trial. An imported subscription shows
+    `none`.
+    """
+
     cancellation_comment: Optional[str] = None
     """Free-text cancellation comment, if any"""
 
@@ -190,6 +198,22 @@ class Subscription(BaseModel):
     Per-unit trial amount after discounts, snapshotted at subscription creation
     (price currency minor units, pre-quantity, pre-tax). Null for a free trial or no
     trial.
+    """
+
+    trial_end: Optional[datetime] = None
+    """The time when the trial ends.
+
+    While the trial runs, it is equal to `next_billing_date`. After the trial, it is
+    the start of the first paid billing period, and it does not change. `null` when
+    the subscription has no trial. A trial runs when `status` is `active` and
+    `trial_end` is after the current time.
+    """
+
+    trial_start: Optional[datetime] = None
+    """The time when the trial started.
+
+    This is the activation time of the subscription. `null` when the subscription
+    has no trial.
     """
 
     usage_threshold_amount: Optional[int] = None

@@ -83,6 +83,7 @@ class TestCheckoutSessions:
             customization={
                 "checkout_variant": "standard",
                 "force_language": "force_language",
+                "google_pay_button_style": "standard",
                 "payment_method_layout": "accordion",
                 "show_inline_discount_input": True,
                 "show_non_express_payment_methods": True,
@@ -356,6 +357,7 @@ class TestCheckoutSessions:
             customization={
                 "checkout_variant": "standard",
                 "force_language": "force_language",
+                "google_pay_button_style": "standard",
                 "payment_method_layout": "accordion",
                 "show_inline_discount_input": True,
                 "show_non_express_payment_methods": True,
@@ -558,6 +560,7 @@ class TestAsyncCheckoutSessions:
             customization={
                 "checkout_variant": "standard",
                 "force_language": "force_language",
+                "google_pay_button_style": "standard",
                 "payment_method_layout": "accordion",
                 "show_inline_discount_input": True,
                 "show_non_express_payment_methods": True,
@@ -831,6 +834,7 @@ class TestAsyncCheckoutSessions:
             customization={
                 "checkout_variant": "standard",
                 "force_language": "force_language",
+                "google_pay_button_style": "standard",
                 "payment_method_layout": "accordion",
                 "show_inline_discount_input": True,
                 "show_non_express_payment_methods": True,
