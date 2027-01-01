@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
 from typing_extensions import Literal
 
 import httpx
@@ -54,7 +55,26 @@ class APIResponseValidationError(APIError):
         self.status_code = response.status_code
 
 
-class APIWebhookValidationError(APIError):
+if TYPE_CHECKING:
+    from standardwebhooks import WebhookVerificationError
+else:
+    try:
+        from standardwebhooks import WebhookVerificationError
+    except ImportError:  # the extra for webhooks is not installed
+        WebhookVerificationError = Exception
+
+
+class APIWebhookValidationError(DodoPaymentsError, WebhookVerificationError):
+    """
+    Raised when a webhook does not have a valid signature, or when its timestamp is too old or too new.
+    """
+
+    pass
+
+
+class WebhookKeyError(DodoPaymentsError, ValueError):
+    """Raised when the key to verify a webhook is missing or not valid."""
+
     pass
 
 
