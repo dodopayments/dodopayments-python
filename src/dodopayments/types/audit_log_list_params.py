@@ -16,7 +16,9 @@ class AuditLogListParams(TypedDict, total=False):
     action: SequenceNotStr[str]
     """A maximum of 50 values, each with a maximum of 256 characters."""
 
-    actor_type: List[Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system"]]
+    actor_type: List[
+        Literal["merchant_user", "api_key", "oauth_client", "customer", "dodo_team", "system", "connected_account"]
+    ]
     """A maximum of 50 values."""
 
     actor_user_id: SequenceNotStr[str]
@@ -64,5 +66,16 @@ class AuditLogListParams(TypedDict, total=False):
     status: List[Literal["pending", "succeeded", "failed", "interrupted"]]
     """A maximum of 50 values."""
 
-    surface: List[Literal["dashboard", "api", "mcp", "sentra", "customer_portal", "dodo_internal", "system"]]
+    surface: List[
+        Literal[
+            "dashboard",
+            "api",
+            "mcp",
+            "sentra",
+            "customer_portal",
+            "dodo_internal",
+            "system",
+            "connected_account_portal",
+        ]
+    ]
     """A maximum of 50 values."""

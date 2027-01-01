@@ -58,6 +58,11 @@ class BalanceLedgerEntry(BaseModel):
         "scheme_fee",
         "opening_balance",
         "fee_credit",
+        "connected_account_transfer",
+        "connected_account_transfer_reversal",
+        "connected_account_fee",
+        "connected_account_fee_reversal",
+        "connected_account_onboarding_fee",
     ]
 
     is_credit: bool

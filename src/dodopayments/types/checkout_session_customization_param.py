@@ -23,6 +23,15 @@ class CheckoutSessionCustomizationParam(TypedDict, total=False):
     force_language: Optional[str]
     """Force the checkout interface to render in a specific language (e.g. `en`, `es`)"""
 
+    google_pay_button_style: Literal["standard", "logo_only"]
+    """How the Google Pay button looks in a single-page checkout.
+
+    `logo_only` hides the saved cards that Google can show on the button. It does
+    not change the payment.
+
+    Default is `standard`
+    """
+
     payment_method_layout: Optional[Literal["accordion", "tabs"]]
     """How a single-page checkout shows the payment methods.
 
@@ -52,6 +61,8 @@ class CheckoutSessionCustomizationParam(TypedDict, total=False):
 
     show_on_demand_tag: bool
     """Show on demand tag
+
+    This field has no effect, because the checkout does not show the on-demand tag.
 
     Default is true
     """
