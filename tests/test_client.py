@@ -858,12 +858,12 @@ class TestDodoPayments:
 
         # a new environment changes the URL
         copied = client.copy(environment="test_mode")
-        assert str(copied._build_request(options).url).startswith("https://test.dodopayments.com")
+        assert str(copied._build_request(options).url) == "https://test.dodopayments.com/foo"
         assert copied.with_options(max_retries=1).base_url == copied.base_url
 
         # the same environment goes back to its own URL
         copied = client.copy(environment="live_mode")
-        assert str(copied._build_request(options).url).startswith("https://live.dodopayments.com")
+        assert str(copied._build_request(options).url) == "https://live.dodopayments.com/foo"
 
         # without an environment, or with a URL of its own, the copy keeps that URL
         assert client.copy().base_url == "https://example.com/from_init/"
@@ -2018,12 +2018,12 @@ class TestAsyncDodoPayments:
 
         # a new environment changes the URL
         copied = client.copy(environment="test_mode")
-        assert str(copied._build_request(options).url).startswith("https://test.dodopayments.com")
+        assert str(copied._build_request(options).url) == "https://test.dodopayments.com/foo"
         assert copied.with_options(max_retries=1).base_url == copied.base_url
 
         # the same environment goes back to its own URL
         copied = client.copy(environment="live_mode")
-        assert str(copied._build_request(options).url).startswith("https://live.dodopayments.com")
+        assert str(copied._build_request(options).url) == "https://live.dodopayments.com/foo"
 
         # without an environment, or with a URL of its own, the copy keeps that URL
         assert client.copy().base_url == "https://example.com/from_init/"
