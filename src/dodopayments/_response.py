@@ -251,7 +251,7 @@ class BaseAPIResponse(Generic[R]):
                         response=response,
                     )
 
-            if self._client._strict_response_validation:
+            if self._client._strict_response_validation or cast_to is not object:
                 raise APIResponseValidationError(
                     response=response,
                     message=f"Expected Content-Type response header to be `application/json` but received `{content_type}` instead.",
@@ -263,7 +263,12 @@ class BaseAPIResponse(Generic[R]):
             # handle the response however you need to.
             return response.text  # type: ignore
 
-        data = response.json()
+        try:
+            data = response.json()
+        except ValueError as err:
+            raise APIResponseValidationError(
+                response=response, message=f"Could not read JSON from the response: {err}", body=response.text
+            ) from err
 
         return self._client._process_response_data(
             data=data,

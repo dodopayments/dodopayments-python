@@ -7,7 +7,7 @@ import httpx
 
 from ._types import Omit, Headers, ResponseT
 from ._utils import is_given
-from ._compat import cached_property
+from ._compat import model_copy, cached_property
 from ._models import FinalRequestOptions
 from ._exceptions import APITimeoutError, APIConnectionError, AuthenticationError
 from ._base_client import SyncAPIClient, AsyncAPIClient, _StreamT, _AsyncStreamT
@@ -115,7 +115,7 @@ class SyncWorkloadIdentityAPIClient(SyncAPIClient):
             if token is None:
                 subject_token = config.provider.get_token(config._context(self.base_url))
                 response = self._workload_identity_send(TOKEN_PATH, body=_exchange_body(config, subject_token))
-                token = cache.store(response.json())
+                token = cache.store(response)
             return token
 
     @override
@@ -173,6 +173,10 @@ class SyncWorkloadIdentityAPIClient(SyncAPIClient):
         stream: bool = False,
         stream_cls: Union[Type[_StreamT], None] = None,
     ) -> Union[ResponseT, _StreamT]:
+        if options.idempotency_key is None and options.method.lower() != "get":
+            # the retry after a 401 uses the same key
+            options = model_copy(options)
+            options.idempotency_key = self._idempotency_key()
         try:
             return super().request(cast_to, options, stream=stream, stream_cls=stream_cls)
         except AuthenticationError as err:
@@ -237,7 +241,7 @@ class AsyncWorkloadIdentityAPIClient(AsyncAPIClient):
             if token is None:
                 subject_token = await config.provider.aget_token(config._context(self.base_url))
                 response = await self._workload_identity_send(TOKEN_PATH, body=_exchange_body(config, subject_token))
-                token = cache.store(response.json())
+                token = cache.store(response)
             return token
 
     @override
@@ -295,6 +299,10 @@ class AsyncWorkloadIdentityAPIClient(AsyncAPIClient):
         stream: bool = False,
         stream_cls: Union[Type[_AsyncStreamT], None] = None,
     ) -> Union[ResponseT, _AsyncStreamT]:
+        if options.idempotency_key is None and options.method.lower() != "get":
+            # the retry after a 401 uses the same key
+            options = model_copy(options)
+            options.idempotency_key = self._idempotency_key()
         try:
             return await super().request(cast_to, options, stream=stream, stream_cls=stream_cls)
         except AuthenticationError as err:

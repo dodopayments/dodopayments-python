@@ -6,7 +6,7 @@ import time
 import asyncio
 import logging
 import threading
-from typing import List, Optional
+from typing import List, Union, Optional
 from pathlib import Path
 from typing_extensions import override
 
@@ -143,6 +143,13 @@ class TestWorkloadIdentity:
         assert len(exchange.requests) == exchanges
 
     @pytest.mark.respx(base_url=base_url)
+    def test_token_response_is_not_json(self, respx_mock: MockRouter) -> None:
+        respx_mock.post(TOKEN_PATH).mock(return_value=httpx.Response(200, text="<html>"))
+
+        with pytest.raises(DodoPaymentsError, match="not a JSON object"):
+            self.client(workload_identity()).get("/foo", cast_to=httpx.Response)
+
+    @pytest.mark.respx(base_url=base_url)
     def test_401_exchanges_and_retries_once(self, respx_mock: MockRouter) -> None:
         exchange = tokens("access-1", "access-2", "access-3")
         api = Recorder(httpx.Response(401, json={"message": "expired"}), httpx.Response(200, json={"ok": True}))
@@ -156,6 +163,19 @@ class TestWorkloadIdentity:
         assert api.authorizations == ["Bearer access-1", "Bearer access-2"]
 
     @pytest.mark.respx(base_url=base_url)
+    def test_401_retry_keeps_the_idempotency_key(self, respx_mock: MockRouter) -> None:
+        api = Recorder(httpx.Response(401, json={"message": "expired"}), httpx.Response(200, json={"ok": True}))
+        respx_mock.post(TOKEN_PATH).mock(side_effect=tokens("access-1", "access-2"))
+        respx_mock.post("/foo").mock(side_effect=api)
+
+        client = self.client(workload_identity())
+        client.post("/foo", cast_to=httpx.Response)
+
+        keys = [request.headers[client._idempotency_header or ""] for request in api.requests]
+        assert len(keys) == 2
+        assert keys[0] == keys[1]
+
+    @pytest.mark.respx(base_url=base_url)
     def test_second_401_surfaces(self, respx_mock: MockRouter) -> None:
         exchange = tokens("access-1", "access-2", "access-3")
         api = Recorder(httpx.Response(401, json={"message": "denied"}))
@@ -167,6 +187,19 @@ class TestWorkloadIdentity:
 
         assert len(exchange.requests) == 2
         assert len(api.requests) == 2
+
+    @pytest.mark.respx(base_url=base_url)
+    def test_empty_bearer_token_counts_as_not_set(self, respx_mock: MockRouter) -> None:
+        exchange, api = tokens("access-1", "access-2"), ok()
+        respx_mock.post(TOKEN_PATH).mock(side_effect=exchange)
+        respx_mock.get("/foo").mock(side_effect=api)
+
+        client = DodoPayments(base_url=base_url, bearer_token="", workload_identity=workload_identity())
+        client.get("/foo", cast_to=httpx.Response)
+        client.copy(bearer_token="").get("/foo", cast_to=httpx.Response)
+
+        assert len(exchange.requests) == 1
+        assert api.authorizations == ["Bearer access-1", "Bearer access-1"]
 
     def test_bearer_token_and_workload_identity_conflict(self) -> None:
         with pytest.raises(DodoPaymentsError, match="mutually exclusive"):
@@ -232,8 +265,9 @@ class TestWorkloadIdentity:
 
         assert len(exchange.requests) == 1
 
+    @pytest.mark.parametrize("api_key", [Omit(), ""])
     @pytest.mark.respx(base_url=base_url)
-    def test_env_fallback(self, respx_mock: MockRouter, tmp_path: Path) -> None:
+    def test_env_fallback(self, respx_mock: MockRouter, tmp_path: Path, api_key: Union[str, Omit]) -> None:
         token_file = tmp_path / "token"
         token_file.write_text(f"{SUBJECT_TOKEN}\n")
         exchange, api = tokens("access-1"), ok()
@@ -241,7 +275,7 @@ class TestWorkloadIdentity:
         respx_mock.get("/foo").mock(side_effect=api)
 
         with update_env(
-            DODO_PAYMENTS_API_KEY=Omit(),
+            DODO_PAYMENTS_API_KEY=api_key,
             DODO_PAYMENTS_IDENTITY_PROVIDER_ID=IDENTITY_PROVIDER_ID,
             DODO_PAYMENTS_IDENTITY_TOKEN_FILE=str(token_file),
             ACTIONS_ID_TOKEN_REQUEST_URL=Omit(),
@@ -324,6 +358,13 @@ class TestAsyncWorkloadIdentity:
         assert len(exchange.requests) == exchanges
 
     @pytest.mark.respx(base_url=base_url)
+    async def test_token_response_is_not_json(self, respx_mock: MockRouter) -> None:
+        respx_mock.post(TOKEN_PATH).mock(return_value=httpx.Response(200, text="<html>"))
+
+        with pytest.raises(DodoPaymentsError, match="not a JSON object"):
+            await self.client(workload_identity()).get("/foo", cast_to=httpx.Response)
+
+    @pytest.mark.respx(base_url=base_url)
     async def test_401_exchanges_and_retries_once(self, respx_mock: MockRouter) -> None:
         exchange = tokens("access-1", "access-2", "access-3")
         api = Recorder(httpx.Response(401, json={"message": "expired"}), httpx.Response(200, json={"ok": True}))
@@ -335,6 +376,32 @@ class TestAsyncWorkloadIdentity:
         assert response.status_code == 200
         assert len(exchange.requests) == 2
         assert api.authorizations == ["Bearer access-1", "Bearer access-2"]
+
+    @pytest.mark.respx(base_url=base_url)
+    async def test_empty_bearer_token_counts_as_not_set(self, respx_mock: MockRouter) -> None:
+        exchange, api = tokens("access-1", "access-2"), ok()
+        respx_mock.post(TOKEN_PATH).mock(side_effect=exchange)
+        respx_mock.get("/foo").mock(side_effect=api)
+
+        client = AsyncDodoPayments(base_url=base_url, bearer_token="", workload_identity=workload_identity())
+        await client.get("/foo", cast_to=httpx.Response)
+        await client.copy(bearer_token="").get("/foo", cast_to=httpx.Response)
+
+        assert len(exchange.requests) == 1
+        assert api.authorizations == ["Bearer access-1", "Bearer access-1"]
+
+    @pytest.mark.respx(base_url=base_url)
+    async def test_401_retry_keeps_the_idempotency_key(self, respx_mock: MockRouter) -> None:
+        api = Recorder(httpx.Response(401, json={"message": "expired"}), httpx.Response(200, json={"ok": True}))
+        respx_mock.post(TOKEN_PATH).mock(side_effect=tokens("access-1", "access-2"))
+        respx_mock.post("/foo").mock(side_effect=api)
+
+        client = self.client(workload_identity())
+        await client.post("/foo", cast_to=httpx.Response)
+
+        keys = [request.headers[client._idempotency_header or ""] for request in api.requests]
+        assert len(keys) == 2
+        assert keys[0] == keys[1]
 
     @pytest.mark.respx(base_url=base_url)
     async def test_second_401_surfaces(self, respx_mock: MockRouter) -> None:
