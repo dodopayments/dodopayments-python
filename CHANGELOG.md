@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.134.1](https://github.com/dodopayments/dodopayments-python/compare/v1.134.0...v1.134.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** exclude pydantic 2.0 to 2.5, because the SDK crashes at import with them ([f642e02](https://github.com/dodopayments/dodopayments-python/commit/f642e028ab56485bfbf1f620ed414754d341d26a))
+* **deps:** the aiohttp extra needs aiohttp 3.14.4 or later on Python 3.10 and later ([f642e02](https://github.com/dodopayments/dodopayments-python/commit/f642e028ab56485bfbf1f620ed414754d341d26a))
+
 ## [1.134.0](https://github.com/dodopayments/dodopayments-python/compare/v1.133.0...v1.134.0) (2026-12-31)
 
 
