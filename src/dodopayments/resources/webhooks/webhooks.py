@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import base64
 from typing import Dict, List, Mapping, Optional, cast
 
 import httpx
@@ -386,12 +387,14 @@ class WebhooksResource(SyncAPIResource):
                     "Cannot verify a webhook without a key on either the client's webhook_key or passed in as an argument"
                 )
 
-        if not key or key == "whsec_":
-            raise WebhookKeyError("The webhook key is empty")
         try:
             webhook = Webhook(key)
+            # Old versions of standardwebhooks accept a key without data, for example a line break.
+            secret = base64.b64decode(key.replace("whsec_", "")) if isinstance(key, str) else key
         except Exception as err:
-            raise WebhookKeyError("The webhook key is not valid") from err
+            raise WebhookKeyError("The webhook key is empty or not valid") from err
+        if not secret:
+            raise WebhookKeyError("The webhook key is empty")
 
         try:
             webhook.verify(payload, webhook_headers(headers))
@@ -754,12 +757,14 @@ class AsyncWebhooksResource(AsyncAPIResource):
                     "Cannot verify a webhook without a key on either the client's webhook_key or passed in as an argument"
                 )
 
-        if not key or key == "whsec_":
-            raise WebhookKeyError("The webhook key is empty")
         try:
             webhook = Webhook(key)
+            # Old versions of standardwebhooks accept a key without data, for example a line break.
+            secret = base64.b64decode(key.replace("whsec_", "")) if isinstance(key, str) else key
         except Exception as err:
-            raise WebhookKeyError("The webhook key is not valid") from err
+            raise WebhookKeyError("The webhook key is empty or not valid") from err
+        if not secret:
+            raise WebhookKeyError("The webhook key is empty")
 
         try:
             webhook.verify(payload, webhook_headers(headers))

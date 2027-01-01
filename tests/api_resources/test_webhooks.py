@@ -360,7 +360,7 @@ class TestWebhooks:
                 with pytest.raises(error):
                     client.webhooks.unwrap("{}", headers=bad_headers, key="whsec_c2VjcmV0Cg==")
 
-        for bad_key in ["", b"", "whsec_", "whsec_a", None]:
+        for bad_key in ["", b"", "whsec_", "whsec_ ", "\n", "whsec_a", None]:
             for key_error in [DodoPaymentsError, ValueError]:
                 with pytest.raises(key_error, match="key"):
                     client.webhooks.unwrap("{}", headers=headers, key=bad_key)
@@ -735,7 +735,7 @@ class TestAsyncWebhooks:
                 with pytest.raises(error):
                     async_client.webhooks.unwrap("{}", headers=bad_headers, key="whsec_c2VjcmV0Cg==")
 
-        for bad_key in ["", b"", "whsec_", "whsec_a", None]:
+        for bad_key in ["", b"", "whsec_", "whsec_ ", "\n", "whsec_a", None]:
             for key_error in [DodoPaymentsError, ValueError]:
                 with pytest.raises(key_error, match="key"):
                     async_client.webhooks.unwrap("{}", headers=headers, key=bad_key)
