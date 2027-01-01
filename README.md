@@ -373,10 +373,10 @@ In an API response, a field may be explicitly `null`, or missing entirely; in ei
 
 ```py
 if response.my_field is None:
-  if 'my_field' not in response.model_fields_set:
-    print('Got json like {}, without a "my_field" key present at all.')
-  else:
-    print('Got json like {"my_field": null}.')
+    if "my_field" not in response.model_fields_set:
+        print('Got json like {}, without a "my_field" key present at all.')
+    else:
+        print('Got json like {"my_field": null}.')
 ```
 
 ### Accessing raw response data (e.g. headers)
@@ -388,12 +388,14 @@ from dodopayments import DodoPayments
 
 client = DodoPayments()
 response = client.checkout_sessions.with_raw_response.create(
-    product_cart=[{
-        "product_id": "pdt_example",
-        "quantity": 1,
-    }],
+    product_cart=[
+        {
+            "product_id": "pdt_example",
+            "quantity": 1,
+        }
+    ],
 )
-print(response.headers.get('X-My-Header'))
+print(response.headers.get("X-My-Header"))
 
 checkout_session = response.parse()  # get the object that `checkout_sessions.create()` would have returned
 print(checkout_session.session_id)
@@ -496,8 +498,8 @@ By default the library closes underlying HTTP connections whenever the client is
 from dodopayments import DodoPayments
 
 with DodoPayments() as client:
-  # make requests here
-  ...
+    # make requests here
+    ...
 
 # HTTP client is now closed
 ```
@@ -522,6 +524,7 @@ You can determine the version that is being used at runtime with:
 
 ```py
 import dodopayments
+
 print(dodopayments.__version__)
 ```
 

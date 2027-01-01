@@ -61,6 +61,11 @@
   ],
   "release-type": "python",
   "extra-files": [
-    "src/dodopayments/_version.py"
+    "src/dodopayments/_version.py",
+    {
+      "type": "toml",
+      "path": "uv.lock",
+      "jsonpath": "$.package[?(@.name.value=='dodopayments')].version"
+    }
   ]
 }

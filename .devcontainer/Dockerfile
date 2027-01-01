@@ -1,5 +1,5 @@
-ARG VARIANT="3.9"
-FROM mcr.microsoft.com/vscode/devcontainers/python:0-${VARIANT}
+ARG VARIANT="3.15"
+FROM mcr.microsoft.com/devcontainers/python:3-${VARIANT}
 
 USER vscode
 
