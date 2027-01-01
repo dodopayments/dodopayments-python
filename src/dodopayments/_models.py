@@ -566,10 +566,19 @@ def construct_type_unchecked(*, value: object, type_: type[_T]) -> _T:
     return cast(_T, construct_type(value=value, type_=type_))
 
 
-def construct_type(*, value: object, type_: object, metadata: Optional[List[Any]] = None) -> object:
+def construct_type(
+    *,
+    value: object,
+    type_: object,
+    metadata: Optional[List[Any]] = None,
+    unknown_variant: type[BaseModel] | None = None,
+) -> object:
     """Loose coercion to the expected type with construction of nested values.
 
     If the given value does not match the expected type then it is returned as-is.
+
+    If the type is a discriminated union without a variant for the value then the value becomes an
+    `unknown_variant`, or the first variant if that is not set.
     """
 
     # store a reference to the original type we were given before we extract any inner
@@ -624,6 +633,8 @@ def construct_type(*, value: object, type_: object, metadata: Optional[List[Any]
                 variant_type = discriminator.mapping.get(variant_value)
                 if variant_type:
                     return construct_type(type_=variant_type, value=value)
+            if unknown_variant is not None:
+                return construct_type(type_=unknown_variant, value=value)
 
         # if the data is not valid, use the first variant that doesn't fail while deserializing
         for variant in args:
