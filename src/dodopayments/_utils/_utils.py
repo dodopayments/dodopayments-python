@@ -383,9 +383,10 @@ def file_from_path(path: str) -> FileTypes:
 
 def get_required_header(headers: HeadersLike, header: str) -> str:
     lower_header = header.lower()
-    if is_mapping_t(headers):
-        header_mapping: Mapping[str, str | Omit] = headers
-        for k, v in header_mapping.items():
+    # as an `object`, because mypy narrows the `HeadersLike` union to `Never`
+    untyped_headers: object = headers
+    if is_mapping(untyped_headers):
+        for k, v in untyped_headers.items():
             if k.lower() == lower_header and isinstance(v, str):
                 return v
 
