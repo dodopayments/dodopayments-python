@@ -159,17 +159,24 @@ class DodoPayments(SyncWorkloadIdentityAPIClient):
         - `bearer_token` from `DODO_PAYMENTS_API_KEY`
         - `webhook_key` from `DODO_PAYMENTS_WEBHOOK_KEY`
         """
-        if bearer_token is not None and workload_identity is not None:
+        if bearer_token and workload_identity is not None:
             raise DodoPaymentsError(
                 "The bearer_token and workload_identity client options are mutually exclusive. Set only one of them."
             )
         if bearer_token is None and workload_identity is None:
             bearer_token = os.environ.get("DODO_PAYMENTS_API_KEY")
-            if bearer_token is None:
-                workload_identity = WorkloadIdentity.from_env()
-        if bearer_token is None and workload_identity is None:
+        # An empty key counts as not set. Without workload identity it still makes a client, for code that sends no request.
+        if not bearer_token and workload_identity is None:
+            workload_identity = WorkloadIdentity.from_env()
+        if workload_identity is not None:
+            bearer_token = None
+        elif bearer_token is None:
             raise DodoPaymentsError(
                 "The bearer_token client option must be set either by passing bearer_token to the client or by setting the DODO_PAYMENTS_API_KEY environment variable"
+            )
+        elif not bearer_token.isascii() or any(char in bearer_token for char in "\r\n\0"):
+            raise DodoPaymentsError(
+                "The bearer_token client option has a line break or another character that is not allowed in an HTTP header"
             )
         self.bearer_token = bearer_token
         self._workload_identity = workload_identity
@@ -473,9 +480,9 @@ class DodoPayments(SyncWorkloadIdentityAPIClient):
             bearer_token=bearer_token or (self.bearer_token if workload_identity is None else None),
             webhook_key=webhook_key or self.webhook_key,
             workload_identity=workload_identity
-            if workload_identity is not None or bearer_token is not None
+            if workload_identity is not None or bearer_token
             else self._workload_identity,
-            base_url=base_url or self.base_url,
+            base_url=base_url or (self.base_url if environment is None else None),
             environment=environment or self._environment,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
@@ -562,17 +569,24 @@ class AsyncDodoPayments(AsyncWorkloadIdentityAPIClient):
         - `bearer_token` from `DODO_PAYMENTS_API_KEY`
         - `webhook_key` from `DODO_PAYMENTS_WEBHOOK_KEY`
         """
-        if bearer_token is not None and workload_identity is not None:
+        if bearer_token and workload_identity is not None:
             raise DodoPaymentsError(
                 "The bearer_token and workload_identity client options are mutually exclusive. Set only one of them."
             )
         if bearer_token is None and workload_identity is None:
             bearer_token = os.environ.get("DODO_PAYMENTS_API_KEY")
-            if bearer_token is None:
-                workload_identity = WorkloadIdentity.from_env()
-        if bearer_token is None and workload_identity is None:
+        # An empty key counts as not set. Without workload identity it still makes a client, for code that sends no request.
+        if not bearer_token and workload_identity is None:
+            workload_identity = WorkloadIdentity.from_env()
+        if workload_identity is not None:
+            bearer_token = None
+        elif bearer_token is None:
             raise DodoPaymentsError(
                 "The bearer_token client option must be set either by passing bearer_token to the client or by setting the DODO_PAYMENTS_API_KEY environment variable"
+            )
+        elif not bearer_token.isascii() or any(char in bearer_token for char in "\r\n\0"):
+            raise DodoPaymentsError(
+                "The bearer_token client option has a line break or another character that is not allowed in an HTTP header"
             )
         self.bearer_token = bearer_token
         self._workload_identity = workload_identity
@@ -876,9 +890,9 @@ class AsyncDodoPayments(AsyncWorkloadIdentityAPIClient):
             bearer_token=bearer_token or (self.bearer_token if workload_identity is None else None),
             webhook_key=webhook_key or self.webhook_key,
             workload_identity=workload_identity
-            if workload_identity is not None or bearer_token is not None
+            if workload_identity is not None or bearer_token
             else self._workload_identity,
-            base_url=base_url or self.base_url,
+            base_url=base_url or (self.base_url if environment is None else None),
             environment=environment or self._environment,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
