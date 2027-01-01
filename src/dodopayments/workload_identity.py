@@ -372,7 +372,11 @@ class _TokenCache:
             self._async_lock_loop = loop
         return self._async_lock
 
-    def store(self, data: object) -> str:
+    def store(self, response: httpx.Response) -> str:
+        try:
+            data = response.json()
+        except ValueError:
+            data = None
         if not is_dict(data):
             raise DodoPaymentsError("The workload identity token response is not a JSON object")
         access_token = data.get("access_token")
