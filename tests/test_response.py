@@ -6,7 +6,7 @@ import httpx
 import pytest
 import pydantic
 
-from dodopayments import BaseModel, DodoPayments, AsyncDodoPayments
+from dodopayments import BaseModel, DodoPayments, AsyncDodoPayments, APIResponseValidationError
 from dodopayments._response import (
     APIResponse,
     BaseAPIResponse,
@@ -247,7 +247,12 @@ class OtherModel(BaseModel):
 @pytest.mark.parametrize("client", [False], indirect=True)  # loose validation
 def test_response_parse_expect_model_union_non_json_content(client: DodoPayments) -> None:
     response = APIResponse(
-        raw=httpx.Response(200, content=b"foo", headers={"Content-Type": "application/text"}),
+        raw=httpx.Response(
+            200,
+            content=b"foo",
+            headers={"Content-Type": "application/text"},
+            request=httpx.Request("GET", "https://example.com/foo"),
+        ),
         client=client,
         stream=False,
         stream_cls=None,
@@ -255,16 +260,20 @@ def test_response_parse_expect_model_union_non_json_content(client: DodoPayments
         options=FinalRequestOptions.construct(method="get", url="/foo"),
     )
 
-    obj = response.parse(to=cast(Any, Union[CustomModel, OtherModel]))
-    assert isinstance(obj, str)
-    assert obj == "foo"
+    with pytest.raises(APIResponseValidationError):
+        response.parse(to=cast(Any, Union[CustomModel, OtherModel]))
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("async_client", [False], indirect=True)  # loose validation
 async def test_async_response_parse_expect_model_union_non_json_content(async_client: AsyncDodoPayments) -> None:
     response = AsyncAPIResponse(
-        raw=httpx.Response(200, content=b"foo", headers={"Content-Type": "application/text"}),
+        raw=httpx.Response(
+            200,
+            content=b"foo",
+            headers={"Content-Type": "application/text"},
+            request=httpx.Request("GET", "https://example.com/foo"),
+        ),
         client=async_client,
         stream=False,
         stream_cls=None,
@@ -272,6 +281,5 @@ async def test_async_response_parse_expect_model_union_non_json_content(async_cl
         options=FinalRequestOptions.construct(method="get", url="/foo"),
     )
 
-    obj = await response.parse(to=cast(Any, Union[CustomModel, OtherModel]))
-    assert isinstance(obj, str)
-    assert obj == "foo"
+    with pytest.raises(APIResponseValidationError):
+        await response.parse(to=cast(Any, Union[CustomModel, OtherModel]))
