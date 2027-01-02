@@ -18,5 +18,8 @@ uv run pyright
 echo "==> Running mypy"
 uv run mypy .
 
+echo "==> Checking the samples in the README"
+uv run python scripts/utils/readme-samples.py
+
 echo "==> Making sure it imports"
 uv run python -c 'import dodopayments'
