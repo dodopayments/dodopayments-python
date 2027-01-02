@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import base64
 from typing import Dict, List, Mapping, Optional, cast
 
 import httpx
@@ -27,8 +28,9 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
+from ..._webhooks import UnknownWebhookEvent, webhook_headers
 from ...pagination import SyncCursorPagePagination, AsyncCursorPagePagination
-from ..._exceptions import DodoPaymentsError
+from ..._exceptions import WebhookKeyError, DodoPaymentsError, APIWebhookValidationError
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.webhook_details import WebhookDetails
 from ...types.webhook_event_type import WebhookEventType
@@ -368,32 +370,44 @@ class WebhooksResource(SyncAPIResource):
             construct_type(
                 type_=UnsafeUnwrapWebhookEvent,
                 value=json.loads(payload),
+                unknown_variant=UnknownWebhookEvent,
             ),
         )
 
     def unwrap(self, payload: str, *, headers: Mapping[str, str], key: str | bytes | None = None) -> UnwrapWebhookEvent:
         try:
-            from standardwebhooks import Webhook
+            from standardwebhooks import Webhook, WebhookVerificationError
         except ImportError as exc:
             raise DodoPaymentsError("You need to install `dodopayments[webhooks]` to use this method") from exc
 
         if key is None:
             key = self._client.webhook_key
             if key is None:
-                raise ValueError(
+                raise WebhookKeyError(
                     "Cannot verify a webhook without a key on either the client's webhook_key or passed in as an argument"
                 )
 
-        if not isinstance(headers, dict):
-            headers = dict(headers)
+        try:
+            webhook = Webhook(key)
+            # Old versions of standardwebhooks accept a key without data, for example a line break.
+            # This decodes the key as standardwebhooks does: it can have no padding.
+            secret = base64.b64decode(key.replace("whsec_", "") + "==") if isinstance(key, str) else key
+        except Exception as err:
+            raise WebhookKeyError("The webhook key is empty or not valid") from err
+        if not secret:
+            raise WebhookKeyError("The webhook key is empty")
 
-        Webhook(key).verify(payload, headers)
+        try:
+            webhook.verify(payload, webhook_headers(headers))
+        except (WebhookVerificationError, ValueError) as err:
+            raise APIWebhookValidationError(f"The webhook is not valid: {err}") from err
 
         return cast(
             UnwrapWebhookEvent,
             construct_type(
                 type_=UnwrapWebhookEvent,
                 value=json.loads(payload),
+                unknown_variant=UnknownWebhookEvent,
             ),
         )
 
@@ -727,32 +741,44 @@ class AsyncWebhooksResource(AsyncAPIResource):
             construct_type(
                 type_=UnsafeUnwrapWebhookEvent,
                 value=json.loads(payload),
+                unknown_variant=UnknownWebhookEvent,
             ),
         )
 
     def unwrap(self, payload: str, *, headers: Mapping[str, str], key: str | bytes | None = None) -> UnwrapWebhookEvent:
         try:
-            from standardwebhooks import Webhook
+            from standardwebhooks import Webhook, WebhookVerificationError
         except ImportError as exc:
             raise DodoPaymentsError("You need to install `dodopayments[webhooks]` to use this method") from exc
 
         if key is None:
             key = self._client.webhook_key
             if key is None:
-                raise ValueError(
+                raise WebhookKeyError(
                     "Cannot verify a webhook without a key on either the client's webhook_key or passed in as an argument"
                 )
 
-        if not isinstance(headers, dict):
-            headers = dict(headers)
+        try:
+            webhook = Webhook(key)
+            # Old versions of standardwebhooks accept a key without data, for example a line break.
+            # This decodes the key as standardwebhooks does: it can have no padding.
+            secret = base64.b64decode(key.replace("whsec_", "") + "==") if isinstance(key, str) else key
+        except Exception as err:
+            raise WebhookKeyError("The webhook key is empty or not valid") from err
+        if not secret:
+            raise WebhookKeyError("The webhook key is empty")
 
-        Webhook(key).verify(payload, headers)
+        try:
+            webhook.verify(payload, webhook_headers(headers))
+        except (WebhookVerificationError, ValueError) as err:
+            raise APIWebhookValidationError(f"The webhook is not valid: {err}") from err
 
         return cast(
             UnwrapWebhookEvent,
             construct_type(
                 type_=UnwrapWebhookEvent,
                 value=json.loads(payload),
+                unknown_variant=UnknownWebhookEvent,
             ),
         )
 
