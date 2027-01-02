@@ -240,7 +240,6 @@ checkout_session_response = client.checkout_sessions.create(
     ],
     billing_address={"country": "AF"},
 )
-print(checkout_session_response.billing_address)
 ```
 
 ## Handling errors
@@ -249,6 +248,7 @@ When the library is unable to connect to the API (for example, due to network co
 
 When the API returns a non-success status code (that is, 4xx or 5xx
 response), a subclass of `dodopayments.APIStatusError` is raised, containing `status_code` and `response` properties.
+Its `code` property is the code of the API error, for example `"NOT_FOUND"`. It is `None` if the response has no code.
 
 All errors inherit from `dodopayments.APIError`.
 
@@ -275,6 +275,7 @@ except dodopayments.RateLimitError as e:
 except dodopayments.APIStatusError as e:
     print("Another non-200-range status code was received")
     print(e.status_code)
+    print(e.code)  # the code of the API error, for example "NOT_FOUND"
     print(e.response)
 ```
 
@@ -325,6 +326,7 @@ By default requests time out after 1 minute. You can configure this with a `time
 which accepts a float or an [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) object:
 
 ```python
+import httpx
 from dodopayments import DodoPayments
 
 # Configure the default for all requests:
@@ -530,7 +532,7 @@ print(dodopayments.__version__)
 
 ## Requirements
 
-Python 3.9 or higher.
+Python 3.9 or higher. The release after this one needs Python 3.11 or higher.
 
 ## Contributing
 

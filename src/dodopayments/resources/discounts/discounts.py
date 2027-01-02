@@ -8,28 +8,40 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..types import DiscountType, discount_list_params, discount_create_params, discount_update_params
-from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
-from .._utils import path_template, maybe_transform, async_maybe_transform
-from .._compat import cached_property
-from .._resource import SyncAPIResource, AsyncAPIResource
-from .._response import (
+from ...types import DiscountType, discount_list_params, discount_create_params, discount_update_params
+from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
+from ..._compat import cached_property
+from .customers import (
+    CustomersResource,
+    AsyncCustomersResource,
+    CustomersResourceWithRawResponse,
+    AsyncCustomersResourceWithRawResponse,
+    CustomersResourceWithStreamingResponse,
+    AsyncCustomersResourceWithStreamingResponse,
+)
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
-from .._base_client import AsyncPaginator, make_request_options
-from ..types.discount import Discount
-from ..types.discount_type import DiscountType
-from ..types.metadata_param import MetadataParam
-from ..types.discount_retrieve_reservations_response import DiscountRetrieveReservationsResponse
+from ...pagination import SyncDefaultPageNumberPagination, AsyncDefaultPageNumberPagination
+from ..._base_client import AsyncPaginator, make_request_options
+from ...types.discount import Discount
+from ...types.discount_type import DiscountType
+from ...types.metadata_param import MetadataParam
+from ...types.discount_retrieve_reservations_response import DiscountRetrieveReservationsResponse
 
 __all__ = ["DiscountsResource", "AsyncDiscountsResource"]
 
 
 class DiscountsResource(SyncAPIResource):
+    @cached_property
+    def customers(self) -> CustomersResource:
+        return CustomersResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> DiscountsResourceWithRawResponse:
         """
@@ -487,6 +499,10 @@ class DiscountsResource(SyncAPIResource):
 
 
 class AsyncDiscountsResource(AsyncAPIResource):
+    @cached_property
+    def customers(self) -> AsyncCustomersResource:
+        return AsyncCustomersResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> AsyncDiscountsResourceWithRawResponse:
         """
@@ -969,6 +985,10 @@ class DiscountsResourceWithRawResponse:
             discounts.retrieve_reservations,
         )
 
+    @cached_property
+    def customers(self) -> CustomersResourceWithRawResponse:
+        return CustomersResourceWithRawResponse(self._discounts.customers)
+
 
 class AsyncDiscountsResourceWithRawResponse:
     def __init__(self, discounts: AsyncDiscountsResource) -> None:
@@ -995,6 +1015,10 @@ class AsyncDiscountsResourceWithRawResponse:
         self.retrieve_reservations = async_to_raw_response_wrapper(
             discounts.retrieve_reservations,
         )
+
+    @cached_property
+    def customers(self) -> AsyncCustomersResourceWithRawResponse:
+        return AsyncCustomersResourceWithRawResponse(self._discounts.customers)
 
 
 class DiscountsResourceWithStreamingResponse:
@@ -1023,6 +1047,10 @@ class DiscountsResourceWithStreamingResponse:
             discounts.retrieve_reservations,
         )
 
+    @cached_property
+    def customers(self) -> CustomersResourceWithStreamingResponse:
+        return CustomersResourceWithStreamingResponse(self._discounts.customers)
+
 
 class AsyncDiscountsResourceWithStreamingResponse:
     def __init__(self, discounts: AsyncDiscountsResource) -> None:
@@ -1049,3 +1077,7 @@ class AsyncDiscountsResourceWithStreamingResponse:
         self.retrieve_reservations = async_to_streamed_response_wrapper(
             discounts.retrieve_reservations,
         )
+
+    @cached_property
+    def customers(self) -> AsyncCustomersResourceWithStreamingResponse:
+        return AsyncCustomersResourceWithStreamingResponse(self._discounts.customers)
