@@ -72,7 +72,6 @@ if TYPE_CHECKING:
     from .resources.balances import BalancesResource, AsyncBalancesResource
     from .resources.licenses import LicensesResource, AsyncLicensesResource
     from .resources.payments import PaymentsResource, AsyncPaymentsResource
-    from .resources.discounts import DiscountsResource, AsyncDiscountsResource
     from .resources.audit_logs import AuditLogsResource, AsyncAuditLogsResource
     from .resources.moderation import ModerationResource, AsyncModerationResource
     from .resources.license_keys import LicenseKeysResource, AsyncLicenseKeysResource
@@ -91,6 +90,7 @@ if TYPE_CHECKING:
     from .resources.webhooks.webhooks import WebhooksResource, AsyncWebhooksResource
     from .resources.blocklist.blocklist import BlocklistResource, AsyncBlocklistResource
     from .resources.customers.customers import CustomersResource, AsyncCustomersResource
+    from .resources.discounts.discounts import DiscountsResource, AsyncDiscountsResource
     from .resources.license_key_instances import LicenseKeyInstancesResource, AsyncLicenseKeyInstancesResource
     from .resources.entitlements.entitlements import EntitlementsResource, AsyncEntitlementsResource
     from .resources.credit_entitlements.credit_entitlements import (

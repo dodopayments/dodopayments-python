@@ -7,6 +7,8 @@ from typing_extensions import Literal
 
 import httpx
 
+from ._utils import is_mapping
+
 __all__ = [
     "BadRequestError",
     "AuthenticationError",
@@ -36,6 +38,12 @@ class APIError(DodoPaymentsError):
     If it isn't a valid JSON structure then this will be the raw response.
 
     If there was no response associated with this error then it will be `None`.
+    """
+
+    code: str | None = None
+    """The code of the API error, for example `"NOT_FOUND"`.
+
+    It is `None` if the response has no code.
     """
 
     def __init__(self, message: str, request: httpx.Request, *, body: object | None) -> None:  # noqa: ARG002
@@ -88,6 +96,8 @@ class APIStatusError(APIError):
         super().__init__(message, response.request, body=body)
         self.response = response
         self.status_code = response.status_code
+        code = body.get("code") if is_mapping(body) else None
+        self.code = code if isinstance(code, str) else None
 
 
 class APIConnectionError(APIError):
