@@ -787,6 +787,28 @@ class TestDodoPayments:
         assert keys[0] == keys[1] == keys[2]
         assert keys[3] != keys[0]
 
+    @pytest.mark.parametrize(
+        "content, code",
+        [
+            ('{"code": "NOT_FOUND", "message": "no such product"}', "NOT_FOUND"),
+            ('{"error": "Unauthorized"}', None),
+            ('{"code": 404}', None),
+            ('{"code": null}', None),
+            ('["code"]', None),
+            ('"code"', None),
+            ("Not found", None),
+            ("", None),
+        ],
+    )
+    @pytest.mark.respx(base_url=base_url)
+    def test_error_code(self, respx_mock: MockRouter, client: DodoPayments, content: str, code: str | None) -> None:
+        respx_mock.get("/foo").mock(return_value=httpx.Response(404, content=content))
+
+        with pytest.raises(APIStatusError) as exc_info:
+            client.get("/foo", cast_to=httpx.Response)
+
+        assert exc_info.value.code == code
+
     @mock.patch("dodopayments._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     def test_debug_log_has_no_sensitive_data(
@@ -1946,6 +1968,30 @@ class TestAsyncDodoPayments:
         assert len(keys) == 4
         assert keys[0] == keys[1] == keys[2]
         assert keys[3] != keys[0]
+
+    @pytest.mark.parametrize(
+        "content, code",
+        [
+            ('{"code": "NOT_FOUND", "message": "no such product"}', "NOT_FOUND"),
+            ('{"error": "Unauthorized"}', None),
+            ('{"code": 404}', None),
+            ('{"code": null}', None),
+            ('["code"]', None),
+            ('"code"', None),
+            ("Not found", None),
+            ("", None),
+        ],
+    )
+    @pytest.mark.respx(base_url=base_url)
+    async def test_error_code(
+        self, respx_mock: MockRouter, async_client: AsyncDodoPayments, content: str, code: str | None
+    ) -> None:
+        respx_mock.get("/foo").mock(return_value=httpx.Response(404, content=content))
+
+        with pytest.raises(APIStatusError) as exc_info:
+            await async_client.get("/foo", cast_to=httpx.Response)
+
+        assert exc_info.value.code == code
 
     @mock.patch("dodopayments._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)

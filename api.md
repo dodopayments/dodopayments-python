@@ -546,13 +546,27 @@ from dodopayments.types import (
 
 Methods:
 
-- <code title="post /discounts">client.discounts.<a href="./src/dodopayments/resources/discounts.py">create</a>(\*\*<a href="src/dodopayments/types/discount_create_params.py">params</a>) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
-- <code title="get /discounts/{discount_id}">client.discounts.<a href="./src/dodopayments/resources/discounts.py">retrieve</a>(discount_id) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
-- <code title="patch /discounts/{discount_id}">client.discounts.<a href="./src/dodopayments/resources/discounts.py">update</a>(discount_id, \*\*<a href="src/dodopayments/types/discount_update_params.py">params</a>) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
-- <code title="get /discounts">client.discounts.<a href="./src/dodopayments/resources/discounts.py">list</a>(\*\*<a href="src/dodopayments/types/discount_list_params.py">params</a>) -> <a href="./src/dodopayments/types/discount.py">SyncDefaultPageNumberPagination[Discount]</a></code>
-- <code title="delete /discounts/{discount_id}">client.discounts.<a href="./src/dodopayments/resources/discounts.py">delete</a>(discount_id) -> None</code>
-- <code title="get /discounts/code/{code}">client.discounts.<a href="./src/dodopayments/resources/discounts.py">retrieve_by_code</a>(code) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
-- <code title="get /discounts/{discount_id}/reservations">client.discounts.<a href="./src/dodopayments/resources/discounts.py">retrieve_reservations</a>(discount_id) -> <a href="./src/dodopayments/types/discount_retrieve_reservations_response.py">DiscountRetrieveReservationsResponse</a></code>
+- <code title="post /discounts">client.discounts.<a href="./src/dodopayments/resources/discounts/discounts.py">create</a>(\*\*<a href="src/dodopayments/types/discount_create_params.py">params</a>) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
+- <code title="get /discounts/{discount_id}">client.discounts.<a href="./src/dodopayments/resources/discounts/discounts.py">retrieve</a>(discount_id) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
+- <code title="patch /discounts/{discount_id}">client.discounts.<a href="./src/dodopayments/resources/discounts/discounts.py">update</a>(discount_id, \*\*<a href="src/dodopayments/types/discount_update_params.py">params</a>) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
+- <code title="get /discounts">client.discounts.<a href="./src/dodopayments/resources/discounts/discounts.py">list</a>(\*\*<a href="src/dodopayments/types/discount_list_params.py">params</a>) -> <a href="./src/dodopayments/types/discount.py">SyncDefaultPageNumberPagination[Discount]</a></code>
+- <code title="delete /discounts/{discount_id}">client.discounts.<a href="./src/dodopayments/resources/discounts/discounts.py">delete</a>(discount_id) -> None</code>
+- <code title="get /discounts/code/{code}">client.discounts.<a href="./src/dodopayments/resources/discounts/discounts.py">retrieve_by_code</a>(code) -> <a href="./src/dodopayments/types/discount.py">Discount</a></code>
+- <code title="get /discounts/{discount_id}/reservations">client.discounts.<a href="./src/dodopayments/resources/discounts/discounts.py">retrieve_reservations</a>(discount_id) -> <a href="./src/dodopayments/types/discount_retrieve_reservations_response.py">DiscountRetrieveReservationsResponse</a></code>
+
+## Customers
+
+Types:
+
+```python
+from dodopayments.types.discounts import DiscountCustomer, CustomerAttachResponse
+```
+
+Methods:
+
+- <code title="get /discounts/{discount_id}/customers">client.discounts.customers.<a href="./src/dodopayments/resources/discounts/customers.py">list</a>(discount_id, \*\*<a href="src/dodopayments/types/discounts/customer_list_params.py">params</a>) -> <a href="./src/dodopayments/types/discounts/discount_customer.py">SyncDefaultPageNumberPagination[DiscountCustomer]</a></code>
+- <code title="post /discounts/{discount_id}/customers">client.discounts.customers.<a href="./src/dodopayments/resources/discounts/customers.py">attach</a>(discount_id, \*\*<a href="src/dodopayments/types/discounts/customer_attach_params.py">params</a>) -> <a href="./src/dodopayments/types/discounts/customer_attach_response.py">CustomerAttachResponse</a></code>
+- <code title="delete /discounts/{discount_id}/customers/{customer_id}">client.discounts.customers.<a href="./src/dodopayments/resources/discounts/customers.py">detach</a>(customer_id, \*, discount_id) -> None</code>
 
 # Addons
 
