@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.135.0](https://github.com/dodopayments/dodopayments-python/compare/v1.134.1...v1.135.0) (2027-01-02)
+
+
+### Features
+
+* **webhooks:** unwrap raises APIWebhookValidationError when a webhook is not valid. Code that catches WebhookVerificationError of standardwebhooks keeps working ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+
+
+### Bug Fixes
+
+* **client:** a successful response that is not valid JSON raises APIResponseValidationError ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **client:** an API key with a line break or a non-ASCII character raises a clear error when the client is created ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **client:** debug logs no longer contain request headers, query parameters or bodies ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **client:** use a Retry-After header only from 0 to 60 seconds, and the normal back-off otherwise ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **client:** with workload identity, a request that is sent again after a 401 keeps its idempotency key ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **client:** with_options(environment=...) and copy(environment=...) send requests to that environment. Before, they kept the old URL ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **webhooks:** an event type that this version does not know is an UnknownWebhookEvent. Before, it got the class of another event ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **webhooks:** unwrap accepts a signature header that a proxy split or joined with commas ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+* **webhooks:** unwrap raises an error when the webhook key is empty ([6200bab](https://github.com/dodopayments/dodopayments-python/commit/6200bab6b062d541ed2ba98f4f731d300bc7672c))
+
 ## [1.134.1](https://github.com/dodopayments/dodopayments-python/compare/v1.134.0...v1.134.1) (2027-01-01)
 
 
