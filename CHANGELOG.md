@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.137.0](https://github.com/dodopayments/dodopayments-python/compare/v1.136.0...v1.137.0) (2027-01-02)
+
+
+### Features
+
+* the SDK needs Python 3.11 or later. On Python 3.9 and 3.10, pip installs the last version that supports them ([5e63cb6](https://github.com/dodopayments/dodopayments-python/commit/5e63cb6b8068e4715558204b2ee47a27f265105a))
+
+
+### Bug Fixes
+
+* **deps:** the aiohttp extra needs aiohttp 3.14.4 and httpx-aiohttp 0.3.0. They fix known security problems, and a failed connection is now a connection error, not a timeout ([5e63cb6](https://github.com/dodopayments/dodopayments-python/commit/5e63cb6b8068e4715558204b2ee47a27f265105a))
+
 ## [1.136.0](https://github.com/dodopayments/dodopayments-python/compare/v1.135.0...v1.136.0) (2027-01-02)
 
 
