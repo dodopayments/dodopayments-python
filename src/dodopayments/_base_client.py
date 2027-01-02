@@ -87,8 +87,10 @@ from ._exceptions import (
     APIResponseValidationError,
 )
 from ._utils._json import openapi_dumps
+from ._utils._logs import SensitiveDataFilter
 
 log: logging.Logger = logging.getLogger(__name__)
+log.addFilter(SensitiveDataFilter())
 
 # TODO: make base page type vars covariant
 SyncPageT = TypeVar("SyncPageT", bound="BaseSyncPage[Any]")
@@ -486,12 +488,8 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
                 model_dump(
                     options,
                     exclude_unset=True,
-                    # Pydantic v1 can't dump every type we support in content, so we exclude it for now.
-                    exclude={
-                        "content",
-                    }
-                    if PYDANTIC_V1
-                    else {},
+                    # These can hold personal data or a token.
+                    exclude={"url", "params", "headers", "files", "content", "json_data", "extra_json"},
                 ),
             )
         kwargs: dict[str, Any] = {}
@@ -745,7 +743,10 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         if retry_date_tuple is None:
             return None
 
-        retry_date = email.utils.mktime_tz(retry_date_tuple)
+        try:
+            retry_date = email.utils.mktime_tz(retry_date_tuple)
+        except (ValueError, OverflowError):  # the year is out of range
+            return None
         return float(retry_date - time.time())
 
     def _calculate_retry_timeout(
@@ -758,7 +759,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
         # If the API asks us to wait a certain amount of time (and it's a reasonable amount), just do what it says.
         retry_after = self._parse_retry_after_header(response_headers)
-        if retry_after is not None and 0 < retry_after <= 60:
+        if retry_after is not None and 0 <= retry_after <= 60:
             return retry_after
 
         # Also cap retry count to 1000 to avoid any potential overflows with `pow`
@@ -1010,7 +1011,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
                     **kwargs,
                 )
             except httpx.TimeoutException as err:
-                log.debug("Encountered httpx.TimeoutException", exc_info=True)
+                log.debug("Encountered httpx.%s", type(err).__name__)
 
                 if remaining_retries > 0:
                     self._sleep_for_retry(
@@ -1024,7 +1025,8 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
                 log.debug("Raising timeout error")
                 raise APITimeoutError(request=request) from err
             except Exception as err:
-                log.debug("Encountered Exception", exc_info=True)
+                # the message of a LocalProtocolError quotes the header value
+                log.debug("Encountered %s", type(err).__name__, exc_info=not isinstance(err, httpx.LocalProtocolError))
 
                 if remaining_retries > 0:
                     self._sleep_for_retry(
@@ -1050,7 +1052,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             try:
                 response.raise_for_status()
             except httpx.HTTPStatusError as err:  # thrown on 4xx and 5xx status code
-                log.debug("Encountered httpx.HTTPStatusError", exc_info=True)
+                log.debug("Encountered httpx.HTTPStatusError")
 
                 if remaining_retries > 0 and self._should_retry(err.response):
                     err.response.close()
@@ -1092,7 +1094,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             log.debug("%i retries left", remaining_retries)
 
         timeout = self._calculate_retry_timeout(remaining_retries, options, response.headers if response else None)
-        log.info("Retrying request to %s in %f seconds", options.url, timeout)
+        log.info("Retrying request to %s in %f seconds", httpx.URL(options.url), timeout)
 
         time.sleep(timeout)
 
@@ -1594,7 +1596,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
                     **kwargs,
                 )
             except httpx.TimeoutException as err:
-                log.debug("Encountered httpx.TimeoutException", exc_info=True)
+                log.debug("Encountered httpx.%s", type(err).__name__)
 
                 if remaining_retries > 0:
                     await self._sleep_for_retry(
@@ -1608,7 +1610,8 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
                 log.debug("Raising timeout error")
                 raise APITimeoutError(request=request) from err
             except Exception as err:
-                log.debug("Encountered Exception", exc_info=True)
+                # the message of a LocalProtocolError quotes the header value
+                log.debug("Encountered %s", type(err).__name__, exc_info=not isinstance(err, httpx.LocalProtocolError))
 
                 if remaining_retries > 0:
                     await self._sleep_for_retry(
@@ -1634,7 +1637,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             try:
                 response.raise_for_status()
             except httpx.HTTPStatusError as err:  # thrown on 4xx and 5xx status code
-                log.debug("Encountered httpx.HTTPStatusError", exc_info=True)
+                log.debug("Encountered httpx.HTTPStatusError")
 
                 if remaining_retries > 0 and self._should_retry(err.response):
                     await err.response.aclose()
@@ -1676,7 +1679,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             log.debug("%i retries left", remaining_retries)
 
         timeout = self._calculate_retry_timeout(remaining_retries, options, response.headers if response else None)
-        log.info("Retrying request to %s in %f seconds", options.url, timeout)
+        log.info("Retrying request to %s in %f seconds", httpx.URL(options.url), timeout)
 
         await anyio.sleep(timeout)
 
