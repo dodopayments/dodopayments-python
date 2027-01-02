@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.136.0](https://github.com/dodopayments/dodopayments-python/compare/v1.135.0...v1.136.0) (2027-01-02)
+
+
+### Features
+
+* **api:** list, attach and detach the customers of a discount, with discounts.customers ([1d629a6](https://github.com/dodopayments/dodopayments-python/commit/1d629a62f79c7a4a168ed2cbb5acecaf6fb8fd4d))
+* **client:** APIStatusError has a code attribute with the error code of the API, for example NOT_FOUND. It is None when the response has none ([1d629a6](https://github.com/dodopayments/dodopayments-python/commit/1d629a62f79c7a4a168ed2cbb5acecaf6fb8fd4d))
+
+
+### Bug Fixes
+
+* **docs:** the release after this one needs Python 3.11 or later ([1d629a6](https://github.com/dodopayments/dodopayments-python/commit/1d629a62f79c7a4a168ed2cbb5acecaf6fb8fd4d))
+* **docs:** the samples in the README compile, and CI checks them ([1d629a6](https://github.com/dodopayments/dodopayments-python/commit/1d629a62f79c7a4a168ed2cbb5acecaf6fb8fd4d))
+
 ## [1.135.0](https://github.com/dodopayments/dodopayments-python/compare/v1.134.1...v1.135.0) (2027-01-02)
 
 
